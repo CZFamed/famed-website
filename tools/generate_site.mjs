@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { SITE, NAV, UI, HOME, ABOUT, CULTURE, CAPABILITIES, QUALITY, APPLICATIONS, CERTIFICATES, FAQ, CONTACT, PRIVACY } from "./content.mjs";
+import { LOCALES, LANGS, LOCALE, DICTS, MISSING, normKey } from "./i18n.mjs";
 import { PRODUCTS, CATEGORIES_TITLE, CATEGORIES_LEAD } from "./products.mjs";
 import {
   NEWS,
@@ -22,8 +23,7 @@ import {
 } from "./news.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const LANGS = ["en", "zh"];
-const OUT = { en: ROOT, zh: path.join(ROOT, "zh") };
+const OUT = Object.fromEntries(LOCALES.map((l) => [l.key, l.dir ? path.join(ROOT, l.dir) : ROOT]));
 
 /* ------------------------------------------------------------------ 工具 */
 
@@ -34,8 +34,34 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-/** 取双语文案 */
-const t = (o, lang) => (o && typeof o === "object" ? o[lang] ?? o.en : o ?? "");
+/** 取文案：先取当前语言字段；tr/ru 再查词典（英文原文为键）；都没有则回退英文。
+ *  纯字符串也支持（用于生成器里的少量硬编码文案）。 */
+function t(o, lang) {
+  if (o == null) return "";
+  if (typeof o !== "object") {
+    const key = normKey(o);
+    const dict = DICTS[lang];
+    if (dict && key) {
+      const hit = dict[key];
+      if (hit != null) return hit;
+      MISSING[lang]?.add(key);
+    }
+    return String(o);
+  }
+  if (o[lang] != null) return o[lang];
+  if (typeof o.en === "string") {
+    const key = normKey(o.en);
+    const dict = DICTS[lang];
+    if (dict && key) {
+      const hit = dict[key];
+      if (hit != null) return hit;
+      MISSING[lang]?.add(key);
+    }
+    return o.en;
+  }
+  if (o.en != null) return o.en;
+  return o.zh ?? "";
+}
 
 const pad2 = (n) => String(n).padStart(2, "0");
 
@@ -77,20 +103,56 @@ function write(lang, file, html) {
 /* ----------------------------------------------------------- 页面级上下文 */
 
 function ctx(lang) {
-  const isZh = lang === "zh";
+  const meta = LOCALE[lang];
+  const dir = meta.dir; // "" 或 "zh" / "tr" / "ru"
+  /** 从当前语言页面指向另一个语言页面的相对链接（各语言目录都在站点根下） */
+  const urlIn = (targetLang, file) => {
+    const tdir = LOCALE[targetLang].dir;
+    if (targetLang === lang) return file;
+    if (!dir) return tdir + "/" + file;
+    if (!tdir) return "../" + file;
+    return "../" + tdir + "/" + file;
+  };
   return {
     lang,
-    isZh,
+    meta,
+    dir,
+    isZh: lang === "zh",
     /** 站内页面链接（同语言，相对路径） */
     u: (file) => file,
     /** 静态资源链接 */
-    a: (p) => (isZh ? "../assets/" : "assets/") + p,
-    /** 语言切换链接 */
-    alt: (file) => (isZh ? "../" + file : "zh/" + file),
+    a: (p) => (dir ? "../assets/" : "assets/") + p,
+    /** 其他语言版本的同一页面 */
+    urlIn,
     /** 规范化链接 */
-    canon: (file) => `${SITE.domain}/${isZh ? "zh/" : ""}${file}`,
+    canon: (file) => `${SITE.domain}/${dir ? dir + "/" : ""}${file}`,
     t: (o) => t(o, lang),
+    /** 后缀成对字段取文案：pick(obj, "label") → labelEn / labelZh */
+    pick: (o, field) => t({ en: o[field + "En"], zh: o[field + "Zh"] }, lang),
+    /** 公司/地址/营业时间等常用字段（已带 tr/ru 词典） */
+    name: lang === "zh" ? SITE.nameZh : SITE.nameEn,
+    plant: t({ en: SITE.plantEn, zh: SITE.plantZh }, lang),
+    reg: t({ en: SITE.regEn, zh: SITE.regZh }, lang),
+    hours: t({ en: SITE.hoursEn, zh: SITE.hoursZh }, lang),
   };
+}
+
+/* ----------------------------------------------------------- 语言切换菜单 */
+
+/** 四语下拉；variant 决定配色（top 深色顶栏 / drawer / footer） */
+function langSwitch(c, active, variant = "top") {
+  const label = esc(c.t(UI.language));
+  const file = active?.file ?? "index.html";
+  const links = LOCALES.map((l) => {
+    const on = l.key === c.lang;
+    return `<li><a class="langmenu__link${on ? " is-active" : ""}" href="${c.urlIn(l.key, file)}" hreflang="${l.hreflang}" lang="${l.htmlLang}"${on ? ' aria-current="true"' : ""}>${esc(l.label)}${on ? `<svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>` : ""}</a></li>`;
+  }).join("\n            ");
+  return `<details class="langmenu langmenu--${variant}">
+            <summary class="langmenu__btn" aria-label="${label}" title="${label}"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg><span>${esc(c.meta.short)}</span><svg class="ico ico--chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary>
+            <ul class="langmenu__list">
+            ${links}
+            </ul>
+          </details>`;
 }
 
 /* ------------------------------------------------------------- 通用组件 */
@@ -178,7 +240,7 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: c.isZh ? SITE.nameZh : SITE.nameEn,
+      name: c.name,
       alternateName: c.isZh ? SITE.nameEn : SITE.nameZh,
       url: SITE.domain,
       logo: `${SITE.domain}/assets/img/brand/logo-mark-square.png`,
@@ -187,9 +249,9 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
       foundingDate: "2006-02-17",
       address: {
         "@type": "PostalAddress",
-        streetAddress: c.isZh ? SITE.plantZh : SITE.plantEn,
-        addressLocality: c.isZh ? "泊头市" : "Botou",
-        addressRegion: c.isZh ? "河北省" : "Hebei",
+        streetAddress: c.plant,
+        addressLocality: c.t({ en: "Botou", zh: "泊头市" }),
+        addressRegion: c.t({ en: "Hebei", zh: "河北省" }),
         postalCode: SITE.postcode,
         addressCountry: "CN",
       },
@@ -200,25 +262,28 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
       ],
     },
   ];
+  const hreflang = LOCALES.map(
+    (l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${SITE.domain}/${l.dir ? l.dir + "/" : ""}${file}">`
+  ).join("\n");
   return `<!DOCTYPE html>
-<html lang="${c.isZh ? "zh-CN" : "en"}">
+<html lang="${c.meta.htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${c.canon(file)}">
-<link rel="alternate" hreflang="en" href="${SITE.domain}/${file}">
-<link rel="alternate" hreflang="zh-Hans" href="${SITE.domain}/zh/${file}">
+${hreflang}
 <link rel="alternate" hreflang="x-default" href="${SITE.domain}/${file}">
-<link rel="alternate" type="application/rss+xml" title="${esc(c.isZh ? "菲美得新闻资讯" : "FAMED News")}" href="${c.u("feed.xml")}">
+<link rel="alternate" type="application/rss+xml" title="${esc(c.t({ en: "FAMED News", zh: "菲美得新闻资讯" }))}" href="${c.u("feed.xml")}">
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="${esc(c.isZh ? SITE.nameZh : SITE.nameEn)}">
+<meta property="og:site_name" content="${esc(c.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${c.canon(file)}">
 <meta property="og:image" content="${ogUrl}">
-<meta property="og:locale" content="${c.isZh ? "zh_CN" : "en_US"}">
+<meta property="og:locale" content="${c.meta.ogLocale}">
+${LOCALES.filter((l) => l.key !== c.lang).map((l) => `<meta property="og:locale:alternate" content="${l.ogLocale}">`).join("\n")}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e2a47">
 <link rel="icon" href="${c.a("img/brand/favicon.svg")}" type="image/svg+xml">
@@ -240,17 +305,15 @@ function topbar(c, active) {
   return `
 <div class="topbar">
   <div class="wrap topbar__inner">
-    <p class="topbar__tagline">${c.isZh
-      ? "消失模铸造 · 机加工 · 涂装 · 出口配套"
-      : "Lost-foam casting · CNC machining · Coating · Export supply"}</p>
+    <p class="topbar__tagline">${esc(c.t({ en: "Lost-foam casting · CNC machining · Coating · Export supply", zh: "消失模铸造 · 机加工 · 涂装 · 出口配套" }))}</p>
     <ul class="topbar__list">
       <li class="topbar__item"><a class="topbar__link" href="tel:${SITE.phoneIntl.replace(/\s/g, "")}">
         <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>${esc(SITE.phone)}</a></li>
       <li class="topbar__item"><a class="topbar__link" href="mailto:${SITE.email}">
         <svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>${esc(SITE.email)}</a></li>
       <li class="topbar__item"><span class="topbar__link">
-        <svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>${esc(c.t({ en: SITE.hoursEn, zh: SITE.hoursZh }))}</span></li>
-      <li class="topbar__item"><a class="topbar__lang" href="${c.alt(active.file)}" hreflang="${c.isZh ? "en" : "zh-Hans"}" aria-label="${esc(c.t(UI.langSwitchLabel))}">${esc(c.t(UI.langSwitch))}</a></li>
+        <svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>${esc(c.hours)}</span></li>
+      <li class="topbar__item topbar__item--lang">${langSwitch(c, active)}</li>
     </ul>
   </div>
 </div>`;
@@ -300,7 +363,7 @@ function header(c, active) {
       </span>
     </a>
 
-    <nav class="nav" aria-label="${c.isZh ? "主导航" : "Main navigation"}">
+    <nav class="nav" aria-label="${esc(c.t({ en: "Main navigation", zh: "主导航" }))}">
       <ul class="nav__list">
     ${items}
       </ul>
@@ -317,12 +380,12 @@ function header(c, active) {
 
 <div class="drawer" id="drawer" hidden>
   <div class="drawer__head">
-    <span class="drawer__title">${esc(c.isZh ? SITE.nameZh : SITE.nameEn)}</span>
+    <span class="drawer__title">${esc(c.name)}</span>
     <button class="drawer__close" type="button" data-drawer-close aria-label="${esc(c.t(UI.close))}">
       <svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>
     </button>
   </div>
-  <nav class="drawer__nav" aria-label="${c.isZh ? "移动端导航" : "Mobile navigation"}">
+  <nav class="drawer__nav" aria-label="${esc(c.t({ en: "Mobile navigation", zh: "移动端导航" }))}">
     <ul class="drawer__list">
       ${NAV.map((n) => {
         const sub = n.children === "products"
@@ -336,7 +399,7 @@ function header(c, active) {
   </nav>
   <div class="drawer__foot">
     <a class="btn btn--primary btn--block" href="${c.u("contact.html")}">${esc(c.t(UI.getQuote))}</a>
-    <a class="btn btn--outline btn--block" href="${c.alt(active.file)}">${esc(c.t(UI.langSwitch))}</a>
+    <div class="drawer__lang">${langSwitch(c, active, "drawer")}</div>
   </div>
 </div>`;
 }
@@ -347,7 +410,7 @@ function banner(c, { title, sub, base, file, crumbs = [], w = 2000, h = 800, sec
   <div class="banner__media">${img(c, base, title, { w, h, sizes: "100vw", lazy: false })}</div>
   <div class="banner__scrim"></div>
   <div class="wrap banner__inner">
-    <nav class="crumbs" aria-label="${c.isZh ? "面包屑" : "Breadcrumb"}">
+    <nav class="crumbs" aria-label="${esc(c.t({ en: "Breadcrumb", zh: "面包屑" }))}">
       <ol>
         <li><a href="${c.u("index.html")}">${esc(c.t(UI.breadcrumbHome))}</a></li>
         ${crumbs.map((x) => `<li><a href="${c.u(x.file)}">${esc(x.label)}</a></li>`).join("")}
@@ -397,7 +460,7 @@ function inquiryForm(c, idPrefix) {
     </div>
     <div class="form__field">
       <label class="form__label" for="${idPrefix}-quantity">${esc(c.t(f.quantity))}</label>
-      <input class="form__input" id="${idPrefix}-quantity" name="quantity" type="text" placeholder="${esc(c.isZh ? "例如 500 件/年" : "e.g. 500 pcs / year")}">
+      <input class="form__input" id="${idPrefix}-quantity" name="quantity" type="text" placeholder="${esc(c.t({ en: "e.g. 500 pcs / year", zh: "例如 500 件/年" }))}">
     </div>
     <div class="form__field form__field--full">
       <label class="form__label" for="${idPrefix}-message">${esc(c.t(f.message))} <span class="req">*</span></label>
@@ -422,7 +485,7 @@ function inquiryForm(c, idPrefix) {
     <p class="form__direct-text">${esc(c.t(UI.formMailHint))}</p>
     <p class="form__direct-row">
       <a class="form__mailto" href="mailto:${SITE.email}?subject=${encodeURIComponent(
-        c.isZh ? "网站询盘" : "Website enquiry"
+        c.t({ en: "Website enquiry", zh: "网站询盘" })
       )}"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>${esc(SITE.email)}</a>
       <button class="form__copy" type="button" data-copy-mail="${esc(SITE.email)}"
         data-copy-label="${esc(c.t(UI.formMailCopy))}" data-copied-label="${esc(c.t(UI.formMailCopied))}"
@@ -450,17 +513,18 @@ function ctaBand(c, { title, text, btnLabel, btnHref = "contact.html" }) {
 </section>`;
 }
 
-function footer(c) {
+function footer(c, active) {
   return `
 <footer class="footer">
   <div class="wrap footer__grid">
     <div class="footer__col footer__col--brand">
       <img class="footer__logo" src="${c.a("img/brand/logo-horizontal-white.svg")}"
-           alt="${esc(c.isZh ? SITE.nameZh : SITE.nameEn)}" width="287" height="64">
-      <p class="footer__about">${c.isZh
-        ? "沧州菲美得机械设备有限公司，河北泊头的消失模铸造与机加工工厂，北京菲美得机械有限公司持股 30%。"
-        : "Cangzhou FAMED Machinery Equipment Co., Ltd. — a lost-foam foundry and machining plant in Botou, Hebei, 30% held by Beijing FAMED Machinery Co., Ltd."}</p>
-      <p class="footer__meta">${c.isZh ? "统一社会信用代码" : "Unified social credit code"}: 91130981784093371Y</p>
+           alt="${esc(c.name)}" width="287" height="64">
+      <p class="footer__about">${esc(c.t({
+        en: "Cangzhou FAMED Machinery Equipment Co., Ltd. — a lost-foam foundry and machining plant in Botou, Hebei, 30% held by Beijing FAMED Machinery Co., Ltd.",
+        zh: "沧州菲美得机械设备有限公司，河北泊头的消失模铸造与机加工工厂，北京菲美得机械有限公司持股 30%。",
+      }))}</p>
+      <p class="footer__meta">${esc(c.t({ en: "Unified social credit code", zh: "统一社会信用代码" }))}: 91130981784093371Y</p>
     </div>
 
     <div class="footer__col">
@@ -471,7 +535,7 @@ function footer(c) {
     </div>
 
     <div class="footer__col">
-      <h3 class="footer__title">${c.isZh ? "快速链接" : "Quick links"}</h3>
+      <h3 class="footer__title">${esc(c.t({ en: "Quick links", zh: "快速链接" }))}</h3>
       <ul class="footer__list">
         ${NAV.filter((n) => !["home", "products"].includes(n.id)).flatMap(navLeaves).map((n) => `<li><a href="${c.u(n.file)}">${esc(c.t(n))}</a></li>`).join("\n        ")}
         <li><a href="${c.u("privacy.html")}">${esc(c.t(PRIVACY.title))}</a></li>
@@ -479,12 +543,12 @@ function footer(c) {
     </div>
 
     <div class="footer__col">
-      <h3 class="footer__title">${c.isZh ? "联系方式" : "Contact"}</h3>
+      <h3 class="footer__title">${esc(c.t({ en: "Contact", zh: "联系方式" }))}</h3>
       <ul class="footer__contact">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg><span>${esc(c.isZh ? SITE.plantZh : SITE.plantEn)}</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg><span>${esc(c.plant)}</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:${SITE.phoneIntl.replace(/\s/g, "")}">${esc(SITE.phoneIntl)}</a></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:${SITE.email}">${esc(SITE.email)}</a></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg><span>${esc(c.isZh ? SITE.hoursZh : SITE.hoursEn)}</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg><span>${esc(c.hours)}</span></li>
       </ul>
       <a class="btn btn--outline btn--sm footer__wa" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">
         <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"></use></svg>${esc(c.t(UI.whatsapp))}</a>
@@ -492,12 +556,12 @@ function footer(c) {
   </div>
 
   <div class="wrap footer__bottom">
-    <p>© ${new Date().getFullYear()} ${esc(c.isZh ? SITE.nameZh : SITE.nameEn)}. ${c.isZh ? "保留所有权利。" : "All rights reserved."}</p>
-    <p class="footer__bottom-links">
+    <p>© ${new Date().getFullYear()} ${esc(c.name)}. ${esc(c.t({ en: "All rights reserved.", zh: "保留所有权利。" }))}</p>
+    <div class="footer__bottom-links">
       <a href="${c.u("privacy.html")}">${esc(c.t(PRIVACY.title))}</a>
-      <a href="${c.alt("index.html")}">${esc(c.t(UI.langSwitch))}</a>
+      ${langSwitch(c, active, "footer")}
       <span>${esc(SITE.icp)}</span>
-    </p>
+    </div>
   </div>
 </footer>
 
@@ -574,7 +638,7 @@ ${header(c, active)}
 <main id="main">
 ${body}
 </main>
-${footer(c)}
+${footer(c, active)}
 <script src="${c.a("js/site.js")}" defer></script>
 </body>
 </html>
@@ -601,7 +665,7 @@ function pageHome(c) {
       <article class="why__item reveal">
         <span class="why__icon"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-${w.icon}"></use></svg></span>
         <h3 class="why__title">${esc(c.t(w))}</h3>
-        <p class="why__text">${esc(c.isZh ? w.textZh : w.textEn)}</p>
+        <p class="why__text">${esc(c.pick(w, "text"))}</p>
       </article>`).join("\n");
 
   const processCards = [
@@ -613,9 +677,9 @@ function pageHome(c) {
     { base: "process/paint-1", en: "Coating line", zh: "涂装线" },
   ].map((x) => `
       <figure class="gallery__item gallery__item--wide">
-        <button class="gallery__btn" type="button" data-lb-group="cap" data-lb-src="${c.a(`img/${x.base}.jpg`)}" data-lb-cap="${esc(c.isZh ? x.zh : x.en)}">
-          ${img(c, x.base, c.isZh ? x.zh : x.en, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 92vw, (max-width:1024px) 46vw, 31vw" })}
-          <figcaption>${c.isZh ? x.zh : x.en}</figcaption>
+        <button class="gallery__btn" type="button" data-lb-group="cap" data-lb-src="${c.a(`img/${x.base}.jpg`)}" data-lb-cap="${esc(c.t({ en: x.en, zh: x.zh }))}">
+          ${img(c, x.base, c.t({ en: x.en, zh: x.zh }), { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 92vw, (max-width:1024px) 46vw, 31vw" })}
+          <figcaption>${c.t({ en: x.en, zh: x.zh })}</figcaption>
         </button>
       </figure>`).join("\n");
 
@@ -623,8 +687,8 @@ function pageHome(c) {
     const n = pad2(i);
     return `
       <figure class="gallery__item">
-        <button class="gallery__btn" type="button" data-lb-group="factory" data-lb-src="${c.a(`img/gallery/factory-${n}.jpg`)}" data-lb-cap="${esc(c.isZh ? "厂区实拍" : "Plant photo")} ${i}">
-          ${img(c, `gallery/factory-${n}`, `${c.isZh ? "厂区实拍" : "Plant photo"} ${i}`, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 25vw" })}
+        <button class="gallery__btn" type="button" data-lb-group="factory" data-lb-src="${c.a(`img/gallery/factory-${n}.jpg`)}" data-lb-cap="${esc(c.t({ en: "Plant photo", zh: "厂区实拍" }))} ${i}">
+          ${img(c, `gallery/factory-${n}`, `${c.t({ en: "Plant photo", zh: "厂区实拍" })} ${i}`, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 25vw" })}
         </button>
       </figure>`;
   }).join("\n");
@@ -638,8 +702,8 @@ function pageHome(c) {
                     "featured/ship-04", "featured/ship-05", "featured/ship-06"]
     .map((p, i) => `
       <figure class="gallery__item">
-        <button class="gallery__btn" type="button" data-lb-group="featured" data-lb-src="${c.a(`img/${p}.jpg`)}" data-lb-cap="${esc(c.isZh ? "近期出货产品" : "Recent production")} ${i + 1}">
-          ${img(c, p, `${c.isZh ? "近期出货产品" : "Recent production"} ${i + 1}`, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 25vw" })}
+        <button class="gallery__btn" type="button" data-lb-group="featured" data-lb-src="${c.a(`img/${p}.jpg`)}" data-lb-cap="${esc(c.t({ en: "Recent production", zh: "近期出货产品" }))} ${i + 1}">
+          ${img(c, p, `${c.t({ en: "Recent production", zh: "近期出货产品" })} ${i + 1}`, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 25vw" })}
         </button>
       </figure>`).join("\n");
 
@@ -657,7 +721,7 @@ function pageHome(c) {
 
   const body = `
 <section class="hero">
-  <div class="hero__media">${img(c, "hero/hero-home", c.isZh ? "菲美得泊头生产基地厂区" : "FAMED Botou plant", { w: 2400, h: 1100, lazy: false, sizes: "100vw" })}</div>
+  <div class="hero__media">${img(c, "hero/hero-home", c.t({ en: "FAMED Botou plant", zh: "菲美得泊头生产基地厂区" }), { w: 2400, h: 1100, lazy: false, sizes: "100vw" })}</div>
   <div class="hero__scrim"></div>
   <div class="wrap hero__inner">
     <div class="hero__copy">
@@ -713,7 +777,7 @@ function pageHome(c) {
     <aside class="culture-hero__values reveal reveal--pop" style="--d:200ms">
       <p class="culture-hero__values-title">${esc(c.t(CULTURE.homeHabitsLabel))}</p>
       <ul class="culture-hero__list">
-        ${CULTURE.values.map((v, i) => `<li class="culture-hero__value"><span class="culture-hero__num">0${i + 1}</span><span class="culture-hero__body"><span class="culture-hero__word">${esc(c.t(v))}</span><span class="culture-hero__def">${esc(c.isZh ? v.textZh : v.textEn)}</span></span></li>`).join("\n        ")}
+        ${CULTURE.values.map((v, i) => `<li class="culture-hero__value"><span class="culture-hero__num">0${i + 1}</span><span class="culture-hero__body"><span class="culture-hero__word">${esc(c.t(v))}</span><span class="culture-hero__def">${esc(c.pick(v, "text"))}</span></span></li>`).join("\n        ")}
       </ul>
       <p class="culture-hero__values-note">${esc(c.t(CULTURE.homeHabitsNote))}</p>
     </aside>
@@ -821,7 +885,7 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}
       <ul class="inquiry__list">
         <li><svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:${SITE.phoneIntl.replace(/\s/g, "")}">${esc(SITE.phoneIntl)}</a></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:${SITE.email}">${esc(SITE.email)}</a></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg><span>${esc(c.isZh ? SITE.hoursZh : SITE.hoursEn)}</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg><span>${esc(c.hours)}</span></li>
       </ul>
     </div>
     <div class="inquiry__body">${inquiryForm(c, "home")}</div>
@@ -861,7 +925,7 @@ function pageAbout(c) {
       <p class="section__sub">${esc(c.t(CULTURE.aboutIntro))}</p>
     </div>
     <div class="grid grid--5">
-      ${CULTURE.values.map((v, i) => `<article class="card card--plain reveal reveal--pop" style="--d:${i * 70}ms"><span class="card__label">${esc(c.t(v))}</span><p class="card__text">${esc(c.isZh ? v.textZh : v.textEn)}</p></article>`).join("\n      ")}
+      ${CULTURE.values.map((v, i) => `<article class="card card--plain reveal reveal--pop" style="--d:${i * 70}ms"><span class="card__label">${esc(c.t(v))}</span><p class="card__text">${esc(c.pick(v, "text"))}</p></article>`).join("\n      ")}
     </div>
     <p class="center-cta">
       <a class="btn btn--outline" href="${c.u(s.summaryLink)}">${esc(c.t(CULTURE.aboutLink))}<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
@@ -875,8 +939,8 @@ function pageAbout(c) {
   <div class="wrap split">
     <div class="split__media">
       <figure class="gallery__item gallery__item--hero">
-        <button class="gallery__btn" type="button" data-lb-group="about" data-lb-src="${c.a("img/about/gate.jpg")}" data-lb-cap="${esc(c.isZh ? "公司招牌墙" : "Company name wall at the plant entrance")}">
-          ${img(c, "about/gate", c.isZh ? "公司招牌墙" : "Company name wall at the plant entrance", { w: 1600, h: 900, thumb: true, cls: "", sizes: "(max-width:900px) 92vw, 46vw" })}
+        <button class="gallery__btn" type="button" data-lb-group="about" data-lb-src="${c.a("img/about/gate.jpg")}" data-lb-cap="${esc(c.t({ en: "Company name wall at the plant entrance", zh: "公司招牌墙" }))}">
+          ${img(c, "about/gate", c.t({ en: "Company name wall at the plant entrance", zh: "公司招牌墙" }), { w: 1600, h: 900, thumb: true, cls: "", sizes: "(max-width:900px) 92vw, 46vw" })}
         </button>
       </figure>
     </div>
@@ -898,16 +962,16 @@ function pageAbout(c) {
 
   const gallery = Array.from({ length: 12 }, (_, i) => pad2(i + 1)).map((n, i) => `
       <figure class="gallery__item">
-        <button class="gallery__btn" type="button" data-lb-group="about" data-lb-src="${c.a(`img/gallery/factory-${n}.jpg`)}" data-lb-cap="${esc(c.isZh ? "厂区实拍" : "Plant photo")} ${i + 1}">
-          ${img(c, `gallery/factory-${n}`, `${c.isZh ? "厂区实拍" : "Plant photo"} ${i + 1}`, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 25vw" })}
+        <button class="gallery__btn" type="button" data-lb-group="about" data-lb-src="${c.a(`img/gallery/factory-${n}.jpg`)}" data-lb-cap="${esc(c.t({ en: "Plant photo", zh: "厂区实拍" }))} ${i + 1}">
+          ${img(c, `gallery/factory-${n}`, `${c.t({ en: "Plant photo", zh: "厂区实拍" })} ${i + 1}`, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 25vw" })}
         </button>
       </figure>`).join("\n");
 
   const body = `
 ${banner(c, { title: c.t(ABOUT.title), sub: c.t(ABOUT.lead), base: "banner/banner-about", file: "about.html", crumbs: [] })}
-<nav class="subnav" aria-label="${c.isZh ? "本页目录" : "On this page"}">
+<nav class="subnav" aria-label="${c.t({ en: "On this page", zh: "本页目录" })}">
   <div class="wrap subnav__inner">
-    ${ABOUT.sections.map((s) => `<a class="subnav__link" href="#${s.id}">${esc(c.isZh ? s.navZh : s.navEn)}</a>`).join("\n    ")}
+    ${ABOUT.sections.map((s) => `<a class="subnav__link" href="#${s.id}">${esc(c.pick(s, "nav"))}</a>`).join("\n    ")}
     <a class="subnav__link" href="#gallery">${esc(c.t(ABOUT.galleryTitle))}</a>
   </div>
 </nav>
@@ -926,7 +990,7 @@ ${gallery}
 
 <section class="section">
   <div class="wrap">
-    <h2 class="section__title">${esc(c.isZh ? "工厂速览" : "Plant at a glance")}</h2>
+    <h2 class="section__title">${esc(c.t({ en: "Plant at a glance", zh: "工厂速览" }))}</h2>
     <dl class="factlist">
       ${SITE.facts.map((f) => `<div class="factlist__row"><dt>${esc(c.t({ en: f.kEn, zh: f.kZh }))}</dt><dd>${esc(c.t({ en: f.vEn, zh: f.vZh }))}</dd></div>`).join("\n      ")}
     </dl>
@@ -953,8 +1017,8 @@ function pageCulture(c) {
     ["training-02", "内部技术交流会", "Internal technical review"],
   ].map(([n, zh, en]) => `
       <figure class="gallery__item">
-        <button class="gallery__btn" type="button" data-lb-group="culture" data-lb-src="${c.a(`img/people/${n}.jpg`)}" data-lb-cap="${esc(c.isZh ? zh : en)}">
-          ${img(c, `people/${n}`, c.isZh ? zh : en, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:760px) 92vw, (max-width:1024px) 46vw, 30vw" })}
+        <button class="gallery__btn" type="button" data-lb-group="culture" data-lb-src="${c.a(`img/people/${n}.jpg`)}" data-lb-cap="${esc(c.t({ en, zh }))}">
+          ${img(c, `people/${n}`, c.t({ en, zh }), { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:760px) 92vw, (max-width:1024px) 46vw, 30vw" })}
         </button>
       </figure>`).join("");
 
@@ -970,9 +1034,9 @@ function pageCulture(c) {
 
   const body = `
 ${banner(c, { title: c.t(CULTURE.title), sub: c.t(CULTURE.lead), base: "scene/office-building", file: "culture.html", sectionCls: "banner--culture", w: 2400, h: 1350, crumbs: [{ file: "about.html", label: c.t(ABOUT.title) }] })}
-<nav class="subnav" aria-label="${c.isZh ? "本页目录" : "On this page"}">
+<nav class="subnav" aria-label="${c.t({ en: "On this page", zh: "本页目录" })}">
   <div class="wrap subnav__inner">
-    <a class="subnav__link" href="#creed">${esc(c.isZh ? "使命与愿景" : "Mission and vision")}</a>
+    <a class="subnav__link" href="#creed">${esc(c.t({ en: "Mission and vision", zh: "使命与愿景" }))}</a>
     <a class="subnav__link" href="#habits">${esc(c.t(CULTURE.valuesTitle))}</a>
     <a class="subnav__link" href="#rules">${esc(c.t(CULTURE.principlesTitle))}</a>
     <a class="subnav__link" href="#people">${esc(c.t(CULTURE.peopleTitle))}</a>
@@ -996,7 +1060,7 @@ ${banner(c, { title: c.t(CULTURE.title), sub: c.t(CULTURE.lead), base: "scene/of
       <p class="section__sub">${esc(c.t(CULTURE.valuesNote))}</p>
     </div>
     <div class="grid grid--5">
-      ${CULTURE.values.map((v, i) => `<article class="card card--plain reveal reveal--pop" style="--d:${i * 70}ms"><span class="card__label">${esc(c.t(v))}</span><p class="card__text">${esc(c.isZh ? v.textZh : v.textEn)}</p></article>`).join("\n      ")}
+      ${CULTURE.values.map((v, i) => `<article class="card card--plain reveal reveal--pop" style="--d:${i * 70}ms"><span class="card__label">${esc(c.t(v))}</span><p class="card__text">${esc(c.pick(v, "text"))}</p></article>`).join("\n      ")}
     </div>
   </div>
 </section>
@@ -1011,7 +1075,7 @@ ${banner(c, { title: c.t(CULTURE.title), sub: c.t(CULTURE.lead), base: "scene/of
       ${CULTURE.principles.map((p, i) => `<article class="card card--plain card--rule reveal reveal--pop" style="--d:${(i % 3) * 90}ms">
         <span class="card__ico"><svg class="ico" aria-hidden="true"><use href="#${p.icon}"></use></svg></span>
         <h3 class="card__title">${esc(c.t(p))}</h3>
-        <p class="card__text">${esc(c.isZh ? p.textZh : p.textEn)}</p>
+        <p class="card__text">${esc(c.pick(p, "text"))}</p>
       </article>`).join("\n      ")}
     </div>
   </div>
@@ -1094,10 +1158,11 @@ ${cards}
 
 <section class="section section--alt">
   <div class="wrap prose">
-    <h2 class="section__title">${esc(c.isZh ? "找不到你的零件？" : "Cannot find your part?")}</h2>
-    <p>${esc(c.isZh
-      ? "以上是按应用场景划分的常规产品线。我们大量工作其实是为客户定制零件：从图纸评审、模具制作到首件确认与批量交付。把图纸发过来，我们会在两个工作日内回复可行性、材质建议与价格区间。"
-      : "The categories above cover our regular range. A large share of our work is custom: drawing review, tooling, first-article approval and then series production. Send a drawing and we will come back within two working days with feasibility, a material recommendation and an indicative price.")}</p>
+    <h2 class="section__title">${esc(c.t({ en: "Cannot find your part?", zh: "找不到你的零件？" }))}</h2>
+    <p>${esc(c.t({
+      en: "The categories above cover our regular range. A large share of our work is custom: drawing review, tooling, first-article approval and then series production. Send a drawing and we will come back within two working days with feasibility, a material recommendation and an indicative price.",
+      zh: "以上是按应用场景划分的常规产品线。我们大量工作其实是为客户定制零件：从图纸评审、模具制作到首件确认与批量交付。把图纸发过来，我们会在两个工作日内回复可行性、材质建议与价格区间。",
+    }))}</p>
   </div>
 </section>
 
@@ -1106,7 +1171,7 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}`;
   return page(c, {
     file: "products.html",
     active: nav("products"),
-    title: c.isZh ? "产品中心 | 铸造与机加工零部件 — 菲美得泊头基地" : "Products | Castings & Machined Parts — FAMED Botou Plant",
+    title: c.t({ en: "Products | Castings & Machined Parts — FAMED Botou Plant", zh: "产品中心 | 铸造与机加工零部件 — 菲美得泊头基地" }),
     desc: c.t(CATEGORIES_LEAD),
     ogImage: "banner/banner-products",
     body,
@@ -1118,11 +1183,11 @@ function pageProduct(c, p) {
   const first = base(p.groups[0].imgs[0]);
 
   // 子组导航
-  const groupNav = `<nav class="subnav" aria-label="${c.isZh ? "本页目录" : "On this page"}">
+  const groupNav = `<nav class="subnav" aria-label="${c.t({ en: "On this page", zh: "本页目录" })}">
   <div class="wrap subnav__inner">
     ${p.groups.map((g, i) => `<a class="subnav__link" href="#g${i + 1}">${esc(c.t(g.title))}</a>`).join("\n    ")}
-    <a class="subnav__link" href="#specs">${esc(c.isZh ? "技术参数" : "Specifications")}</a>
-    <a class="subnav__link" href="#applications">${esc(c.isZh ? "应用领域" : "Applications")}</a>
+    <a class="subnav__link" href="#specs">${esc(c.t({ en: "Specifications", zh: "技术参数" }))}</a>
+    <a class="subnav__link" href="#applications">${esc(c.t({ en: "Applications", zh: "应用领域" }))}</a>
   </div>
 </nav>`;
 
@@ -1162,7 +1227,7 @@ function pageProduct(c, p) {
     description: c.t(p.tagline),
     image: `${SITE.domain}/assets/img/products/${p.slug}/01.jpg`,
     brand: { "@type": "Brand", name: "FAMED" },
-    manufacturer: { "@type": "Organization", name: c.isZh ? SITE.nameZh : SITE.nameEn },
+    manufacturer: { "@type": "Organization", name: c.name },
     material: c.t(p.specs[0].v),
     category: c.t(CATEGORIES_TITLE),
   };
@@ -1208,20 +1273,21 @@ ${groups}
     <ul class="chips">
       ${p.typical.map((x) => `<li class="chip">${esc(c.t(x))}</li>`).join("\n      ")}
     </ul>
-    <h2 class="section__title" style="margin-top:44px">${esc(c.isZh ? "技术参数" : "Specifications")}</h2>
+    <h2 class="section__title" style="margin-top:44px">${esc(c.t({ en: "Specifications", zh: "技术参数" }))}</h2>
     <dl class="speclist">
       ${p.specs.map((s) => `<div class="speclist__row"><dt>${esc(c.t(s.k))}</dt><dd>${esc(c.t(s.v))}</dd></div>`).join("\n      ")}
-      <div class="speclist__row"><dt>${esc(c.isZh ? "起订量" : "Minimum order")}</dt><dd>${esc(c.t(p.moq))}</dd></div>
+      <div class="speclist__row"><dt>${esc(c.t({ en: "Minimum order", zh: "起订量" }))}</dt><dd>${esc(c.t(p.moq))}</dd></div>
     </dl>
-    <p class="note">${esc(c.isZh
-      ? "以上参数为常规范围，实际以双方确认的图纸与技术要求为准。"
-      : "Values above are our regular range; the drawing and technical specification agreed with you take precedence.")}</p>
+    <p class="note">${esc(c.t({
+      en: "Values above are our regular range; the drawing and technical specification agreed with you take precedence.",
+      zh: "以上参数为常规范围，实际以双方确认的图纸与技术要求为准。",
+    }))}</p>
   </div>
 </section>
 
 <section class="section" id="applications">
   <div class="wrap">
-    <h2 class="section__title">${esc(c.isZh ? "应用领域" : "Applications")}</h2>
+    <h2 class="section__title">${esc(c.t({ en: "Applications", zh: "应用领域" }))}</h2>
     <ul class="ticks ticks--grid">
       ${p.applications.map((a) => `<li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>${esc(c.t(a))}</li>`).join("\n      ")}
     </ul>
@@ -1243,7 +1309,7 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}
   return page(c, {
     file: `product-${p.slug}.html`,
     active: nav("products"),
-    title: `${c.t(p.name)} | ${c.isZh ? SITE.nameZh : SITE.nameEn}`,
+    title: `${c.t(p.name)} | ${c.name}`,
     desc: `${c.t(p.tagline)} — ${c.t(p.intro[0]).slice(0, 110)}`,
     ogImage: `products/${p.slug}/01`,
     body,
@@ -1257,7 +1323,7 @@ function pageCapabilities(c) {
       <li class="flow__item">
         <span class="flow__no">${f.no}</span>
         <h3 class="flow__title">${esc(c.t(f))}</h3>
-        <p class="flow__text">${esc(c.isZh ? f.textZh : f.textEn)}</p>
+        <p class="flow__text">${esc(c.pick(f, "text"))}</p>
       </li>`).join("\n");
 
   const groups = [
@@ -1270,17 +1336,18 @@ function pageCapabilities(c) {
     { key: "machining", en: "Machining", zh: "机加工", n: 3 },
     { key: "paint", en: "Coating, inspection &amp; packing", zh: "涂装、检测与包装", n: 3 },
   ];
+  const gtitle = (g) => c.t({ en: g.en, zh: g.zh }).replace(/&amp;/g, c.isZh ? "与" : "and");
   const photoGroups = groups.map((g) => {
     // 注意：process 目录下的文件名为 <工序>-1.jpg …（无补零），与 build_assets.py 保持一致
     const items = Array.from({ length: g.n }, (_, i) => String(i + 1)).map((n, i) => `
         <figure class="gallery__item">
-          <button class="gallery__btn" type="button" data-lb-group="${g.key}" data-lb-src="${c.a(`img/process/${g.key}-${n}.jpg`)}" data-lb-cap="${esc(c.isZh ? g.zh.replace("&amp;", "与") : g.en.replace("&amp;", "and"))} ${i + 1}">
-            ${img(c, `process/${g.key}-${n}`, `${c.isZh ? g.zh.replace("&amp;", "与") : g.en.replace("&amp;", "and")} ${i + 1}`, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 30vw" })}
+          <button class="gallery__btn" type="button" data-lb-group="${g.key}" data-lb-src="${c.a(`img/process/${g.key}-${n}.jpg`)}" data-lb-cap="${esc(gtitle(g))} ${i + 1}">
+            ${img(c, `process/${g.key}-${n}`, `${gtitle(g)} ${i + 1}`, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 30vw" })}
           </button>
         </figure>`).join("\n");
     return `
     <div class="procg">
-      <h3 class="procg__title">${c.isZh ? g.zh.replace("&amp;", "与") : g.en.replace("&amp;", "and")}</h3>
+      <h3 class="procg__title">${gtitle(g)}</h3>
       <div class="gallery gallery--3 gallery--tight">
 ${items}
       </div>
@@ -1290,7 +1357,7 @@ ${items}
   const materials = CAPABILITIES.materials.map((m) => `
       <article class="card card--plain">
         <h3 class="card__title">${esc(c.t(m))}</h3>
-        <p class="card__text">${esc(m.items)}</p>
+        <p class="card__text">${esc(c.t(m.items))}</p>
       </article>`).join("\n");
 
   const body = `
@@ -1310,7 +1377,7 @@ ${flow}
 
 <section class="section section--alt">
   <div class="wrap">
-    <h2 class="section__title">${esc(c.isZh ? "各工序实拍" : "Process photos")}</h2>
+    <h2 class="section__title">${esc(c.t({ en: "Process photos", zh: "各工序实拍" }))}</h2>
 ${photoGroups}
   </div>
 </section>
@@ -1356,7 +1423,7 @@ function pageQuality(c) {
       <article class="card card--step reveal">
         <span class="card__no">${pad2(i + 1)}</span>
         <h3 class="card__title">${esc(c.t(p))}</h3>
-        <p class="card__text">${esc(c.isZh ? p.textZh : p.textEn)}</p>
+        <p class="card__text">${esc(c.pick(p, "text"))}</p>
       </article>`).join("\n");
 
   const body = `
@@ -1368,13 +1435,13 @@ ${banner(c, { title: c.t(QUALITY.title), sub: c.t(QUALITY.lead), base: "banner/b
       <h2 class="section__title">${esc(c.t(QUALITY.systemTitle))}</h2>
       <p>${esc(c.t(QUALITY.systemText))}</p>
       <ul class="ticks">
-        ${["GB/T 19001-2016 / ISO 9001:2015", c.isZh ? "覆盖铸件与加工件的设计与制造" : "Covering design and manufacture of castings and machined parts", c.isZh ? "证书在有效期内，可应要求提供" : "Currently valid; copy available on request"].map((x) => `<li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>${esc(x)}</li>`).join("\n        ")}
+        ${["GB/T 19001-2016 / ISO 9001:2015", c.t({ en: "Covering design and manufacture of castings and machined parts", zh: "覆盖铸件与加工件的设计与制造" }), c.t({ en: "Currently valid; copy available on request", zh: "证书在有效期内，可应要求提供" })].map((x) => `<li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>${esc(x)}</li>`).join("\n        ")}
       </ul>
     </div>
     <div class="split__media">
       <figure class="gallery__item gallery__item--hero">
-        <button class="gallery__btn" type="button" data-lb-group="qa" data-lb-src="${c.a("img/quality/scan-box.jpg")}" data-lb-cap="${esc(c.isZh ? "大型箱体铸件三维扫描检测" : "3D scan inspection of a large housing casting")}">
-          ${img(c, "quality/scan-box", c.isZh ? "大型箱体铸件三维扫描检测" : "3D scan inspection of a large housing casting", { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:900px) 92vw, 46vw" })}
+        <button class="gallery__btn" type="button" data-lb-group="qa" data-lb-src="${c.a("img/quality/scan-box.jpg")}" data-lb-cap="${esc(c.t({ en: "3D scan inspection of a large housing casting", zh: "大型箱体铸件三维扫描检测" }))}">
+          ${img(c, "quality/scan-box", c.t({ en: "3D scan inspection of a large housing casting", zh: "大型箱体铸件三维扫描检测" }), { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:900px) 92vw, 46vw" })}
         </button>
       </figure>
     </div>
@@ -1408,8 +1475,8 @@ ${points}
         ["packing", "成品缠绕膜包装待运", "Finished casting wrapped for shipment"],
       ].map(([n, zh, en]) => `
       <figure class="gallery__item">
-        <button class="gallery__btn" type="button" data-lb-group="qa" data-lb-src="${c.a(`img/quality/${n}.jpg`)}" data-lb-cap="${esc(c.isZh ? zh : en)}">
-          ${img(c, `quality/${n}`, c.isZh ? zh : en, { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 30vw" })}
+        <button class="gallery__btn" type="button" data-lb-group="qa" data-lb-src="${c.a(`img/quality/${n}.jpg`)}" data-lb-cap="${esc(c.t({ en, zh }))}">
+          ${img(c, `quality/${n}`, c.t({ en, zh }), { w: 1200, h: 900, thumb: true, cls: "", sizes: "(max-width:640px) 46vw, 30vw" })}
         </button>
       </figure>`).join("\n      ")}
     </div>
@@ -1420,7 +1487,7 @@ ${points}
   <div class="wrap">
     <h2 class="section__title">${esc(c.t(QUALITY.standardsTitle))}</h2>
     <dl class="speclist">
-      ${QUALITY.standards.map((s) => `<div class="speclist__row"><dt>${esc(c.t(s))}</dt><dd>${esc(c.isZh ? s.vZh : s.vEn)}</dd></div>`).join("\n      ")}
+      ${QUALITY.standards.map((s) => `<div class="speclist__row"><dt>${esc(c.t(s))}</dt><dd>${esc(c.pick(s, "v"))}</dd></div>`).join("\n      ")}
     </dl>
   </div>
 </section>
@@ -1444,7 +1511,7 @@ function pageApplications(c) {
       <article class="appcard reveal">
         <span class="appcard__icon"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-${a.icon}"></use></svg></span>
         <h3 class="appcard__title">${esc(c.t(a))}</h3>
-        <p class="appcard__text">${esc(c.isZh ? a.textZh : a.textEn)}</p>
+        <p class="appcard__text">${esc(c.pick(a, "text"))}</p>
       </article>`).join("\n");
 
   const body = `
@@ -1461,7 +1528,7 @@ ${items}
 
 <section class="section section--alt">
   <div class="wrap">
-    <h2 class="section__title">${esc(c.isZh ? "典型零件" : "Typical parts by industry")}</h2>
+    <h2 class="section__title">${esc(c.t({ en: "Typical parts by industry", zh: "典型零件" }))}</h2>
     <div class="grid grid--3">
       ${PRODUCTS.map((p) => `
       <article class="card card--product card--sm">
@@ -1553,9 +1620,9 @@ ${scans}
       <table class="table">
         <thead>
           <tr>
-            <th>${esc(c.isZh ? "专利名称" : "Patent")}</th>
-            <th>${esc(c.isZh ? "授权公告号" : "Publication no.")}</th>
-            <th>${esc(c.isZh ? "授权日期" : "Granted")}</th>
+            <th>${esc(c.t({ en: "Patent", zh: "专利名称" }))}</th>
+            <th>${esc(c.t({ en: "Publication no.", zh: "授权公告号" }))}</th>
+            <th>${esc(c.t({ en: "Granted", zh: "授权日期" }))}</th>
           </tr>
         </thead>
         <tbody>
@@ -1656,13 +1723,13 @@ ${sources.map((s) => `      <a href="${esc(s.url)}" target="_blank" rel="nofollo
     headline: c.t(n.title),
     description: c.t(n.summary),
     datePublished: publishDate(n),
-    inLanguage: c.isZh ? "zh-Hans" : "en",
+    inLanguage: c.meta.hreflang,
     mainEntityOfPage: c.canon(`news-${n.slug}.html`),
     image: `${SITE.domain}/assets/img/${n.image}.jpg`,
     articleSection: c.t(NEWS_META.categoryLabel[n.category]),
     publisher: {
       "@type": "Organization",
-      name: c.isZh ? SITE.nameZh : SITE.nameEn,
+      name: c.name,
       logo: { "@type": "ImageObject", url: `${SITE.domain}/assets/img/brand/logo-mark-square.png` },
     },
     ...(sources.length
@@ -1721,7 +1788,7 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}`;
   return page(c, {
     file: `news-${n.slug}.html`,
     active: nav("news"),
-    title: `${c.t(n.title)} | ${c.isZh ? SITE.nameZh : "FAMED"}`,
+    title: `${c.t(n.title)} | ${c.t({ en: "FAMED", zh: SITE.nameZh })}`,
     desc: c.t(n.summary).slice(0, 158),
     ogImage: n.image,
     ogType: "article",
@@ -1827,21 +1894,21 @@ ${banner(c, { title: c.t(CONTACT.title), sub: c.t(CONTACT.lead), base: "banner/b
           <span class="contact-list__ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg></span>
           <span class="contact-list__body">
             <strong>${esc(c.t(CONTACT.infoLabels.plant))}</strong>
-            <span>${esc(c.isZh ? SITE.plantZh : SITE.plantEn)}</span>
+            <span>${esc(c.plant)}</span>
           </span>
         </li>
         <li>
           <span class="contact-list__ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"></use></svg></span>
           <span class="contact-list__body">
             <strong>${esc(c.t(CONTACT.infoLabels.office))}</strong>
-            <span>${esc(c.isZh ? SITE.regZh : SITE.regEn)} · ${esc(SITE.postcode)}</span>
+            <span>${esc(c.reg)} · ${esc(SITE.postcode)}</span>
           </span>
         </li>
         <li>
           <span class="contact-list__ico"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg></span>
           <span class="contact-list__body">
             <strong>${esc(c.t(CONTACT.infoLabels.hours))}</strong>
-            <span>${esc(c.isZh ? SITE.hoursZh : SITE.hoursEn)}</span>
+            <span>${esc(c.hours)}</span>
           </span>
         </li>
         <li>
@@ -1863,7 +1930,7 @@ ${banner(c, { title: c.t(CONTACT.title), sub: c.t(CONTACT.lead), base: "banner/b
     <div class="mapbox" data-map data-lat="${SITE.lat}" data-lng="${SITE.lng}">
       <div class="mapbox__placeholder">
         <svg class="ico ico--xl" aria-hidden="true"><use href="#i-pin"></use></svg>
-        <p class="mapbox__addr">${esc(c.isZh ? SITE.plantZh : SITE.plantEn)}</p>
+        <p class="mapbox__addr">${esc(c.plant)}</p>
         <p class="mapbox__coords">${esc(SITE.coordText)}</p>
         <p class="mapbox__note">${esc(c.t(UI.mapNote))}</p>
         <button class="btn btn--primary" type="button" data-map-load>${esc(c.t(UI.mapLoad))}</button>
@@ -1902,7 +1969,7 @@ function pagePrivacy(c) {
   return page(c, {
     file: "privacy.html",
     active: { id: "privacy", file: "privacy.html" },
-    title: `${c.t(PRIVACY.metaTitle)} | ${c.isZh ? SITE.nameZh : "FAMED"}`,
+    title: `${c.t(PRIVACY.metaTitle)} | ${c.t({ en: "FAMED", zh: SITE.nameZh })}`,
     desc: c.t(PRIVACY.metaDesc),
     body,
   });
@@ -1915,10 +1982,11 @@ function page404(c) {
 <section class="section section--top">
   <div class="wrap notfound">
     <p class="notfound__code">404</p>
-    <h1 class="page-title">${esc(c.isZh ? "页面不存在" : "Page not found")}</h1>
-    <p class="section__sub">${esc(c.isZh
-      ? "这个链接可能已经失效。你可以从下面的入口继续找。"
-      : "That link no longer exists. Try one of these instead.")}</p>
+    <h1 class="page-title">${esc(c.t({ en: "Page not found", zh: "页面不存在" }))}</h1>
+    <p class="section__sub">${esc(c.t({
+      en: "That link no longer exists. Try one of these instead.",
+      zh: "这个链接可能已经失效。你可以从下面的入口继续找。",
+    }))}</p>
     <div class="notfound__links">
       <a class="btn btn--primary" href="${c.u("index.html")}">${esc(c.t(UI.breadcrumbHome))}</a>
       <a class="btn btn--outline" href="${c.u("products.html")}">${esc(c.t(UI.allProducts))}</a>
@@ -1930,8 +1998,8 @@ function page404(c) {
   return page(c, {
     file: "404.html",
     active: { id: "404", file: "404.html" },
-    title: c.isZh ? "页面不存在 | 菲美得" : "Page not found | FAMED",
-    desc: c.isZh ? "页面不存在。" : "The page you requested could not be found.",
+    title: c.t({ en: "Page not found | FAMED", zh: "页面不存在 | 菲美得" }),
+    desc: c.t({ en: "The page you requested could not be found.", zh: "页面不存在。" }),
     body,
   });
 }
@@ -2001,7 +2069,7 @@ function rfc822(dateStr) {
 
 function feed(c) {
   const home = c.canon("news.html");
-  const self = `${SITE.domain}/${c.isZh ? "zh/" : ""}feed.xml`;
+  const self = `${SITE.domain}/${c.dir ? c.dir + "/" : ""}feed.xml`;
   const items = LIVE_NEWS.map((n) => {
     const link = c.canon(`news-${n.slug}.html`);
     return `
@@ -2019,10 +2087,10 @@ function feed(c) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${esc(c.isZh ? `${SITE.nameZh} — ${NEWS_META.title.zh}` : `${SITE.nameEn} — ${NEWS_META.title.en}`)}</title>
+    <title>${esc(c.name)} — ${esc(c.t(NEWS_META.title))}</title>
     <link>${home}</link>
     <description>${esc(c.t(NEWS_META.metaDesc))}</description>
-    <language>${c.isZh ? "zh-cn" : "en"}</language>
+    <language>${c.meta.feedLang}</language>
     <lastBuildDate>${rfc822(NEWS_TODAY)}</lastBuildDate>
     <atom:link href="${self}" rel="self" type="application/rss+xml"/>
     <ttl>10080</ttl>${items}
@@ -2033,6 +2101,23 @@ function feed(c) {
 
 for (const lang of LANGS) {
   write(lang, "feed.xml", feed(ctx(lang)));
+}
+
+/* ------------------------------------------------------------ 待翻译清单 */
+
+/* 生成 tr/ru 时，凡是词典里查不到的英文都会记进 MISSING。把这些键写到
+   tools/locales/_missing.<lang>.json，交给翻译流程补齐；生成器不因此中断，
+   缺译的条目在页面上暂时回退英文。 */
+for (const lang of Object.keys(MISSING)) {
+  const keys = [...MISSING[lang]].sort((a, b) => a.localeCompare(b));
+  if (!keys.length) {
+    console.log(`  ${lang}: 词典覆盖完整，无待翻译条目`);
+    continue;
+  }
+  const dir = path.join(ROOT, "tools", "locales");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `_missing.${lang}.json`), JSON.stringify(keys, null, 2) + "\n", "utf8");
+  console.log(`  ${lang}: 待翻译 ${keys.length} 条 → tools/locales/_missing.${lang}.json`);
 }
 
 /* ------------------------------------------------------------------ 报告 */

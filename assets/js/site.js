@@ -362,6 +362,26 @@
     }
   }
 
+  /* 语言下拉：点空白处或按 Esc 关闭；同一时刻只展开一个 */
+  var langMenus = $$(".langmenu");
+  if (langMenus.length) {
+    document.addEventListener("click", function (e) {
+      langMenus.forEach(function (d) {
+        if (!d.contains(e.target)) d.open = false;
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      langMenus.forEach(function (d) { d.open = false; });
+    });
+    langMenus.forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        langMenus.forEach(function (o) { if (o !== d) o.open = false; });
+      });
+    });
+  }
+
   var subnav = $(".subnav");
   if (subnav && "IntersectionObserver" in window) {
     var links = $$(".subnav__link", subnav);

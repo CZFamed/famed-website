@@ -1,6 +1,6 @@
 # 沧州菲美得机械设备有限公司 官网（前期开发版）
 
-中英双语静态官网原型，按《菲美得官网-模板选型与建站方案》确立的栏目架构与外贸打法实现，
+中、英、土、俄四语静态官网，按《菲美得官网-模板选型与建站方案》确立的栏目架构与外贸打法实现，
 事实与数据来自《沧州菲美得机械设备有限公司-深度调研报告》。
 
 生成日期：2026-09-12
@@ -10,7 +10,7 @@
 ## 一、怎么打开
 
 **方式 1（最简单）**：直接双击站点根目录的 `index.html`，浏览器即可打开。
-中英文切换、图片灯箱、表单校验在 `file://` 协议下都已验证可用。
+四语切换、图片灯箱、表单校验在 `file://` 协议下都已验证可用。
 
 **方式 2（推荐，效果与上线一致）**：起一个本地服务再访问。
 
@@ -30,8 +30,10 @@ node tools/serve.mjs          # 然后浏览器打开 http://localhost:5173/
 
 | 目录 / 文件 | 说明 |
 |---|---|
-| `index.html` 等 20 个 `.html` | **英文站**（默认，主入口） |
-| `zh\*.html` | **中文站**（20 个页面，与英文站一一对应） |
+| `index.html` 等 28 个 `.html` | **英文站**（默认，主入口） |
+| `zh\*.html` | **中文站**（28 个页面，与英文站一一对应） |
+| `tr\*.html` | **土耳其语站**（28 个页面，整站翻译） |
+| `ru\*.html` | **俄语站**（28 个页面，整站翻译） |
 | `assets\css\site.css` | 全站样式（设计系统 + 组件，无第三方依赖）。响应式断点集中在文件末尾 §9：1240 / 1120 / 1080 / 1024 / 760 / 480 / 420 / 360 |
 | `assets\js\site.js` | 全站交互（导航、灯箱、手风琴、表单、Cookie 同意等） |
 | `assets\img\` | 已裁切压缩的图片素材（WebP + JPEG 双格式） |
@@ -73,7 +75,7 @@ node tools/serve.mjs          # 然后浏览器打开 http://localhost:5173/
 
 ```powershell
 cd "D:\agent开发\菲美得\公司网站"
-node tools/generate_site.mjs      # 重新生成全部 38 个 HTML
+node tools/generate_site.mjs      # 重新生成全部 112 个 HTML（4 语 × 28 页）
 ```
 
 | 想改什么 | 改哪个文件 |
@@ -87,6 +89,9 @@ node tools/generate_site.mjs      # 重新生成全部 38 个 HTML
 | 通用按钮文字（"获取报价"等） | `tools\content.mjs` → `UI` |
 
 > 所有文案都是 `{ en: "…", zh: "…" }` 结构，中英文在一起改，不会漏。
+> 土耳其语、俄语不放数据文件，放在 `tools\locales\tr.json` / `ru.json`，以英文原文为键；
+> 改完英文后重跑生成器，终端会提示缺失条数，并写 `tools\locales\_missing.<语言>.json`。
+> 新增语种：在 `tools\i18n.mjs` 的 `LOCALES` 里加一项，再补一份 `tools\locales\<语言>.json` 即可。
 
 ### 新闻详情页的正文配图
 
@@ -316,7 +321,7 @@ powershell -File tools\publish_github.ps1 -IncludeNonSource
 
 ## 十、部署上线（腾讯云 Lighthouse + nginx）
 
-线上地址：<https://www.czfamed.com/>（英文在根目录，中文在 `/zh/`）。
+线上地址：<https://www.czfamed.com/>（英文在根目录，中文 `/zh/`，土耳其语 `/tr/`，俄语 `/ru/`）。
 链路：**改内容 → 重新生成 → 推 GitHub → 服务器 `git pull`**。
 
 服务器：腾讯云轻量应用服务器 `43.172.68.85`（OpenCloudOS），网站目录 `/var/www/famed-website`

@@ -13,13 +13,15 @@ export const EDGE =
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class CDP {
-  constructor(ws) {
+  constructor(ws, { sessionId = null } = {}) {
     this.ws = ws;
+    this.sessionId = sessionId;
     this.id = 0;
     this.pending = new Map();
     this.events = [];
     ws.addEventListener("message", (ev) => {
       const msg = JSON.parse(ev.data);
+      if (process.env.CDP_DEBUG) console.log("[cdp]", String(ev.data).slice(0, 160));
       if (msg.id && this.pending.has(msg.id)) {
         const { resolve, reject } = this.pending.get(msg.id);
         this.pending.delete(msg.id);
@@ -34,7 +36,9 @@ export class CDP {
     const id = ++this.id;
     return new Promise((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
-      this.ws.send(JSON.stringify({ id, method, params }));
+      const payload = { id, method, params };
+      if (this.sessionId) payload.sessionId = this.sessionId;
+      this.ws.send(JSON.stringify(payload));
       setTimeout(() => {
         if (this.pending.has(id)) {
           this.pending.delete(id);
@@ -116,17 +120,24 @@ export async function launchEdge({ port = 9333 } = {}) {
   }
   if (!info) throw new Error("无头 Edge 启动失败");
 
-  // /json/version 的 ws 是浏览器级连接，Page/Runtime 域要连到具体页面目标上
+  // /json/version 的 ws 是浏览器级连接；Edge 158 起页面级 ws 不再应答命令，
+  // 因此连浏览器目标再 Target.attachToTarget(flatten) 拿到 sessionId。
   const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   const target = targets.find((t) => t.type === "page" && t.webSocketDebuggerUrl);
   if (!target) throw new Error("找不到可用的页面目标");
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  const ws = new WebSocket(info.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
     ws.addEventListener("open", resolve, { once: true });
     ws.addEventListener("error", reject, { once: true });
   });
 
   const cdp = new CDP(ws);
+  const { sessionId } = await cdp.send("Target.attachToTarget", {
+    targetId: target.id,
+    flatten: true,
+  });
+  if (!sessionId) throw new Error("附加页面目标失败");
+  cdp.sessionId = sessionId;
   await cdp.send("Page.enable");
   await cdp.send("Runtime.enable");
 

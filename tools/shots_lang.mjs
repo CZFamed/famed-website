@@ -16,6 +16,11 @@ const SHOTS = [
   ["ru-04-手机-抽屉", "/ru/index.html", MOB, "drawer"],
   ["ru-05-手机-页脚语言菜单", "/ru/contact.html", MOB, "openFooter"],
   ["tr-06-产品页", "/tr/product-pump-valve-parts.html", DESK, "none"],
+  ["tr-07-新闻列表", "/tr/news.html", DESK, "none"],
+  ["tr-08-新闻详情", "/tr/news-dokum-kalite-dosyasi.html", DESK, "none"],
+  ["ru-09-新闻列表", "/ru/news.html", DESK, "none"],
+  ["ru-10-新闻详情", "/ru/news-logistika-kitaj-rossija.html", DESK, "none"],
+  ["en-11-新闻列表-对照", "/news.html", DESK, "none"],
 ];
 
 fs.mkdirSync(OUT, { recursive: true });

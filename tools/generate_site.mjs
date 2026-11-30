@@ -143,9 +143,13 @@ function ctx(lang) {
 function langSwitch(c, active, variant = "top") {
   const label = esc(c.t(UI.language));
   const file = active?.file ?? "index.html";
+  /* alts：这一页实际存在的语种。语种专属的新闻稿只在本语种生成，
+     其它语种没有同文件，菜单里改指向对应语种的新闻列表，避免 404。 */
+  const alts = active?.alts ?? null;
   const links = LOCALES.map((l) => {
     const on = l.key === c.lang;
-    return `<li><a class="langmenu__link${on ? " is-active" : ""}" href="${c.urlIn(l.key, file)}" hreflang="${l.hreflang}" lang="${l.htmlLang}"${on ? ' aria-current="true"' : ""}>${esc(l.label)}${on ? `<svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>` : ""}</a></li>`;
+    const href = !alts || alts.includes(l.key) ? c.urlIn(l.key, file) : c.urlIn(l.key, "news.html");
+    return `<li><a class="langmenu__link${on ? " is-active" : ""}" href="${href}" hreflang="${l.hreflang}" lang="${l.htmlLang}"${on ? ' aria-current="true"' : ""}>${esc(l.label)}${on ? `<svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>` : ""}</a></li>`;
   }).join("\n            ");
   return `<details class="langmenu langmenu--${variant}">
             <summary class="langmenu__btn" aria-label="${label}" title="${label}"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg><span>${esc(c.meta.short)}</span><svg class="ico ico--chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary>
@@ -234,7 +238,7 @@ function chart(c, ch) {
       </figure>`;
 }
 
-function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "website", extraLd = [] }) {
+function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "website", extraLd = [], alts = null }) {
   const ogUrl = `${SITE.domain}/assets/img/${ogImage}.jpg`;
   const jsonld = [
     {
@@ -262,11 +266,14 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
       ],
     },
   ];
-  const hreflang = LOCALES.map(
+  /* 只对本页确实存在的语种发声明的 hreflang；x-default 优先英文，英文缺席时用首个可用语种 */
+  const headLangs = alts ? LOCALES.filter((l) => alts.includes(l.key)) : LOCALES;
+  const hreflang = headLangs.map(
     (l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${SITE.domain}/${l.dir ? l.dir + "/" : ""}${file}">`
   ).join("\n");
+  const xDefault = `${SITE.domain}/${headLangs[0]?.dir ? headLangs[0].dir + "/" : ""}${file}`;
   return `<!DOCTYPE html>
-<html lang="${c.meta.htmlLang}">
+<html lang="${c.meta.htmlLang}"${alts ? ` data-langs="${alts.join(",")}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -274,7 +281,7 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${c.canon(file)}">
 ${hreflang}
-<link rel="alternate" hreflang="x-default" href="${SITE.domain}/${file}">
+<link rel="alternate" hreflang="x-default" href="${xDefault}">
 <link rel="alternate" type="application/rss+xml" title="${esc(c.t({ en: "FAMED News", zh: "菲美得新闻资讯" }))}" href="${c.u("feed.xml")}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(c.name)}">
@@ -283,7 +290,7 @@ ${hreflang}
 <meta property="og:url" content="${c.canon(file)}">
 <meta property="og:image" content="${ogUrl}">
 <meta property="og:locale" content="${c.meta.ogLocale}">
-${LOCALES.filter((l) => l.key !== c.lang).map((l) => `<meta property="og:locale:alternate" content="${l.ogLocale}">`).join("\n")}
+${headLangs.filter((l) => l.key !== c.lang).map((l) => `<meta property="og:locale:alternate" content="${l.ogLocale}">`).join("\n")}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e2a47">
 <link rel="icon" href="${c.a("img/brand/favicon.svg")}" type="image/svg+xml">
@@ -630,20 +637,26 @@ function sprite() {
     .join("")}</svg>`;
 }
 
-function page(c, { file, active, title, desc, body, ogImage, ogType, extraLd }) {
-  return `${head(c, { file, title, desc, ogImage, ogType, extraLd })}
+function page(c, { file, active, title, desc, body, ogImage, ogType, extraLd, alts = null }) {
+  const act = alts ? { ...active, alts } : active;
+  return `${head(c, { file, title, desc, ogImage, ogType, extraLd, alts })}
 ${sprite()}
-${topbar(c, active)}
-${header(c, active)}
+${topbar(c, act)}
+${header(c, act)}
 <main id="main">
 ${body}
 </main>
-${footer(c, active)}
+${footer(c, act)}
 <script src="${c.a("js/site.js")}" defer></script>
 </body>
 </html>
 `;
 }
+
+/* 新闻的语种归属：n.langs 缺省表示四语通发；写了就只在列出的语种出现。
+   语种专属稿件（例如土耳其市场的采购指南）只在本地生成页面、进本地列表与 feed。 */
+const newsAlts = (n) => n.langs || LANGS;
+const visibleNews = (lang) => LIVE_NEWS.filter((n) => newsAlts(n).includes(lang));
 
 /* ------------------------------------------------------------------ 首页 */
 
@@ -707,7 +720,7 @@ function pageHome(c) {
         </button>
       </figure>`).join("\n");
 
-  const news = LIVE_NEWS.slice(0, 3).map((n) => `
+  const news = visibleNews(c.lang).slice(0, 3).map((n) => `
       <article class="news__item">
         <a class="news__media" href="${c.u(`news-${n.slug}.html`)}" tabindex="-1" aria-hidden="true">
           ${img(c, n.image, c.t(n.title), { w: 1600, h: 900, thumb: true, cls: "", sizes: "(max-width:768px) 92vw, 31vw" })}
@@ -1308,7 +1321,7 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}
 
   return page(c, {
     file: `product-${p.slug}.html`,
-    active: nav("products"),
+    active: { ...nav("products"), file: `product-${p.slug}.html` },
     title: `${c.t(p.name)} | ${c.name}`,
     desc: `${c.t(p.tagline)} — ${c.t(p.intro[0]).slice(0, 110)}`,
     ogImage: `products/${p.slug}/01`,
@@ -1648,7 +1661,8 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}`;
 /* ---------------------------------------------------------------- 新闻资讯 */
 
 function pageNews(c) {
-  const items = LIVE_NEWS.map((n) => `
+  const list = visibleNews(c.lang);
+  const items = list.map((n) => `
       <article class="news__item" data-category="${esc(n.category)}">
         <a class="news__media" href="${c.u(`news-${n.slug}.html`)}" tabindex="-1" aria-hidden="true">
           ${img(c, n.image, c.t(n.title), { w: 1600, h: 900, thumb: true, cls: "", sizes: "(max-width:768px) 92vw, 46vw" })}
@@ -1662,12 +1676,12 @@ function pageNews(c) {
       </article>`).join("\n");
 
   /* 分类筛选：只渲染"确实有内容"的分类；没有 JS 时全部条目照常显示 */
-  const used = NEWS_CATEGORIES.filter((k) => LIVE_NEWS.some((n) => n.category === k));
+  const used = NEWS_CATEGORIES.filter((k) => list.some((n) => n.category === k));
   const chips = used.length > 1
     ? `
     <nav class="chips chips--filter" aria-label="${esc(c.t(NEWS_META.filterLabel))}">
-      <button class="chip is-active" type="button" data-news-filter="all" aria-pressed="true">${esc(c.t(NEWS_META.filterAll))}<span class="chip__n">${LIVE_NEWS.length}</span></button>
-${used.map((k) => `      <button class="chip" type="button" data-news-filter="${esc(k)}" aria-pressed="false">${esc(c.t(NEWS_META.categoryLabel[k]))}<span class="chip__n">${LIVE_NEWS.filter((n) => n.category === k).length}</span></button>`).join("\n")}
+      <button class="chip is-active" type="button" data-news-filter="all" aria-pressed="true">${esc(c.t(NEWS_META.filterAll))}<span class="chip__n">${list.length}</span></button>
+${used.map((k) => `      <button class="chip" type="button" data-news-filter="${esc(k)}" aria-pressed="false">${esc(c.t(NEWS_META.categoryLabel[k]))}<span class="chip__n">${list.filter((n) => n.category === k).length}</span></button>`).join("\n")}
     </nav>`
     : "";
 
@@ -1698,7 +1712,7 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}`;
 
 function pageNewsItem(c, n) {
   /* 相关阅读：同分类优先，其余按时间补齐——相关性更高的内链对收录与读物体验都更好 */
-  const pool = LIVE_NEWS.filter((x) => x.slug !== n.slug);
+  const pool = visibleNews(c.lang).filter((x) => x.slug !== n.slug);
   const others = [
     ...pool.filter((x) => x.category === n.category),
     ...pool.filter((x) => x.category !== n.category),
@@ -1787,12 +1801,13 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}`;
 
   return page(c, {
     file: `news-${n.slug}.html`,
-    active: nav("news"),
+    active: { ...nav("news"), file: `news-${n.slug}.html` },
     title: `${c.t(n.title)} | ${c.t({ en: "FAMED", zh: SITE.nameZh })}`,
     desc: c.t(n.summary).slice(0, 158),
     ogImage: n.image,
     ogType: "article",
     extraLd: [articleLd],
+    alts: n.langs || null,
     body,
   });
 }
@@ -2006,7 +2021,7 @@ function page404(c) {
 
 /* ------------------------------------------------------------------ 主流程 */
 
-const ROUTES = [
+const BASE_ROUTES = [
   { file: "index.html", render: pageHome, priority: "1.0", freq: "weekly" },
   { file: "about.html", render: pageAbout, priority: "0.8", freq: "monthly" },
   { file: "culture.html", render: pageCulture, priority: "0.7", freq: "monthly" },
@@ -2021,20 +2036,26 @@ const ROUTES = [
   { file: "privacy.html", render: pagePrivacy, priority: "0.2", freq: "yearly" },
   { file: "404.html", render: page404, priority: "0.1", freq: "yearly" },
   ...PRODUCTS.map((p) => ({ file: `product-${p.slug}.html`, render: (c) => pageProduct(c, p), priority: "0.7", freq: "monthly" })),
-  ...LIVE_NEWS.map((n) => ({ file: `news-${n.slug}.html`, render: (c) => pageNewsItem(c, n), priority: "0.5", freq: "yearly" })),
 ];
 
+/* 新闻详情页按语种生成：只给该稿实际覆盖的语种写文件 */
+const expectedByLang = new Map();
 for (const lang of LANGS) {
   const c = ctx(lang);
-  for (const r of ROUTES) {
+  const routes = [
+    ...BASE_ROUTES,
+    ...visibleNews(lang).map((n) => ({ file: `news-${n.slug}.html`, render: (cc) => pageNewsItem(cc, n) })),
+  ];
+  expectedByLang.set(lang, new Set(routes.map((r) => r.file)));
+  for (const r of routes) {
     write(lang, r.file, r.render(c));
   }
 }
 
 /* 清理改名后遗留的旧页面（只删本生成器产出的 .html） */
-const expected = new Set(ROUTES.map((r) => r.file));
 for (const lang of LANGS) {
   if (!fs.existsSync(OUT[lang])) continue;
+  const expected = expectedByLang.get(lang);
   for (const f of fs.readdirSync(OUT[lang])) {
     if (f.endsWith(".html") && !expected.has(f)) {
       fs.unlinkSync(path.join(OUT[lang], f));
@@ -2070,7 +2091,7 @@ function rfc822(dateStr) {
 function feed(c) {
   const home = c.canon("news.html");
   const self = `${SITE.domain}/${c.dir ? c.dir + "/" : ""}feed.xml`;
-  const items = LIVE_NEWS.map((n) => {
+  const items = visibleNews(c.lang).map((n) => {
     const link = c.canon(`news-${n.slug}.html`);
     return `
     <item>

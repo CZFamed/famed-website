@@ -29,6 +29,8 @@ for (const LANG of LANGS) {
   const files = fs.readdirSync(LANG).filter((f) => f.endsWith(".html")).sort();
   let total = 0;
   for (const f of files) {
+    /* 语种专属稿没有英文对照页，跳过（这些页面本就是单语内容） */
+    if (!fs.existsSync(f)) continue;
     const en = new Set(textLines(fs.readFileSync(f, "utf8")));
     const page = textLines(fs.readFileSync(path.join(LANG, f), "utf8"));
     const leaks = page.filter((s) => en.has(s) && /[A-Za-z]{4}/.test(s) && s.split(/\s+/).length >= 2 && !ALLOW.some((r) => r.test(s)));

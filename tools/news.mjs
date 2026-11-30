@@ -1,7 +1,13 @@
 /**
  * 新闻资讯。内容依据公开披露信息整理（环评批复、备案、资质认定），
  * 上线前建议由公司确认表述口径。
+ *
+ * 语种归属：每条稿件的 langs 字段缺省表示四语通发（en/zh/tr/ru）；
+ * 语种专属稿件写 langs:["tr"] 等，只在对应语种生成页面、进列表与 feed。
+ * 专属稿件放在 news-locale.mjs，避免这个文件继续变长。
  */
+
+import { LOCALE_NEWS } from "./news-locale.mjs";
 
 export const NEWS_META = {
   title: { en: "News & Updates", zh: "新闻资讯" },
@@ -46,7 +52,7 @@ export const NEWS_META = {
   },
 };
 
-export const NEWS = [
+const BASE_NEWS = [
   /* ---- 行业动态 · 试刊（面向全球买家）---- */
   {
     slug: "drewry-wci-22-oct-2026",
@@ -455,6 +461,7 @@ export const NEWS = [
   },
   {
     slug: "us-rebar-duties-bulgaria-egypt-vietnam",
+    langs: ["en", "zh"],
     date: "2026-09-18",
     dateText: { en: "18 September 2026", zh: "2026 年 9 月 18 日" },
     category: "industry",
@@ -1316,6 +1323,7 @@ export const NEWS = [
   },
   {
     slug: "specialised-sme",
+    langs: ["en", "zh"],
     date: "2024-03-28",
     dateText: { en: "28 March 2024", zh: "2024 年 3 月 28 日" },
     category: "certification",
@@ -1363,6 +1371,7 @@ export const NEWS = [
   },
   {
     slug: "high-tech-enterprise",
+    langs: ["en", "zh"],
     date: "2023-11-01",
     dateText: { en: "2023", zh: "2023 年" },
     category: "certification",
@@ -1409,6 +1418,9 @@ export const NEWS = [
     ],
   },
 ];
+
+/* 全部稿件 = 全球通发稿 + 语种专属稿 */
+export const NEWS = [...BASE_NEWS, ...LOCALE_NEWS];
 
 /* ------------------------------------------------- 发布状态、排期与草稿
 

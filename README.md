@@ -45,7 +45,7 @@ node tools/serve.mjs          # 然后浏览器打开 http://localhost:5173/
 | `_预览截图\` | 各页面预览截图：桌面端 13 张 + 手机端整页长图 10 张（**上线时不要上传**）；`旧版\` 是改版前的两张手机截图 |
 | `交付说明.md` | 设计说明、占位内容清单、待确认事项、上线清单 |
 
-### 页面清单（中英各 20 页）
+### 页面清单（四语各 28 页）
 
 ```
 首页                    index.html
@@ -59,7 +59,7 @@ node tools/serve.mjs          # 然后浏览器打开 http://localhost:5173/
 质量控制                quality.html         质量体系 / 6 个控制点 / 检测设备 / 执行标准
 应用领域                applications.html    9 个下游行业
 资质荣誉                certificates.html    4 项认定 + 5 张证书扫描件 + 5 项合规 + 专利表
-新闻资讯                news.html + 4 篇详情
+新闻资讯                news.html + 18 篇详情（含分语种稿）
 常见问题                faq.html             10 问，带 FAQ 结构化数据
 联系我们                contact.html         询盘表单 + 联系方式 + 点击加载地图
 隐私政策                privacy.html         GDPR/Cookie 说明
@@ -85,7 +85,8 @@ node tools/generate_site.mjs      # 重新生成全部 112 个 HTML（4 语 × 2
 | 首页各区块文案 | `tools\content.mjs` → `HOME` |
 | 关于我们 / 制造能力 / 质量 / 应用 / 资质 / FAQ / 联系 / 隐私 | `tools\content.mjs` 对应导出对象 |
 | 产品品类、参数表、图片张数 | `tools\products.mjs` |
-| 新闻条目 | `tools\news.mjs` |
+| 新闻条目（公司动态、全球行业动态） | `tools\news.mjs` |
+| 土/俄专属新闻稿 | `tools\news-locale.mjs` |
 | 通用按钮文字（"获取报价"等） | `tools\content.mjs` → `UI` |
 
 > 所有文案都是 `{ en: "…", zh: "…" }` 结构，中英文在一起改，不会漏。
@@ -114,6 +115,18 @@ figures: [
 想用新照片，先按上一节"换图片"把图生成出来，再在这里引用。
 选图前建议先在 `assets\img\manifest.json` 里查 `rag_description`
 确认那张照片的实际画面内容，别按文件名猜（历史上踩过这个坑）。
+
+### 分语种新闻（`langs` 字段）
+
+默认一篇稿子四语都发。只想发某几个语种时，在条目里加 `langs`，例如：
+
+```js
+langs: ["en", "zh"],   // 只在英文、中文站出现
+```
+
+规则：列表、分类筛选、相关阅读、首页最新三条和 RSS 都按当前语种过滤；`langs` 里没有的语种不生成该详情页，`hreflang` 也只声明实际存在的语种。语言菜单切到缺稿语种时，会落到该语种的 `news.html`。
+
+土/俄专属稿放在 `tools\news-locale.mjs`（结构与 `news.mjs` 相同，只写自己语种的字段），与通用稿合并后一起排期。改完重跑生成器，`node tools/check_site.mjs` 会按 `langs` 校验字段是否齐全。
 
 ### 换图片
 

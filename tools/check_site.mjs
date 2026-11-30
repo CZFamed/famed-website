@@ -156,10 +156,12 @@ for (const n of NEWS) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date || "")) problems.push(`${where}：date 必须是 YYYY-MM-DD`);
   if (n.publishAt && !/^\d{4}-\d{2}-\d{2}$/.test(n.publishAt)) problems.push(`${where}：publishAt 必须是 YYYY-MM-DD`);
   if (n.draft === true) continue; /* 草稿：只要求 slug 不撞车，正文可以还没写完 */
+  /* 语种专属稿用 langs 声明自己有哪些语言版本，缺 en/zh 是正常的 */
+  const langs = Array.isArray(n.langs) && n.langs.length ? n.langs : ["en", "zh"];
   if (!NEWS_META.categoryLabel[n.category]) problems.push(`${where}：category「${n.category}」不在 NEWS_META.categoryLabel 里`);
 
   for (const field of ["title", "summary", "dateText"]) {
-    for (const lang of ["en", "zh"]) {
+    for (const lang of langs) {
       if (!n[field] || !n[field][lang]) problems.push(`${where}：${field}.${lang} 缺失（生成器要求中英双语齐全）`);
     }
   }
@@ -168,7 +170,7 @@ for (const n of NEWS) {
     problems.push(`${where}：body 为空`);
   } else {
     n.body.forEach((p, i) => {
-      for (const lang of ["en", "zh"]) {
+      for (const lang of langs) {
         if (!p[lang]) problems.push(`${where}：body 第 ${i + 1} 段缺 ${lang}`);
       }
     });
@@ -186,20 +188,20 @@ for (const n of NEWS) {
       problems.push(`${where}：第 ${i + 1} 张正文配图 assets/img/${f.img}.jpg 不存在`);
     }
     if (!(f.after >= 1)) problems.push(`${where}：第 ${i + 1} 张正文配图的 after 必须是 ≥1 的整数`);
-    for (const lang of ["en", "zh"]) {
+    for (const lang of langs) {
       if (!f.caption || !f.caption[lang]) problems.push(`${where}：第 ${i + 1} 张正文配图缺 caption.${lang}`);
     }
   });
 
   (n.charts || []).forEach((ch, i) => {
     const where2 = `${where}：第 ${i + 1} 张数据图`;
-    for (const lang of ["en", "zh"]) {
+    for (const lang of langs) {
       if (!ch.title || !ch.title[lang]) problems.push(`${where2}缺 title.${lang}`);
     }
     if (!Array.isArray(ch.items) || !ch.items.length) problems.push(`${where2}没有数据项（items）`);
     else ch.items.forEach((it, j) => {
       if (!Number.isFinite(Number(it.value))) problems.push(`${where2}第 ${j + 1} 项的 value 必须是数字`);
-      for (const lang of ["en", "zh"]) {
+      for (const lang of langs) {
         if (!it.label || !it.label[lang]) problems.push(`${where2}第 ${j + 1} 项缺 label.${lang}`);
       }
     });

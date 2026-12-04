@@ -1,0 +1,250 @@
+[
+  {
+    "name": "乔治费歇尔",
+    "nameEn": "Georg Fischer Ltd.",
+    "industry": "工业制造（管路系统/金属加工/汽车铸件）",
+    "country": "瑞士",
+    "url": "https://www.georgfischer.com/en/about-gf/values.html",
+    "hasCulturePage": true,
+    "layers": ["价值观"],
+    "valueCount": 3,
+    "style": "三值清单体：『价值名 is about 一句定义』+散句阐释，末尾一问句（How can you make it win?）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "A shared corporate culture forms the foundation for sustainable corporate development – and is all the more important with growing internationalization.", "url": "https://www.georgfischer.com/en/about-gf/values.html"},
+      {"text": "Caring is about being part of a team. We can only win as a team. Our caring culture is key to creating a supportive, trustful and collaborative environment.", "url": "https://www.georgfischer.com/en/about-gf/values.html"},
+      {"text": "Learning is about having an open mind. In a fast-changing world, we have to be open to new ideas, concepts and methods.", "url": "https://www.georgfischer.com/en/about-gf/values.html"}
+    ],
+    "note": "标题 Values and Purpose；三值 Caring/Learning/Performance（2021 年报 PDF 佐证）；页面有 Akamai 防护，正文据检索索引；德语与英语版并存。"
+  },
+  {
+    "name": "伟尔集团",
+    "nameEn": "The Weir Group PLC",
+    "industry": "矿业装备/工程",
+    "country": "英国",
+    "url": "https://www.global.weir/about-weir/our-values/",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观"],
+    "valueCount": 5,
+    "style": "五条价值观名称清单；另设 How we work 页以第二人称逐条解释『values in practice』",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Our values shape everyday life at Weir — guiding how we work together, treat each other, how we keep one another safe, and how we solve meaningful problems with customers across the world.", "url": "https://www.global.weir/careers/how-we-work/"},
+      {"text": "Safety is our starting point — always. You're empowered to speak up, stop work if something doesn't feel right, and look out for the people around you.", "url": "https://www.global.weir/careers/how-we-work/"},
+      {"text": "These values are embedded in our strategy, governance and ways of working, and apply to everyone across Weir.", "url": "https://www.global.weir/about-weir/our-values/"}
+    ],
+    "note": "五值 Thinking Safety First / Delighting Your Customer / Doing the Right Thing / Aiming High / Respecting Each Other；页面 JS 渲染，正文据检索索引；另有目的声明（improving the safety, efficiency and sustainability of extracting the natural resources）。"
+  },
+  {
+    "name": "苏尔寿",
+    "nameEn": "Sulzer Ltd",
+    "industry": "工业工程/流体设备",
+    "country": "瑞士",
+    "url": "https://www.sulzer.com/en/shared/about-us/our-principles",
+    "hasCulturePage": true,
+    "layers": ["价值观"],
+    "valueCount": 4,
+    "style": "四条原则+每条 3–4 个动名词短语并列，段首第一人称复数",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Our entrepreneurial and collaborative culture is based on four principles. These principles apply to everyone at Sulzer and guide us in how we work together and engage with others.", "url": "https://www.sulzer.com/en/shared/about-us/our-principles"},
+      {"text": "Our four principles (Seize opportunities, Own it, Team up and Create value) form the cornerstone of our entrepreneurial and collaborative culture.", "url": "https://www.sulzer.com/en/careers"},
+      {"text": "Being open to ideas and feedback", "url": "https://www.sulzer.com/en/shared/about-us/our-principles"}
+    ],
+    "note": "页面标题 Our principles；四原则 Seize opportunities / Own it / Team up / Create value；web_fetch 只返回标题，正文据检索索引。"
+  },
+  {
+    "name": "福伊特",
+    "nameEn": "Voith GmbH & Co. KGaA",
+    "industry": "工业技术（水电/造纸/驱动）",
+    "country": "德国",
+    "url": "https://www.voith.com/corp-en/careers/working-at-voith.html",
+    "hasCulturePage": true,
+    "layers": ["价值观", "作风"],
+    "valueCount": 5,
+    "style": "招聘页三词标题（Goal-oriented, innovative, respectful）+四块 How we work together 卡片；五条价值观另见合规手册散句列举",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "An open culture of discussion and criticism are important components for the implementation of our values: Ambition, Innovation, Reliability, Fairness and Sustainability - and thus for Voith's success.", "url": "https://www.voith.com/corp-en/vp_india_code-of-conduct_2026-01-updated.pdf"},
+      {"text": "Our attitude determines the way we act – as a global tech company that strives to promote innovation as well as a traditional family firm that assumes responsibility and wants to secure our future.", "url": "https://www.voith.com/corp-en/careers/working-at-voith/why-voith.html"},
+      {"text": "We follow clear guidelines and values that ground our decisions and actions.", "url": "https://www.voith.com/corp-en/careers/working-at-voith.html"}
+    ],
+    "note": "无独立价值观栏目；五值 Ambition / Innovation / Reliability / Fairness / Sustainability 见 Code of Conduct，文化表述集中在招聘站 Working at Voith 与 Why Voith。"
+  },
+  {
+    "name": "曼恩能源方案",
+    "nameEn": "Everllence (formerly MAN Energy Solutions)",
+    "industry": "船舶动力/能源装备",
+    "country": "德国",
+    "url": "https://www.everllence.com/career/working-at-everllence",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号"],
+    "valueCount": 3,
+    "style": "品牌口号句+短句排比（Many faces, one team / Innovative yet grounded…）+叙事段，夹量化事实块",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": true,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We give it all for zero and for you.", "url": "https://www.everllence.com/career/working-at-everllence"},
+      {"text": "What defines Everllence is not just what we do. It's how we work together every day. Across teams, functions and locations. With a shared ambition to achieve something big. And a grounded, human way of doing it.", "url": "https://www.everllence.com/career/working-at-everllence"},
+      {"text": "Together we are all for zero and deliver sustainable energy where it's needed most.", "url": "https://www.everllence.com/career/working-at-everllence"}
+    ],
+    "note": "原 MAN Energy Solutions，2025-06 更名 Everllence；无独立价值观页，文化内容在 Career / Working at Everllence 页；三条雇主品牌式价值 Curiosity / Courage / Collaboration；量化块含 50% 全球贸易、15,000+ 员工、140 地点。"
+  },
+  {
+    "name": "瓦锡兰",
+    "nameEn": "Wärtsilä Corporation",
+    "industry": "船舶与能源动力",
+    "country": "芬兰",
+    "url": "https://www.wartsila.com/about/strategy",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "干部标准"],
+    "valueCount": 3,
+    "style": "战略叙事体：why/where/how 三问分节，关键词再拆词释义（Enabling / Sustainable / Societies）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Our strategy, The Wärtsilä Way, answers three questions in terms of company direction: why, where and how.", "url": "https://www.wartsila.com/about/strategy"},
+      {"text": "Enabling sustainable societies through innovation in technology and services", "url": "https://www.wartsila.com/about/strategy"},
+      {"text": "Wärtsilä's values unite everyone in the company and bring the strategy to life by guiding our behaviour when working together. Wärtsilä's values are Customer success, Passion, and Performance.", "url": "https://www.wartsila.com/about/strategy"}
+    ],
+    "note": "文化内容并入 About > Strategy（The Wärtsilä Way），无独立文化栏目；3 条价值观+3 条领导力模型；目标定位 Shaping the Decarbonisation of Marine and Energy。"
+  },
+  {
+    "name": "布德鲁斯",
+    "nameEn": "Buderus (Bosch Home Comfort Group)",
+    "industry": "供暖与暖通（博世集团）",
+    "country": "德国",
+    "url": "https://www.buderus.de/de/unternehmen/jobs-und-karriere",
+    "hasCulturePage": true,
+    "layers": ["使命", "历史"],
+    "valueCount": 0,
+    "style": "『Das ist unsere Mission:』三条『标题：解释』条目+『Wir punkten mit…』三条强项排比",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Wir haben den Kunden im Fokus: Wir entwickeln unsere Produkte nach den Bedürfnissen unserer Kunden, die Kundenorientierung ist ein entscheidender Faktor für uns.", "url": "https://www.buderus.de/de/unternehmen/jobs-und-karriere"},
+      {"text": "Herausragende Leistung: Das Bessere ist der Feind des Guten.", "url": "https://www.buderus.de/de/unternehmen/jobs-und-karriere"},
+      {"text": "Unser hoher Erfindungsreichtum: In einem sich schnell ändernden Umfeld gestalten wir vorausschauend die Entwicklung durch kreative, moderne Produkte mit.", "url": "https://www.buderus.de/de/unternehmen/jobs-und-karriere"}
+    ],
+    "note": "无独立文化栏目，文化内容集中在德文招聘页（使命三条+强项三条）；品牌 1731 年创立、逾 275 年历史，属 Bosch Home Comfort Group；英文站有 What we stand for 板块。"
+  },
+  {
+    "name": "福士科",
+    "nameEn": "Foseco International Ltd.",
+    "industry": "铸造材料/铸造技术（Vesuvius 旗下）",
+    "country": "英国",
+    "url": "https://www.foseco.com/en/about-us",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [],
+    "note": "官网无企业文化/价值观栏目；About us 仅公司定位与能力清单，价值观需回溯母公司 Vesuvius 的 CORE 四值；Foseco 自述为 Vesuvius 铸造技术品牌。"
+  },
+  {
+    "name": "维苏威",
+    "nameEn": "Vesuvius plc",
+    "industry": "熔融金属流量工程/耐火材料",
+    "country": "英国",
+    "url": "https://www.vesuvius.com/en/sustainability/our-people/core-values.html",
+    "hasCulturePage": true,
+    "layers": ["价值观", "行为准则"],
+    "valueCount": 4,
+    "style": "CORE 缩略词四值，每值下列『I …』第一人称行为承诺清单",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "The Group's CORE Values: Courage, Ownership, Respect and Energy are actively supporting the Group's priorities, encouraging consistent behaviours across the Group to sustain our business success in the future.", "url": "https://www.vesuvius.com/en/sustainability/our-people/core-values.html"},
+      {"text": "I systematically say, decide and do what is right for Vesuvius including when it is difficult, unpopular, or not consensual.", "url": "https://www.vesuvius.com/en/sustainability/our-people/core-values.html"},
+      {"text": "I demonstrate respect for other people's ideas and opinions even if I disagree with them.", "url": "https://www.vesuvius.com/en/sustainability/our-people/core-values.html"}
+    ],
+    "note": "CORE 四值 Courage / Ownership / Respect / Energy；每值配第一人称行为承诺；另有 Code of Conduct 页明确呼应四值。"
+  },
+  {
+    "name": "新东工业",
+    "nameEn": "Sintokogio, Ltd.",
+    "industry": "铸造设备/表面处理",
+    "country": "日本",
+    "url": "https://www.sinto.com/whoweare/message/",
+    "hasCulturePage": true,
+    "layers": ["使命", "企业精神", "口号", "符号"],
+    "valueCount": 0,
+    "style": "品牌哲学页分层：Mission Statement / Management Philosophy，HEART 缩写，口号+logo 释义",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Sintokogio creates new value in manufacturing and achieves the co-creation of excitement with our colleagues around the world.", "url": "https://www.sinto.com/whoweare/message/"},
+      {"text": "Human Enrichment & Achievement through Reliable Technology", "url": "https://www.sinto.com/whoweare/message/"},
+      {"text": "New Harmony>>New Solutions", "url": "https://www.sinto.com/whoweare/message/"}
+    ],
+    "note": "英文品牌页含 Mission Statement、经营理念 HEART、品牌口号与 logo 释义（上升太阳/火焰/握手；SINTO=新+東）；无逐条价值观清单；日文版另存。"
+  },
+  {
+    "name": "模斯堡",
+    "nameEn": "Meusburger Georg GmbH & Co KG",
+    "industry": "模具标准件",
+    "country": "奥地利",
+    "url": "https://www.meusburger.com/en-gb/company/career",
+    "hasCulturePage": true,
+    "layers": ["口号", "作风", "子文化"],
+    "valueCount": 0,
+    "style": "设问式标题开篇（Show off your skills? Make it happen.），正文散句+『First-name basis』等短标题清单",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "The motto 'Make it happen' is at the centre of our corporate culture and means that we offer our employees a wide range of opportunities and support for their personal and professional development.", "url": "https://www.meusburger.com/pt-pt/company/career-1"},
+      {"text": "At Meusburger TEAM SPIRIT is what counts. Grow together, develop together. That counts.", "url": "https://www.meusburger.com/RU/RU/career/why-meusburger"},
+      {"text": "We attach the same importance to openness and mutual appreciation as to fairness and commitment.", "url": "https://www.meusburger.com/RU/RU/career/why-meusburger"}
+    ],
+    "note": "奥地利家族企业（1960 年创立，总部 Vorarlberg）；『Make it happen』为文化口号，配套扁平层级、直呼其名（first-name basis）、团队精神；无逐条价值观清单。"
+  },
+  {
+    "name": "库卡",
+    "nameEn": "KUKA AG",
+    "industry": "工业机器人/自动化",
+    "country": "德国",
+    "url": "https://www.kuka.com/en-gb/company/careers/culture",
+    "hasCulturePage": true,
+    "layers": ["愿景", "使命", "企业精神", "符号", "历史"],
+    "valueCount": 0,
+    "style": "愿景/使命各一句 slogan 式陈述+管理理念阐释段；招聘页第二人称叙事",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We are the best customer choice for smart automation, driving customer success through cutting edge innovation and strategic collaboration.", "url": "https://www.kuka.cn/en-cn/company/about-kuka/strategy/vision-and-mission"},
+      {"text": "For more than 125 years, KUKA has followed a clear mission: to make life and work easier.", "url": "https://www.kuka.cn/en-cn/company/about-kuka/strategy/vision-and-mission"},
+      {"text": "Our people are full of ideas, they aren't scared to fail, they know when its time to challenge the status-quo, and they want to lead the change not just be part of it.", "url": "https://www.kuka.cn/en-cn/company/careers/kukagroupjobs"}
+    ],
+    "note": "愿景/使命页+招聘站 Culture 页；无逐条价值观清单，合规手册称技术热情/诚信/责任为文化基石；中文站有完整中文版愿景使命页。"
+  }
+]

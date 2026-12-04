@@ -34,6 +34,9 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+/** JSON-LD 专用：先 JSON.stringify，再把 `<` 转义为 \u003c，避免正文出现 `</script>` 时逃逸脚本块。 */
+const ldSafe = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
+
 /** 取文案：先取当前语言字段；tr/ru 再查词典（英文原文为键）；都没有则回退英文。
  *  纯字符串也支持（用于生成器里的少量硬编码文案）。 */
 function t(o, lang) {
@@ -298,7 +301,7 @@ ${headLangs.filter((l) => l.key !== c.lang).map((l) => `<meta property="og:local
 <link rel="icon" type="image/png" sizes="16x16" href="${c.a("img/brand/favicon-16.png")}">
 <link rel="apple-touch-icon" href="${c.a("img/brand/apple-touch-icon.png")}">
 <link rel="stylesheet" href="${c.a("css/site.css")}">
-<script type="application/ld+json">${JSON.stringify([...jsonld, ...extraLd])}</script>
+<script type="application/ld+json">${ldSafe([...jsonld, ...extraLd])}</script>
 <script>
   /* 询盘表单收件地址等运行期配置（改这里或改 tools/content.mjs → SITE.email） */
   window.SITE_CONFIG = { mailTo: "${SITE.email}", formEndpoint: "${SITE.formEndpoint}" };
@@ -1317,7 +1320,7 @@ ${related}
 </section>
 
 ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}
-<script type="application/ld+json">${JSON.stringify(productLd)}</script>`;
+<script type="application/ld+json">${ldSafe(productLd)}</script>`;
 
   return page(c, {
     file: `product-${p.slug}.html`,
@@ -1857,7 +1860,7 @@ ${items}
     </aside>
   </div>
 </section>
-<script type="application/ld+json">${JSON.stringify(faqLd)}</script>`;
+<script type="application/ld+json">${ldSafe(faqLd)}</script>`;
 
   return page(c, {
     file: "faq.html",
@@ -2068,8 +2071,6 @@ for (const lang of LANGS) {
 
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *
 Allow: /
-Disallow: /tools/
-Disallow: /_素材审阅/
 `, "utf8");
 written.push("robots.txt");
 

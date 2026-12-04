@@ -1,0 +1,253 @@
+[
+  {
+    "name": "阳光电源",
+    "nameEn": "SUNGROW",
+    "industry": "新能源装备（光伏逆变器、储能系统）",
+    "country": "中国",
+    "url": "https://www.sungrowpower.com/about.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号", "故事"],
+    "valueCount": 4,
+    "style": "标题＋单句分行（使命/愿景/核心价值观各一行），后接分行排比的品牌叙事段，以否定式短句收束",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": true,
+    "enVersion": true,
+    "quotes": [
+      {"text": "让人人享用清洁电力", "url": "https://www.sungrowpower.com/about.html"},
+      {"text": "成为清洁电力转换技术全球引领者", "url": "https://www.sungrowpower.com/about.html"},
+      {"text": "我们将自然资源转换成稳定便捷的清洁能源，架起逆变之桥、连接之桥，不断连接全球客户、产业上下游和生态伙伴，助力100多个国家和地区绿色转型，筑桥、固桥、护桥，永不过河拆桥。", "url": "https://www.sungrowpower.com/about.html"}
+    ],
+    "note": "『关于我们—走进阳光』页内自上而下：使命／愿景／核心价值观（4条四字词并列）→ 使命释义段 → 对利益相关方的价值承诺『连接绿色使命，共筑持续价值』→『连接的故事』叙事段（第一人称『我们』，含『永不过河拆桥』式否定收束、『100多个国家和地区』量化表述）→ 发展历程年表。英文站（us.sungrowpower.com/joinUs，加入阳光页）有 Mission 'Clean power for all'、Vision 'To be the global leader of clean energy conversion technology'、Core values 'Honest & Reliable / Excellent & Open-minded / Innovative & Respectful / Customer First' 对应英文版。www 域名对脚本返回404，正文用 dl.sungrowpower.com/about.html 镜像核对，内容与官网一致。"
+  },
+  {
+    "name": "中控技术",
+    "nameEn": "SUPCON",
+    "industry": "工业自动化／工业AI",
+    "country": "中国",
+    "url": "https://www.supcon.com/about#hexinjiazhiguan",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "行为准则", "子文化"],
+    "valueCount": 4,
+    "style": "中英双语标题（愿景/使命/价值观 Our Vision/Our Mission/Our Values）＋编号清单；核心价值观每条配一段释义；战略指引为01–05编号的『五个坚持』",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "成为工业AI全球领先企业，用AI推动工业可持续发展", "url": "https://www.supcon.com/about#hexinjiazhiguan"},
+      {"text": "让工业更智能，让客户更成功", "url": "https://www.supcon.com/about#hexinjiazhiguan"},
+      {"text": "客户至上、合作创新、自律诚信、自我驱动", "url": "https://www.supcon.com/about#hexinjiazhiguan"}
+    ],
+    "note": "『关于我们』页用锚点分区（公司介绍／发展历程／核心价值／战略指引／组织与合规），核心价值区块含愿景、使命、4条价值观及逐条释义段（客户至上＝中控人的第一要义，含『只有客户成功，我们才算胜利』；自律诚信＝立身之本）；另有员工理念『开心、充实、有价值、受尊重』和『五个坚持』战略指引（01坚持创造价值 02坚持创新 03坚持追求卓越 04坚持专业专注 05坚持开放合作）。页面为SPA且证书/超时抓不到正文，双语原文以官网《中控TIME》PDF（supcon.com/bocupload/2024/07/30/172230694363023bkfn.pdf）与2026年报核对，英文对应 Leading Industrial AI to Sustainable Growth / Elevate Industry Intelligence, Drive Customer Success / User First, Collaboration, Innovation, Integrity, Self-Driven。"
+  },
+  {
+    "name": "埃斯顿",
+    "nameEn": "ESTUN",
+    "industry": "工业机器人、运动控制",
+    "country": "中国",
+    "url": "http://www.estun.com/gywm/448.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "口号"],
+    "valueCount": 0,
+    "style": "叙事段（公司简介正文中一句话带出发展理念与使命），结尾用感叹式排比短句＋英文口号",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "埃斯顿自动化（A股代码：002747；H股代码：02715.HK）成立于1993年，始终秉承“开放、创新、奋斗、共成长”的发展理念", "url": "http://www.estun.com/gywm/448.html"},
+      {"text": "埃斯顿始终以“人人享受自动化”为企业使命，让制造更智能、让品质更卓越、让生活更美好、让世界更绿色！For a better life！", "url": "http://www.estun.com/gywm/448.html"}
+    ],
+    "note": "全站导航无独立『企业文化』页（关于我们／新闻动态／市场活动／招纳贤士／生态链成员／投资者关系／可靠性实验室），文化表述集中嵌在『关于我们』页正文：开篇一句『开放、创新、奋斗、共成长』的发展理念，页末一句企业使命＋四段排比口号＋英文 'For a better life!'；另提『ALL Made By Estun』全产业链战略。https 版本存在5次重定向环，http 可取。英文站 estun.com/en 可访问，但正文为JS壳。"
+  },
+  {
+    "name": "拓斯达",
+    "nameEn": "Topstar",
+    "industry": "工业机器人、智能装备",
+    "country": "中国",
+    "url": "https://www.topstarltd.com/lang-cn/about.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "作风"],
+    "valueCount": 2,
+    "style": "板块标题＋单句清单（使命／愿景／核心价值观／企业定位／组织气质各一栏），无释义段",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "让工业制造更美好", "url": "https://www.topstarltd.com/lang-cn/about.html"},
+      {"text": "成为全球领先的具身智能科技公司", "url": "https://www.topstarltd.com/lang-cn/about.html"},
+      {"text": "开放协同，因我不同", "url": "https://www.topstarltd.com/lang-cn/about.html"}
+    ],
+    "note": "『关于我们』页正文（公司简介）之后单列『企业文化』区块：企业使命／企业愿景／核心价值观（2条：全心全意为客户服务、群体奋斗群体成功）／企业定位（以人工智能驱动的智能硬件平台）／组织气质（开放协同，因我不同），均为一句一栏、无释义。使命原文见于简介正文『拓斯达践行“让工业制造更美好”的企业使命』。2018年首届干部大会新闻页（topstarltd.com/lang-cn/newsview/824.html）载旧版三件套：愿景『赋能100万名工程师服务工业自动化，赋能100万家制造企业实现智能化』，含量化表述，现版愿景已改为具身智能方向。页面顶部有 简体/EN/繁體 切换，英文版 /lang-en/ 可访问。"
+  },
+  {
+    "name": "先导智能",
+    "nameEn": "LEAD",
+    "industry": "锂电智能装备",
+    "country": "中国",
+    "url": "https://www.leadintelligent.com/culture",
+    "hasCulturePage": true,
+    "layers": ["愿景", "使命", "价值观", "企业精神", "行为准则", "子文化"],
+    "valueCount": 5,
+    "style": "分层板块：文化推演（质量/创新/品牌/理念各一句）→ 理念文化（愿景/使命/文化核心/核心价值观）→ 行为文化（执行力理念/人才理念）→ 战略定位，每层标题＋短语或逗号长串",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "成为世界级的智能装备领军企业", "url": "https://www.leadintelligent.com/culture"},
+      {"text": "为客户创造价值 为员工谋求福祉", "url": "https://www.leadintelligent.com/culture"},
+      {"text": "品德第一，态度第二，技能第三", "url": "https://www.leadintelligent.com/culture"}
+    ],
+    "note": "独立文化页（导航『关于先导—企业文化』），结构为三层：① 文化推演 CULTURE-ROOTED CONSTRUCTION：质量文化『始于匠心、精于品质』／创新文化『坚持自主创新、打造智慧先导』／品牌文化『全球领先的智能制造整体解决方案服务商』／理念文化；② 理念文化 CULTURE & CONCEPT：公司愿景、公司使命、文化核心『又好又快』、核心价值观（以客户为中心，艰苦奋斗，诚信务实，无私担责，全面创新 专注，极致，口碑，快）；③ 行为文化 BEHAVIOR CULTURE：执行力理念『专注 极致 口碑 快』、人才理念『品德第一，态度第二，技能第三』；末尾战略定位。中英双语小标题。英文站 leadintelligent.com/en/culture 有 Our Vision & Mission / Our Culture / Our Values 对应英文版（Our Vision: To be a world leading intelligent equipment manufacturer）。"
+  },
+  {
+    "name": "华工科技",
+    "nameEn": "HGTech",
+    "industry": "激光、光电子",
+    "country": "中国",
+    "url": "https://www.hgtech.com.cn/qywh/index.jhtml",
+    "hasCulturePage": true,
+    "layers": ["愿景", "使命", "价值观", "企业精神"],
+    "valueCount": 4,
+    "style": "『企业XX：』标题＋单句；核心价值观为四个短语并列；企业精神为英文缩写 OPE＋三词释义",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "参与构建全联接、全感知、全智能世界，成为全球有影响力的科技企业。", "url": "https://www.hgtech.com.cn/qywh/index.jhtml"},
+      {"text": "创新联动美好世界。", "url": "https://www.hgtech.com.cn/qywh/index.jhtml"},
+      {"text": "群体奋斗，超越期望，成就价值，分享成功。", "url": "https://www.hgtech.com.cn/qywh/index.jhtml"}
+    ],
+    "note": "独立文化页（导航『关于—企业文化』），六条并列：企业愿景／企业使命／核心价值观／企业精神／经营宗旨（为社会提供满意产品，为员工营造创新空间，为股东创造丰厚回报）／经营策略（以产品经营夯实企业基础，以资本经营扩大企业规模，坚定不移地推进国际化战略）。页面标题与整站 title 均用『创新联动美好世界』。英文站 en.hgtech.com.cn 可访问（页脚语言切换指向该域名，hgtech.com.cn/en/ 为404）。"
+  },
+  {
+    "name": "大族激光",
+    "nameEn": "HAN'S LASER",
+    "industry": "激光加工装备",
+    "country": "中国",
+    "url": "https://www.hanslaser.com/about.html?page=3",
+    "hasCulturePage": true,
+    "layers": ["符号", "企业精神", "使命", "价值观", "行为准则", "作风", "口号"],
+    "valueCount": 3,
+    "style": "板块标题＋短语清单；LOGO释义按 HAN／红五星／LASER 三元素逐条写；企业精神条目下接整段释义",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "强大民族，装备世界", "url": "https://www.hanslaser.com/about.html?page=3"},
+      {"text": "自我、忘我、无我；正义、正直、正确", "url": "https://www.hanslaser.com/about.html?page=3"},
+      {"text": "是非观、同理心、责任心、事业心", "url": "https://www.hanslaser.com/about.html?page=3"}
+    ],
+    "note": "『关于大族』企业文化页包含：① LOGO释义（HAN·民族根基：HAN'S代表汉族…／红五星·报国情怀：红五星镌刻家国赤忱…／LASER·核心技术：立足激光核心技术…）；② 企业精神『自我、忘我、无我；正义、正直、正确』＋整段释义（满足自我的物质需求，实现自我的价值，超越自我，投入忘我的工作状态，达到为人无我的思想境界；坚持振兴民族工业的正义经营理念，实行正直的企业管理制度，制定正确的企业方针策略），收句『为打造国际化民族激光企业而奋斗』；③ 使命『强大民族，装备世界』；④ 灵魂『是非观、同理心、责任心、事业心』；⑤ 文化『领先、快速、服务、分享』；⑥ 价值观『忠诚、责任、自豪』；⑦ 自我要求『体验感超预期』。关于页另有标语『做大民族工业，激光改变世界』。英文站 hanslaser.net，另有繁体/韩/日/泰/越/德站点。"
+  },
+  {
+    "name": "信捷电气",
+    "nameEn": "Xinje",
+    "industry": "工业自动化（PLC、伺服）",
+    "country": "中国",
+    "url": "https://www.xinje.com/web/contactUs/about",
+    "hasCulturePage": true,
+    "layers": ["愿景", "使命", "价值观", "行为准则"],
+    "valueCount": 6,
+    "style": "『企业愿景／企业使命／信捷价值观』三栏标题＋单句；价值观为6个四字短语竖排；另附质量方针与工厂经营方针各16字",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "成为自动化最值得信赖合作伙伴", "url": "https://www.xinje.com/web/contactUs/about"},
+      {"text": "助力客户提升竞争力 成就冲锋者", "url": "https://www.xinje.com/web/contactUs/about"},
+      {"text": "成就客户、质量至上、全员参与、贯彻始终", "url": "https://www.xinje.com/web/contactUs/about"}
+    ],
+    "note": "『关于信捷』页单列文化区块：企业愿景『成为自动化最值得信赖合作伙伴』；企业使命『助力客户提升竞争力 成就冲锋者』；信捷价值观前置一句定义『价值观是企业的文化根本和精神内涵，是企业生存发展的内在动力』，下接6个四字短语（勠力同心／勇于担当／艰苦卓绝／精湛技艺／反思创新／追求卓越）；另附质量方针（成就客户、质量至上、全员参与、贯彻始终）与工厂经营方针（提升品质 降低成本 快速交货 开发创新），并有『反思创新 追求卓越』的释义段。移动站版本另有质量方针『追求卓越品质，超越客户需求』。英文版：en.xinje.com/web/contactUs/about（Mission: empower customers to enhance their competitiveness and enable the front-runners to succeed）及移动英文页 men.xinje.com/enxj_about/enxj_qywh.html（Company vision 'Become the global automation reliable partner!'）。"
+  },
+  {
+    "name": "英威腾",
+    "nameEn": "INVT",
+    "industry": "工业自动化、能源电力电子",
+    "country": "中国",
+    "url": "https://www.invt.com.cn/culture",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "子文化", "口号", "符号"],
+    "valueCount": 4,
+    "style": "核心价值观为01–04编号的四字短语；其后按『同聚·…／同行·…／同趣·…』三组子文化板块展开，每块标题＋多段释义；英文站另设 Together 三段",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "与英威腾同聚、同行、同趣，共创事业 共同成长", "url": "https://www.invt.com.cn/culture"},
+      {"text": "英威腾始终践行“人才是企业第一资本”的理念，致力于营造人性化的组织环境与氛围。", "url": "https://www.invt.com.cn/culture"},
+      {"text": "Provide Excellent Products and Services, Empower Customers More Competitive", "url": "https://www.invt.com/corporate-culture"}
+    ],
+    "note": "中文文化页（关于我们—加入英威腾—企业文化）：页首标语『与英威腾同聚、同行、同趣，共创事业 共同成长』；核心价值观4条带01–04编号（成就客户／业绩导向／开放共赢／拼搏创新）；子文化三组：『同聚·有温度的工作空间』（深圳/苏州/中山园区）、『同行·清晰可持续的成长体系』（专业通道：专家—资深专家—首席专家；管理通道：经理—总监—更高决策层；导师带教＋任职资格认证）、『同趣·多元福利活动』。英文站 invt.com/corporate-culture 同构：Core Values（Achieve Customers / Performance Orientation / Open and Win-Win / Strive for Innovation）＋ Corporate Vision（To be the Globally Leading and Respected Provider of Industrial Automation and Electric Power Solution）＋ Corporate Mission（Provide Excellent Products and Services, Empower Customers More Competitive）＋ Brand Interpretation（INVT is the abbreviation of 'inverter'…释义逆变器缩写作为品牌符号）。"
+  },
+  {
+    "name": "雷赛智能",
+    "nameEn": "Leadshine",
+    "industry": "运动控制",
+    "country": "中国",
+    "url": "http://www.szleadtech.com.cn/cn/gywm/index_11.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号", "子文化"],
+    "valueCount": 4,
+    "style": "标题＋一句长句（使命/愿景/价值观/宗旨各一条，以顿号逗号并列）；经营理念另附三段长释义与引语",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {"text": "聚焦客户关注的挑战和压力，提供有竞争力的运动控制产品与解决方案，持续为客户创造最大价值！", "url": "http://www.szleadtech.com.cn/cn/gywm/index_11.html"},
+      {"text": "成为中国龙头、世界一流的运动控制集团", "url": "http://www.szleadtech.com.cn/cn/gywm/index_11.html"},
+      {"text": "为客户服务是雷赛存在的唯一理由！", "url": "http://www.szleadtech.com.cn/cn/gywm/index_11.html"}
+    ],
+    "note": "独立『企业文化』页（关于我们—企业文化），四条并列：使命（一句长句）／愿景／价值观（以客户为中心、以奋斗者为本、坚持团队协作、坚持自我批判）／宗旨；下接经营理念『成就客户、共创共赢』及三段长释义（含创始人李卫平博士引语与『成就客户是成就雷赛、成就雷赛人才的唯一途径』等）。旧站 szleadtech.com.cn 该页对抓取返回403（Tengine），正文经搜索索引与 leisai.com/groupIntroduction.html（同一使命/愿景/价值观/宗旨）核对；leisai.com 对脚本超时。未见确认的英文站（en.leisai.com 证书异常、/en 为404）。"
+  },
+  {
+    "name": "绿的谐波",
+    "nameEn": "Leaderdrive",
+    "industry": "精密传动（谐波减速器）",
+    "country": "中国",
+    "url": "http://www.leaderdrive.cn/companyIntroducePage",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "企业精神", "口号"],
+    "valueCount": 0,
+    "style": "无独立文化页：公司简介末尾用一段叙事文字串联使命/经营理念/创新精神，页首配中英对句标语",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "创新驱动发展 梦想传动未来", "url": "http://www.leaderdrive.cn/companyIntroducePage"},
+      {"text": "持续发扬“久久为功、锐意进取”的创新精神，秉承“科技领先、合作共赢”的经营理念，践行“绿的谐波，传动未来”的企业使命", "url": "http://www.leaderdrive.cn/companyIntroducePage"},
+      {"text": "为成为世界级的高端装备制造企业而努力奋斗", "url": "http://www.leaderdrive.cn/companyIntroducePage"}
+    ],
+    "note": "全站无『企业文化』栏目，亦无独立文化页；文化表述散见于『绿的谐波』（公司简介）页：页首中英对句标语『创新驱动发展 梦想传动未来 / innovation drives development. Dream drives the future』，正文末段叙事串起创新精神（久久为功、锐意进取）、经营理念（科技领先、合作共赢）、企业使命（绿的谐波，传动未来）与目标（成为世界级的高端装备制造企业），并配『稳定可靠的产品／公道优惠的价格／热情周到的服务／专业高效的能力』四句引号短语。另据2025年可持续发展报告 PDF（上交所 688017）设『公司文化』章节：企业使命『专注于精密传动制造，倾听客户的需求和想法，力争客户最佳供应商』、企业愿景『追求卓越，成为精密传动领域的技术领导者，打造具有国际竞争力的一流高新技术企业』，与官网叙事表述不同。页面为 Nuxt 单页，右上角有 China/EN 语言切换（EN 版正文未单独取到）。"
+  },
+  {
+    "name": "奥普特",
+    "nameEn": "OPT Machine Vision",
+    "industry": "机器视觉",
+    "country": "中国",
+    "url": "https://www.optmv.com/about/education.html",
+    "hasCulturePage": true,
+    "layers": ["愿景", "企业精神"],
+    "valueCount": 0,
+    "style": "极简三句：『我们的目标』『OPT人对事业的态度』『我们的定位』各一行，逐行断句，无释义段",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {"text": "打造世界一流视觉企业，创建员工实现自我价值平台。", "url": "https://www.optmv.com/about/education.html"},
+      {"text": "一群人 一辈子 一件事", "url": "https://www.optmv.com/about/education.html"},
+      {"text": "自动化核心零部件供应商", "url": "https://www.optmv.com/about/education.html"}
+    ],
+    "note": "独立文化页（公司—企业文化 /about/education.html），仅三块：我们的目标（打造世界一流视觉企业，创建员工实现自我价值平台。）／OPT人对事业的态度（一群人 一辈子 一件事）／我们的定位（自动化核心零部件供应商），均为一句话，无使命/价值观板块、无编号释义。公司简介页（/about/）同句『我们的目标』重复出现，并以数据段（20多个国家和地区、30多个服务网点、40000余家客户、员工3200多人、研发技术人员占比超65%）铺陈。2025年可持续报告 PDF 另称核心价值观为『以人为本』、初心使命为『打造世界一流视觉企业，创建员工实现自我价值平台』。官网无英文入口（/en/ 为404，导航无 English）。"
+  }
+]

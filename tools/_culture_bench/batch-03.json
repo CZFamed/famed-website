@@ -1,0 +1,336 @@
+[
+  {
+    "name": "美迪集团（玫德集团）",
+    "nameEn": "MEIDE Group",
+    "industry": "铸造/流体输送管件",
+    "country": "中国",
+    "url": "https://www.meide-casting.com/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "subculture", "symbol"],
+    "valueCount": 4,
+    "style": "清单+一句定义（每条价值观附多句展开）",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "Output is money, quality is life. We can't give up our lives for money.",
+        "url": "https://www.meide-casting.com/en/about/culture.htm"
+      },
+      {
+        "text": "以祖国繁荣昌盛为己任，把玫德集团建成一个让员工快乐工作并令人尊敬的、健康发展的现代化企业。",
+        "url": "http://new.meide-casting.com/about/culture.htm"
+      },
+      {
+        "text": "不生产不合格品，不交转不合格品，不让不合格品出厂。",
+        "url": "http://new.meide-casting.com/about/culture.htm"
+      }
+    ],
+    "note": "中英文文化页结构一致：Logo释义（M/D字母，黑=铸造属性、红=热情服务/平阴玫瑰之乡）→使命→愿景→企业精神（艰苦奋斗、开拓进取、自讨苦吃、创新夺魁）→核心价值观4条（以用户为中心/以质量为生命/以创新促发展/以合作达共赢，每条附5-6句展开）→子文化5条（奋斗/执行/成本/分配/创新）。含'Never produce defective products...'等反面条款与第一人称'we/our'，是12家中结构最完整的文化页之一。"
+  },
+  {
+    "name": "日月重工",
+    "nameEn": "Riyue Heavy Industry Co., Ltd.",
+    "industry": "铸件（风电/能源/海工/轨交）",
+    "country": "中国",
+    "url": "http://www.riyuehi.com/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "subculture", "story"],
+    "valueCount": 4,
+    "style": "引经据典+排比散句（《汉书》开篇，正文用“愿与…在一起”四排比）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "日月合璧，五星连珠",
+        "url": "http://www.riyuehi.com/about2.php"
+      },
+      {
+        "text": "做推动人类广泛使用清洁可再生能源的领跑者，为实现可持续发展做出关键性贡献。",
+        "url": "http://www.riyuehi.com/about2.php"
+      },
+      {
+        "text": "日月的未来蓝图充满憧憬与想象，愿与忠诚的员工在一起，为员工打造施展才华的绚烂舞台；愿与信赖的客户在一起，注重客户的满意与价值提升……",
+        "url": "http://www.riyuehi.com/about2.php"
+      }
+    ],
+    "note": "文化页=关于我们>我们的文化，设愿景/使命/企业价值观（4条，链到“价值观故事”子页）/员工成长（尊重人才 尊重创造）四块；页首引《汉书·律历志上》“日月合璧，五星连珠——祥瑞也”，属符号化开篇。英文页同构（Vision 'Build a world-renowned, low-carbon, harmonious high-tech heavy industry enterprise'）。"
+  },
+  {
+    "name": "一汽铸造",
+    "nameEn": "FAW Foundry Co., Ltd.",
+    "industry": "汽车铸锻件",
+    "country": "中国",
+    "url": "https://www.faw-foundry.com.cn/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "style", "history"],
+    "valueCount": 4,
+    "style": "四字对仗（使命/价值观/精神均为四段式）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {
+        "text": "我们始终坚守“助力整车、助力客户、助力行业、助力员工”企业使命，始终坚守“客户无怨、质量无忧、增值无止、时间无价”核心价值观，积极践行“自强、担当、创新、超越”的企业精神",
+        "url": "https://www.faw-foundry.com.cn/zzgs/gyzz/ldzc/index.html"
+      },
+      {
+        "text": "一汽铸锻，铸梦未来。",
+        "url": "https://www.faw-foundry.com.cn/zzgs/gyzz/ldzc/index.html"
+      },
+      {
+        "text": "爱铸造、能吃苦；讲文明、守纪律；争上游、夺排头",
+        "url": "https://www.faw-foundry.com.cn/zzgs/xwzx62/zzzx/5888839/index.html"
+      }
+    ],
+    "note": "企业文化栏目页（/zzgs/gyzz/qywh59/index.html）仅一张图片、无文字；使命/愿景/价值观/精神以“领导致辞”页为原文出处，另有“技术制胜/质量制胜/效率制胜”行动方略。十八字厂风、“铸造铁军”精神、企业文化展馆（1953年第一炉铁水、李放“一团火”精神）见公司动态。英文站About Us仅General Information/Organization/Customers，无文化栏目。"
+  },
+  {
+    "name": "辽宁福鞍",
+    "nameEn": "Liaoning Fuan Heavy Industry Co., Ltd.",
+    "industry": "铸钢件（能源电力/轨交/重机/船舶）",
+    "country": "中国",
+    "url": "http://www.lnfa.com.cn/",
+    "hasCulturePage": true,
+    "layers": ["mission", "spirit", "slogan"],
+    "valueCount": 0,
+    "style": "清单+四字/六字对偶短句",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "推动世界装备制造业创新发展",
+        "url": "http://www.lnfa.com.cn/About/92.html"
+      },
+      {
+        "text": "福纳社会，鞍载炳业",
+        "url": "http://www.lnfa.com.cn/About/92.html"
+      },
+      {
+        "text": "创新、服务、执行、结果",
+        "url": "http://www.lnfa.com.cn/About/92.html"
+      }
+    ],
+    "note": "企业文化页首屏5条：企业使命/企业宗旨/企业精神/企业理念/服务目标（“质量让客户满意，工期让客户放心”），无价值观条目。下方重复块第二项误标为“企业使命”（应为“企业宗旨”）。英文Culture页存在但译文与中文不一致（Mission译作'Promote China's green energy development'，精神为意译改写），属旧版翻译未同步。"
+  },
+  {
+    "name": "山西华翔",
+    "nameEn": "Shanxi Huaxiang Group Co., Ltd.",
+    "industry": "铸件（家电/汽车/工程机械）",
+    "country": "中国",
+    "url": "https://www.huaxianggroup.cn/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "code", "slogan", "subculture"],
+    "valueCount": 4,
+    "style": "清单+四字词组+一句定义",
+    "firstPerson": false,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "致力于成为全球领先的低碳零部件综合解决方案服务商",
+        "url": "https://www.huaxianggroup.cn/culture.aspx"
+      },
+      {
+        "text": "让客户满意、让员工自豪、为股东增值、为社会和谐",
+        "url": "https://www.huaxianggroup.cn/culture.aspx"
+      },
+      {
+        "text": "永远不对客户和市场说“不”",
+        "url": "https://www.huaxianggroup.cn/culture.aspx"
+      }
+    ],
+    "note": "中文文化页5条：企业愿景/企业使命/企业价值观（客户至上 坚韧敬业 狼性团队 追求卓越，4条）/价值理念（“专业、专注，坚持做好产品…”）/服务理念（“永远不对客户和市场说‘不’”）。英文文化页扩展为13条，另有企业精神、企业战略、质量理念、人才理念、管理理念（'Character shaping first, products casting second'）、营销战略、品牌定位、员工守则、管理方针——中英文结构不对称。另有报道提“仁义礼智信”“先铸人品，再铸产品”，官网中文页未列。"
+  },
+  {
+    "name": "江苏宏德",
+    "nameEn": "Jiangsu Hongde Special Parts Corporation",
+    "industry": "铸件（风电/医疗/电力/泵阀/注塑机）",
+    "country": "中国",
+    "url": "https://www.hongdegf.cn/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "slogan"],
+    "valueCount": 8,
+    "style": "清单+二字词串（价值观8个二字词分两行排列）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "做一流的产品 与一流的企业合作 / 产品不断改善 利益与合作者共享",
+        "url": "https://www.hongdegf.cn/culture.html"
+      },
+      {
+        "text": "尊重 信任 互助 合作 包容 理解 懂行 专业",
+        "url": "https://www.hongdegf.cn/culture.html"
+      },
+      {
+        "text": "弘扬工匠精神，引领绿色智造",
+        "url": "https://www.hongdegf.cn/culture.html"
+      }
+    ],
+    "note": "文化页标题为“企业理念”，含企业目标/核心价值观（8个二字词）/使命/愿景四块；英文站首页同屏展示Mission（Carry Forward the Spirit of Craftsmanship Lead the Green and Intelligent Manufacturing）、Vision（To build a world-class enterprise in the field of high-end equipment）、Core Values八词，enVersion可核。"
+  },
+  {
+    "name": "山东浩信",
+    "nameEn": "Haoxin Group",
+    "industry": "铸件（商用车/工程机械/风电）",
+    "country": "中国",
+    "url": "https://www.haoxingroup.com/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "subculture"],
+    "valueCount": 4,
+    "style": "清单+四字词组（每条一个标签一句短语）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "为全球客户提供最优质的产品和服务",
+        "url": "https://www.haoxingroup.com/channels/6.html"
+      },
+      {
+        "text": "国际品质·百年浩信",
+        "url": "https://www.haoxingroup.com/channels/6.html"
+      },
+      {
+        "text": "客户第一 诚信共赢 责任担当 忠诚敬业",
+        "url": "https://www.haoxingroup.com/channels/6.html"
+      }
+    ],
+    "note": "文化页为单张长图+文字清单：使命/愿景/核心价值观4条/经营理念（人文浩信、科技浩信、品质浩信、品牌浩信）/市场理念（以市场为导向，以客户为中心）/安全理念（安全高于一切）。中英文页同构（EN: Mission/Vision 'International Quality · Centennial Haoxin'/Core Values 'Customer First, Integrity and Win-win, Responsibility, Loyalty and Dedication'）。"
+  },
+  {
+    "name": "青岛华瑞",
+    "nameEn": "Qingdao Huarui Auto Parts Co., Ltd.",
+    "industry": "制动系统铸件及总成",
+    "country": "中国",
+    "url": "http://www.hrap.cn/",
+    "hasCulturePage": true,
+    "layers": ["mission", "slogan", "spirit"],
+    "valueCount": 0,
+    "style": "一条一句标语（图卡式，多含对句）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "创民族工业品牌",
+        "url": "http://www.hrap.cn/culture-1.html"
+      },
+      {
+        "text": "敬业创新 和衷共济",
+        "url": "http://www.hrap.cn/culture-1.html"
+      },
+      {
+        "text": "对产品质量来说 不是100分就是0分",
+        "url": "http://www.hrap.cn/culture-1.html"
+      }
+    ],
+    "note": "文化页为7条无层级标签的图卡标语：创建国内最具核心竞争力的制动系统总成集团公司/汇聚天下英才 共创一流企业 成就自我/创民族工业品牌/与客户真诚合作 做客户可靠朋友/敬业创新 和衷共济/对产品质量来说 不是100分就是0分/服务用户 发展员工。董事长致辞将其解读为：“创民族工业品牌”的使命、“敬业创新”的企风、“和衷共济”的企训。英文文化页同构（机翻痕迹明显）。"
+  },
+  {
+    "name": "烟台胜地",
+    "nameEn": "Winhere Auto-Parts Manufacturing Co., Ltd.",
+    "industry": "制动盘/制动鼓",
+    "country": "中国",
+    "url": "https://cn.winhere.com.cn/",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [],
+    "note": "官网导航仅有公司介绍/环境/服务/职业发展，无企业文化栏目。文化表述散见：公司介绍页董事长致辞（“世界越来越复杂，胜地专注于一件事情——制动产品的研发和制造”“因为专业、专注，使我们的产品物美价廉”“客户的满意就是胜地的满意；员工的满意就是胜地的满意；社会的满意就是胜地的满意”）；职业发展页称“让胜地成为人人都向往的公司”是公司的使命之一、倡导“简单有效的工作风格”；“胜地塔”（由6012片YH1921制动盘叠加、高16.6米，源于2011年质量事故后的“改变”）为符号性故事。多语站EN/ES/RU/AR。"
+  },
+  {
+    "name": "应流股份",
+    "nameEn": "Anhui Yingliu Electromechanical Co., Ltd.",
+    "industry": "高端铸件（航空/燃气轮机/核电）",
+    "country": "中国",
+    "url": "https://www.yingliugroup.com/",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [],
+    "note": "官网为JS渲染单页应用，web_fetch访问 /culture、/wenhua、/robots.txt 等路径均只返回站点标题“安徽应流集团官网”，未能核实站内是否存在文化页（不排除有）。公开报道载：企业愿景“高效应流、快乐应流，美丽应流”；企业使命“高端制造、产业报国”；发展理念“瞄前沿、补短板、重创新、上高端”；创业精神“开拓、进取”；质量方针“质量第一，精益生产，持续改进，顾客满意”——均非官网页面原文，故不录入quotes，记hasCulturePage=false。"
+  },
+  {
+    "name": "东风铸造",
+    "nameEn": "Dongfeng Precision Casting Co., Ltd.",
+    "industry": "汽车精密铸件",
+    "country": "中国",
+    "url": "http://www.dfic.com.cn/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "symbol", "subculture"],
+    "valueCount": 0,
+    "style": "标签+一句定义（理念类用四字词组）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {
+        "text": "东风精密铸造有限公司注册商标“和鼎”代表精铸专业特征，反映精铸工艺悠久的历史传承和企业厚重的“和”文化底蕴。",
+        "url": "http://www.hubei.gov.cn/pphb/pptj/202205/t20220518_4133032.shtml"
+      },
+      {
+        "text": "三个元素的组合旨在体现东风精铸倡导人与人、人与环境、企业与社会关系的和睦、和好、亲和、和衷共济的“和”文化，体现东风精铸“精益、进取、诚信、和谐”的经营理念。",
+        "url": "http://www.hubei.gov.cn/pphb/pptj/202205/t20220518_4133032.shtml"
+      },
+      {
+        "text": "公司以“精铸核心价值”为使命，以“中国精铸 世界精铸”为愿景，致力于精铸轻量化服务，构建价值创造型企业；致力于高效制造，打造轻资产企业；致力于面向市场的损益化管理；致力于培育具有使命感的企业文化。",
+        "url": "http://mp.weixin.qq.com/s?__biz=MzU5MDE2MTY4MQ==&mid=2247483961&idx=3&sn=4f5e91eeae5d920ff55f28286c192f26"
+      }
+    ],
+    "note": "即东风精密铸造有限公司（原二汽精密铸造厂，1969年建，东风汽车集团，商标“和鼎”）。官网 http://www.dfic.com.cn/ 全站返回 HTTP 403 “Non-compliance ICP Filing”，/aboutus/qywh/ 等栏目无法直取，故页面原文未核；结构据湖北省政府“和鼎”介绍、合肥巢湖经开区公众号及公开招聘页：以“和”文化为统领；“和鼎”符号有尺寸寓意（鼎高2.001米=2001年改制，鼎座高0.69米=1969年建厂，重约3吨=“才/财”）；经营理念“精益、进取、诚信、和谐”；用人理念“忠诚为先 激情为本 业绩为尚”；研发理念“精薄廉轻绿 平安极天成”；另有文化墙。"
+  },
+  {
+    "name": "江苏吉鑫",
+    "nameEn": "Jiangsu Sinojit Wind Energy Technology Co., Ltd.",
+    "industry": "风电铸件",
+    "country": "中国",
+    "url": "http://www.sinojit.com/",
+    "hasCulturePage": true,
+    "layers": ["vision", "values", "slogan"],
+    "valueCount": 4,
+    "style": "叙事段（愿景/价值观/承诺嵌在公司简介行文中）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "吉鑫科技以“铸就绿色未来”为品牌愿景，坚持“立于诚信、执于创新、勇于挑战、成于共赢”的企业价值观",
+        "url": "http://www.sinojit.com/about/jianjie.html"
+      },
+      {
+        "text": "安全、创新、高效，是吉鑫的品牌承诺。",
+        "url": "http://www.sinojit.com/about/jianjie.html"
+      },
+      {
+        "text": "我们将以领先的技术水平，出众的产品品质，可靠的交付表现，精细化的成本管控，推动企业与行业的可持续发展",
+        "url": "http://www.sinojit.com/about/jianjie.html"
+      }
+    ],
+    "note": "无独立“企业文化”栏目，文化内容写在“公司简介”（关于我们）页，以品牌愿景/企业价值观（4条）/品牌承诺形式出现；早期简介还称以“共同创新”为品牌使命（现官网简介已改为“铸就绿色未来”品牌愿景）。官网对爬虫返回403，原文取自搜索引擎收录的该页正文；英文站有对应About页（http://www.sinojit.com/en/about/jianjie.html）。"
+  }
+]

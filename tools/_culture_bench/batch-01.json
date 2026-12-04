@@ -1,0 +1,250 @@
+[
+  {
+    "name": "徐工集团",
+    "nameEn": "XCMG Group",
+    "industry": "工程机械",
+    "country": "中国",
+    "url": "https://www.xcmg.com/aboutus/brand-culture.htm",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神", "行为准则", "干部标准", "口号", "子文化"],
+    "valueCount": 3,
+    "style": "四字/八字对仗短句，按板块标题罗列",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "担大任 行大道 成大器", "url": "https://www.xcmg.com/aboutus/brand-culture.htm"},
+      {"text": "洞察发展规律的思辨精神 敢于刀刃向内的革命精神 识变应变求变的创新精神 聚力攻坚克难的登顶精神", "url": "https://www.xcmg.com/aboutus/brand-culture.htm"},
+      {"text": "徐工徐工，助您成功", "url": "https://www.xcmg.com/aboutus/brand-culture.htm"}
+    ],
+    "note": "7 个板块：企业使命愿景、核心价值观、企业精神、全球员工行为准则、干部座右铭、企业沟通语、9 项子文化；英文站另列 Mission/Vision/Brand Spirit。"
+  },
+  {
+    "name": "三一重工",
+    "nameEn": "SANY Heavy Industry",
+    "industry": "工程机械",
+    "country": "中国",
+    "url": "https://www.sanyglobal.com/cn/our_culture/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神", "作风", "口号", "故事"],
+    "valueCount": 2,
+    "style": "四至六字短句对仗，条目+释义段，页末附故事栏",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "品质改变世界", "url": "https://www.sanyglobal.com/cn/our_culture/"},
+      {"text": "创建一流企业 造就一流人才 做出一流贡献", "url": "https://www.sanyglobal.com/cn/our_culture/"},
+      {"text": "先做人，后做事", "url": "https://www.sanygroup.com/culture/"}
+    ],
+    "note": "核心价值观为一句『先做人，后做事』；页内另设 2008 冰冻灾害、2008 汶川地震、2010 智利矿难、2011 福岛救援 4 则故事栏；英文站同页 /our_culture/。"
+  },
+  {
+    "name": "中联重科",
+    "nameEn": "Zoomlion Heavy Industry",
+    "industry": "工程机械",
+    "country": "中国",
+    "url": "https://www.zoomlion.com/about/culture.html",
+    "hasCulturePage": true,
+    "layers": ["价值观", "行为准则"],
+    "valueCount": 4,
+    "style": "文言化四字典故（取意《中庸》），条目+释义",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "至诚无息，博厚悠远", "url": "https://www.zoomlion.com/about/culture.html"},
+      {"text": "诚信：内诚于心，外信于人，企业的为人之道，事业的原点。", "url": "https://www.zoomlion.com/about/culture.html"},
+      {"text": "中体西用，兼容并蓄；博古通今，与时偕行", "url": "https://www.zoomlion.com/about/culture.html"}
+    ],
+    "note": "页面无使命/愿景条目；主体为核心价值观+内核四词（诚信、执着、包容、担当）+价值体系（一元至八品）+能力标准（五心、六勤、七能）；页内『五心』两处表述不一致；英文表述见官方海外子公司站。"
+  },
+  {
+    "name": "柳工机械",
+    "nameEn": "LiuGong Machinery",
+    "industry": "工程机械",
+    "country": "中国",
+    "url": "https://www.liugong.com/?p=7452",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神"],
+    "valueCount": 4,
+    "style": "八字/四字对仗短句，中英双语同页并列",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "以智慧绿色机械延伸人类力量", "url": "https://www.liugong.com/?p=7452"},
+      {"text": "成为全球领先的装备与技术解决方案提供商", "url": "https://www.liugong.com/?p=7452"},
+      {"text": "客户至上、创新驱动未来；奋斗为本、合作创造价值", "url": "https://www.liugong.com/?p=7452"}
+    ],
+    "note": "页面正文抓取失败（TypeError: fetch failed），引文取自该 URL 搜索摘要中的官方中英双语原文（Mission/Vision/Core Values/LiuGong Spirit 四项俱全）。"
+  },
+  {
+    "name": "山推股份",
+    "nameEn": "Shantui Construction Machinery",
+    "industry": "工程机械",
+    "country": "中国",
+    "url": "https://www.shantui.com/about/qi-ye-wen-hua.htm",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "子文化"],
+    "valueCount": 0,
+    "style": "散句叙事+排比句（『厚道…每一次…都是…』）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": true,
+    "enVersion": false,
+    "quotes": [
+      {"text": "做智慧施工解决方案领先者", "url": "https://www.shantui.com/about/qi-ye-wen-hua.htm"},
+      {"text": "让施工更简单", "url": "https://www.shantui.com/about/qi-ye-wen-hua.htm"},
+      {"text": "厚道做产品：每一台产品下线 都是工于匠心的坚守", "url": "https://www.shantui.com/about/qi-ye-wen-hua.htm"}
+    ],
+    "note": "当前页＝山推愿景+山推使命+特色文化『一路厚道』（厚道做产品/对客户/待员工/报国家四项）；愿景释义含量化句『老客户回头率90%以上』；2012 年度社会责任报告另列核心价值观『人为本 德为先 新为用』、山推精神『学习 改善 创新 超越』；海外英文站无文化栏目。"
+  },
+  {
+    "name": "龙工集团",
+    "nameEn": "Lonking Holdings",
+    "industry": "工程机械",
+    "country": "中国",
+    "url": "https://www.lonking.cn/about/cultural-gene.htm",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神", "作风", "口号"],
+    "valueCount": 4,
+    "style": "单字标题+四字释义；使命为散句叙述",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "企业的使命，就是企业存在的理由和价值。", "url": "https://www.lonking.cn/about/cultural-gene.htm"},
+      {"text": "用智慧创造价值 以效率造福人类", "url": "https://www.lonking.cn/about/cultural-gene.htm"},
+      {"text": "靠人才、抓管理，上质量、创名牌，取信天下、跃居群雄", "url": "https://www.lonking.cn/about/cultural-gene.htm"}
+    ],
+    "note": "中文页为文化基因『仁·信·精·巧』（各带释义）+使命段+品牌语+治企方针+员工寄语+企业宗旨；企业愿景/企业精神/企业作风仅见英文站 lonkingglobal.com/lonking-culture。"
+  },
+  {
+    "name": "厦工股份",
+    "nameEn": "XGMA Machinery",
+    "industry": "工程机械",
+    "country": "中国",
+    "url": "http://xiagong.com/about/xgma/",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [],
+    "note": "官网无独立『企业文化』栏目；核心价值观『创新、引领、担当、优秀』仅出现在公司简介正文中，旧版为『创见、敢为、协动、超越』（四段释义，见 2008 官网新闻/2017 社会责任报告）；英文站 www.xgma.com.cn/en/ 存在。"
+  },
+  {
+    "name": "雷沃重工",
+    "nameEn": "Lovol Heavy Industry",
+    "industry": "工程机械",
+    "country": "中国",
+    "url": "https://www.lovol.com/about/company-culture.htm",
+    "hasCulturePage": true,
+    "layers": ["价值观", "子文化"],
+    "valueCount": 1,
+    "style": "英文短语+释义，按文化模块分列（中文页正文为图片）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Customer satisfaction is our aim", "url": "https://en.lovol.com/about/company-culture.htm"},
+      {"text": "Responsibility, Communication, Tolerance", "url": "https://en.lovol.com/about/company-culture.htm"},
+      {"text": "Do not compete first is dawdle", "url": "https://en.lovol.com/about/company-culture.htm"}
+    ],
+    "note": "雷沃重工独立站 wlovol.com 无文化栏目（/about/ 404）；本页属潍柴雷沃（原雷沃重工主体）官网——中文页为三张 banner 图片、英文页有文本；核心文化为 Responsibility/Communication/Tolerance 三项，另有激情文化、效率文化模块。"
+  },
+  {
+    "name": "安徽合力",
+    "nameEn": "Anhui Heli",
+    "industry": "工业车辆（叉车）",
+    "country": "中国",
+    "url": "https://www.helichina.com/about/brand/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "行为准则"],
+    "valueCount": 2,
+    "style": "四至八字短语，使命/价值观各带逐词与多段释义，末附十大准则清单",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "智慧搬运赋能千行百业", "url": "https://www.helichina.com/about/brand/"},
+      {"text": "世界一流，百年合力", "url": "https://www.helichina.com/about/brand/"},
+      {"text": "以人为本，以精品回报社会", "url": "https://www.helichina.com/about/brand/"}
+    ],
+    "note": "品牌理念页＝企业使命+发展愿景+核心价值观+十大准则（10 条行为准则）；英文站 helichina.net 有 Culture 专题文章（Mission: HELI, Lifting the Future）。"
+  },
+  {
+    "name": "杭叉集团",
+    "nameEn": "Hangcha Group",
+    "industry": "工业车辆（叉车）",
+    "country": "中国",
+    "url": "https://www.zjhc.cn/about.aspx?eqid=c1f1cb1100050bfb0000000464702eb8",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神"],
+    "valueCount": 4,
+    "style": "四字短句清单，无释义",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "让搬运更轻松", "url": "https://www.zjhc.cn/about.aspx?eqid=c1f1cb1100050bfb0000000464702eb8"},
+      {"text": "做世界最强叉车企业", "url": "https://www.zjhc.cn/about.aspx?eqid=c1f1cb1100050bfb0000000464702eb8"},
+      {"text": "Make material handling easier.", "url": "https://www.hangcha-middleeast.com/hangcha/culture"}
+    ],
+    "note": "『走进杭叉』单页内锚点（#d3 企业文化）：使命/愿景/价值观（诚信为本、效益优先、持续发展、回报社会）/精神（进取、务实、创新、和谐）；英文海外站核心价值观仅 3 条（Integrity, responsibility, sharing），与中文 4 条不一致；另有『杭叉梦＝世界叉车前五强』。"
+  },
+  {
+    "name": "振华重工",
+    "nameEn": "ZPMC",
+    "industry": "港口机械/重型装备",
+    "country": "中国",
+    "url": "https://cn.zpmc.com/culture/system",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神", "作风"],
+    "valueCount": 2,
+    "style": "四字对仗短句，按『愿景/使命/核心价值观/精神/作风』逐条排布（官网正文为图片）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "为世界制造美好", "url": "http://mp.weixin.qq.com/s?__biz=MzIxNDc3NzI0Mg==&mid=2247510884&idx=1&sn=50cff5bad38c35f73e0053582f448da1"},
+      {"text": "崇德崇学 向善向上", "url": "http://mp.weixin.qq.com/s?__biz=MzIxNDc3NzI0Mg==&mid=2247510884&idx=1&sn=50cff5bad38c35f73e0053582f448da1"},
+      {"text": "敢为人先 引领世界", "url": "http://mp.weixin.qq.com/s?__biz=MzIxNDc3NzI0Mg==&mid=2247510884&idx=1&sn=50cff5bad38c35f73e0053582f448da1"}
+    ],
+    "note": "官网『文化体系』页正文为图片（微信截图），文字取自官方公众号 2024-12-17 核心理念稿（愿景『建设具有全球竞争力的科技型、管理型、质量型世界一流装备制造企业』/作风『团结奋斗 苦干实干』）；英文站 Culture→Business Culture 有对应栏目；站内信息公开页另有旧版企业精神『诚实守信、用户至上、以人为本』等表述。"
+  },
+  {
+    "name": "中集集团",
+    "nameEn": "CIMC Group",
+    "industry": "物流与能源装备",
+    "country": "中国",
+    "url": "https://www.cimc.cn/index.php?m=content&c=index&a=lists&catid=11",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "企业精神", "价值观", "子文化"],
+    "valueCount": 6,
+    "style": "短句清单：条目名+一句定义，部分理念并列为子项",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "为物流和能源行业提供高品质与可信赖的装备和服务，为股东和员工提供良好回报，为社会创造可持续价值。", "url": "https://www.cimc.cn/index.php?m=content&c=index&a=lists&catid=11"},
+      {"text": "成为高质量的、受人尊敬的世界一流企业。", "url": "https://www.cimc.cn/index.php?m=content&c=index&a=lists&catid=11"},
+      {"text": "诚信正直、成就客户、开拓创新、持续改善、合作共赢、结果导向", "url": "https://www.cimc.cn/index.php?m=content&c=index&a=lists&catid=11"}
+    ],
+    "note": "同页并置使命、愿景、企业精神『自强不息 追求卓越』、核心价值观 6 条、核心人力资源理念『以人为本 共同事业』、发展/全球化/HSE/质量四项经营理念；英文版同页（cimc.com.cn/en）。"
+  }
+]

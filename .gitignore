@@ -10,3 +10,6 @@ _预览截图/
 *.bak
 *.bak-*
 *.log
+
+# Chrome 自动化测试配置（含 Cookie/登录库），禁止入库
+_tmp_chrome/

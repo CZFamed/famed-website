@@ -1,0 +1,250 @@
+[
+  {
+    "name": "卡特彼勒",
+    "nameEn": "Caterpillar Inc.",
+    "industry": "工程机械/矿山设备/发动机",
+    "country": "美国",
+    "url": "https://www.caterpillar.com/en/company/about-caterpillar/culture.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "行为准则", "干部标准", "口号"],
+    "valueCount": 5,
+    "style": "英文散句段落，按主题小标题分块（Purpose / Values in Action / Leadership / Code of Conduct）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "At Caterpillar, we work collaboratively to deliver on our purpose — building a better, more sustainable world. Our longstanding Values in Action shape who we are and how we work every day.", "url": "https://www.caterpillar.com/en/company/about-caterpillar/culture.html"},
+      {"text": "We believe in the Power of Everyone. Our global team has a rich tapestry of backgrounds, experiences and perspectives.", "url": "https://www.caterpillar.com/en/company/about-caterpillar/culture.html"},
+      {"text": "While we operate within the framework of the laws and regulations that apply to our business, we hold ourselves to a higher standard. Our responsibility extends beyond compliance; Our Values — Safety, Integrity, Teamwork, Excellence and Commitment — guide everything we do.", "url": "https://www.caterpillar.com/en/company/about-caterpillar/code-of-conduct.html"}
+    ],
+    "note": "Our Culture 页含 Purpose、Values in Action（integrity/commitment/excellence/teamwork/sustainability 5 条）、Leadership（干部素质：sound business judgement、courage、curiosity、emotional intelligence、enterprise mindset）、Code of Conduct（1974 年首版）与口号 Winning the Right Way、The Power of Everyone；Code of Conduct 页另将价值观表述为 Safety/Integrity/Teamwork/Excellence/Commitment 五词，与 Values in Action 的第五项（sustainability）不一致，两处原样记录。culture 页 web_fetch 连续超时（30s）、pwsh 直取返 403，引文取自该 URL 与 Code of Conduct 页在搜索索引中的官网原文片段，未能核对版式细节。"
+  },
+  {
+    "name": "康明斯",
+    "nameEn": "Cummins Inc.",
+    "industry": "发动机/动力系统",
+    "country": "美国",
+    "url": "https://www.cummins.com/company",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "干部标准", "口号"],
+    "valueCount": 5,
+    "style": "模型图分三层（Mission / Values / Promises），每词条配一句定义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Making people's lives better by powering a more prosperous world", "url": "https://www.cummins.com/company"},
+      {"text": "Integrity: Doing what you say you will do and doing what is right", "url": "https://www.cummins.com/company"},
+      {"text": "Our Mission, Values and Promises Model reflects who we are, what we stand for and how we work together to unlock the power of Cummins.", "url": "https://www.cummins.com/company"}
+    ],
+    "note": "官网模型为 Mission（Why We Exist）/ Vision（What We Want To Accomplish）/ Values 5 条（Integrity、Diversity & Inclusion、Caring、Excellence、Teamwork，各一句定义）/ Leadership Culture（『Inspiring and encouraging all employees to achieve their full potential』）/ Brand Promise 五层；愿景句为 Innovating for our customers to power their success，口号句为 Fueled by history. Driven by our mission。/company 与 /company/our-mission-values-and-promises 直取均 HTTP 403（Cloudflare 拦截），引文取自官网 2016-17 年度股东大会材料 PDF 与该 URL 搜索索引中的官网原文。"
+  },
+  {
+    "name": "约翰迪尔",
+    "nameEn": "Deere & Company",
+    "industry": "农业机械/工程机械",
+    "country": "美国",
+    "url": "https://www.deere.com/en-us/our-company/careers/culture",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "行为准则", "口号", "历史"],
+    "valueCount": 5,
+    "style": "招聘 Culture 页散句叙事+核心价值一词条配释义；Higher Purpose 页为散文诗体排比（One place to…）",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We like to say, We Run So Life Can Leap Forward. That's \"WE\" as in all of us here at John Deere.", "url": "https://www.deere.com/en-us/our-company/careers/culture"},
+      {"text": "Our core values of Integrity, Quality, Humanity, Commitment, and Innovation guide how we show up for each other and how we conduct our business overall.", "url": "https://www.deere.com/en-us/our-company/careers/culture"},
+      {"text": "We innovate on behalf of productivity, profitability, and planet – not with solutions in search of a problem.", "url": "https://us-previewqa.deere.com/en/our-company/higher-purpose/"}
+    ],
+    "note": "文化内容分三处：Culture 页（Leaping Forward, Together，列 5 条含 Humanity）、Strategy and Core Values 页（只列 Integrity/Quality/Commitment/Innovation 4 条，并强调 Our commitment to these core values is not optional, and never wavers）、Higher Purpose 页（口号 We Run So Life Can Leap Forward + Purpose Principles 四条：We Live Up to the Legend / We Serve with Sincerity / We Forge the Cutting Edge / We Stay Ever Green）。valueCount 按 Culture 页 5 条记，与核心价值页 4 条不一致，原样记录。站内旧路径 www.deere.com/en/our-company/ 及其子页均 404（站点改版）；Culture 页正文由前端渲染，web_fetch 仅返回标题，引文取自同页搜索索引原文。"
+  },
+  {
+    "name": "格雷德",
+    "nameEn": "Grede Holdings LLC",
+    "industry": "铸铁件（球铁/灰铁/特种铁）",
+    "country": "美国",
+    "url": "https://grede.com/company/values/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号"],
+    "valueCount": 6,
+    "style": "一词大标题+2~3 句第一人称释义（清单+定义）；使命/愿景另页短句陈述",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Grede's six core values are deeply ingrained principles that guide our actions and serve as cultural cornerstones.", "url": "https://grede.com/company/values/"},
+      {"text": "For Grede, integrity is everything. We're honest, trustworthy, ethical, and fair. We dare to do what's right and never compromise on our principles.", "url": "https://grede.com/company/values/"},
+      {"text": "Keep critical people and goods moving with highly engineered casting solutions and exceed the expectations of those we serve.", "url": "https://grede.com/framework/"}
+    ],
+    "note": "站点分三块：/company/values/ 六条核心价值（Integrity、Performance Excellence、Stakeholder Value、Entrepreneurial Spirit、United Grede、Corporate Citizenship，各配释义）；/framework/ 列 Mission、Vision 2024（Engineer casting solutions through a global portfolio of assets and capabilities to keep people moving）与五项 Strategic Imperatives；/company/history/ 记 1920 年 William Grede 创立。两页对同一价值表述不一致（values 页为 Stakeholder Value、framework 页为 Shareholder Value），原样记录。首页口号 Go Further with Grede；2024 可持续发展报告有 CEO 语 strive to mold a better tomorrow, today。"
+  },
+  {
+    "name": "沃帕卡铸造",
+    "nameEn": "Waupaca Foundry",
+    "industry": "铸铁件（灰铁/球铁）",
+    "country": "美国",
+    "url": "https://www.waupacafoundry.com/Why-Waupaca",
+    "hasCulturePage": true,
+    "layers": ["价值观", "口号", "子文化"],
+    "valueCount": 3,
+    "style": "招聘页散句+三项 committed to 各配一段短释义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": true,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Make Iron Castings The World Uses And Trust", "url": "https://www.waupacafoundry.com/Why-Waupaca"},
+      {"text": "Through its Kaizen, Green/Black Belt, and Waupaca Way initiatives, Waupaca Foundry is continuously becoming better and more efficient.", "url": "https://www.waupacafoundry.com/Why-Waupaca"},
+      {"text": "Over 50 percent of employees have been with the company more than 10 years", "url": "https://www.waupacafoundry.com/Why-Waupaca"}
+    ],
+    "note": "无独立企业文化页：Why-Waupaca（招聘向）以 Waupaca Foundry is committed to: 引出 Quality / Innovation / Responsibility 三项释义，另有 safety as the number one priority；Learn About Our Culture 仅链接到博客分类 /blog/category/culture。子文化为 Kaizen、Green/Black Belt、Waupaca Way 三项改善体系；量化句为 50 percent、10 years。抓取时官网镜像为同 CMS 的 waupacafoundrypublicweb.azurewebsites.net（内容一致）。"
+  },
+  {
+    "name": "金属技术公司",
+    "nameEn": "Metal Technologies, Inc.",
+    "industry": "铸铁件（灰铁/球铁/ADI）",
+    "country": "美国",
+    "url": "https://metal-technologies.com/about-us/",
+    "hasCulturePage": true,
+    "layers": ["价值观", "企业精神", "口号", "愿景"],
+    "valueCount": 6,
+    "style": "大写单词标题+3~4 句第一人称释义（清单+定义）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We are family. We are a family business.", "url": "https://metal-technologies.com/about-us/"},
+      {"text": "We bring a spirited approach to every challenge and we recognize successes, but we never rest on our laurels.", "url": "https://metal-technologies.com/about-us/"},
+      {"text": "what makes us unique is \"More than metal\"", "url": "https://metal-technologies.com/about-us/"}
+    ],
+    "note": "About 页 = 标题 MORE THAN METAL + OUR VALUES 6 条（FAITH、FAMILY、SPIRIT、GRIT、VISION、RIGOR），每条为大写单词标题+3~4 句第一人称释义；另有 Our focus is on faith, our people, customers, communities and shareholders. 一句。negative 记 false（never rest on our laurels 为语气而非反面条款）。站内另有西语版 /es/。"
+  },
+  {
+    "name": "豪梅特航空航天",
+    "nameEn": "Howmet Aerospace Inc.",
+    "industry": "航空/燃机精密铸件、紧固件、锻件",
+    "country": "美国",
+    "url": "https://www.howmet.com/joinus/",
+    "hasCulturePage": true,
+    "layers": ["价值观", "行为准则"],
+    "valueCount": 3,
+    "style": "招聘页散句；价值观以三个名词并列嵌入句中，无逐条释义",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We are a global leader in engineered metal products. Our innovators and makers ask the tough questions to find the right answers – in a culture based on respect, integrity and inclusion.", "url": "https://www.howmet.com/joinus/"},
+      {"text": "At Howmet Aerospace, we live our values and have zero tolerance for discrimination, intimidation or harassment of any kind.", "url": "https://www.howmet.com/joinus/"},
+      {"text": "Howmet Aerospace is a Values-based company Our Mission and Values guide our behavior at every level and apply across the company on a global basis.", "url": "https://www.howmet.com/corporate-governance/"}
+    ],
+    "note": "官网无独立文化/价值观页：Join Us 页以 a culture based on respect, integrity and inclusion 三词概括文化并声明零容忍；正式的 OUR MISSION AND VALUES、LIVING OUR VALUES 章节在 Code of Conduct PDF（howmet.com/wp-content/uploads/sites/3/2023/05/code-of-conduct-English.pdf），PDF 无法直接抓取，故 valueCount 按网页可数 3 条记；Our Fundamentals 页仅 Ethics and Compliance / ESG / Foundation 三块，无价值观清单。"
+  },
+  {
+    "name": "精密铸件公司",
+    "nameEn": "Precision Castparts Corp. (PCC)",
+    "industry": "航空精密铸件/锻件/紧固件/钛材",
+    "country": "美国",
+    "url": "https://www.precast.com/about/",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [],
+    "note": "官网 About 页（/about/）只有公司简介、Operating Structure（PCC Structurals、PCC Airfoils、Wyman-Gordon、Special Metals、TIMET、PCC Fasteners 等）、1949 年至今三任 CEO 纪事（Ed Cooley / Bill McCormick / Mark Donegan）与历史时间轴，并有一段创始故事 It all started with a beetle.（Joseph B. Cox 由天牛幼虫啃木联想到锯链刀齿，1947 年据此起家于投资铸造）；全站未见使命/愿景/价值观页面，故 hasCulturePage=false、quotes 留空。2016 年被 Berkshire Hathaway 以 372 亿美元收购，为伯克希尔全资子公司，不单独披露文化文本。"
+  },
+  {
+    "name": "纽柯钢铁",
+    "nameEn": "Nucor Corporation",
+    "industry": "钢铁",
+    "country": "美国",
+    "url": "https://nucor.com/company/",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "故事", "历史"],
+    "valueCount": 7,
+    "style": "一句式定义（每个大写原则后接一句第一人称 We… 定义）；使命为三段祈使短句",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Grow the Core. Expand Beyond. Live Our Culture.", "url": "https://nucor.com/company/"},
+      {"text": "We integrate safety into everything we do, looking out for each other's physical and emotional well-being.", "url": "https://nucor.com/company/"},
+      {"text": "We work for a common cause, partnering across roles and divisions to win together.", "url": "https://nucor.com/company/"}
+    ],
+    "note": "站点改版后旧 /our-culture 页已 404，文化内容并入 /company/（页面标题 Who We Are）：Mission 为 Grow the Core. Expand Beyond. Live Our Culture. 与 Our challenge is to become the world's safest steel company.；The Nucor Way 七条原则（SAFETY、INTEGRITY、TRUST、INNOVATION、OPEN COMMUNICATION、TEAMWORK、INCLUSION，各一句定义）；创始人 Ken Iverson 语录（Nucor's greatest asset is our people）与公司史散见 /company/ 与 /careers/。"
+  },
+  {
+    "name": "铁姆肯公司",
+    "nameEn": "The Timken Company",
+    "industry": "轴承/动力传动",
+    "country": "美国",
+    "url": "https://careers.timken.com/content/Culture/?locale=en_US",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "故事"],
+    "valueCount": 4,
+    "style": "一词条+一句祈使式定义（Do what's right under all circumstances.），前有一段散句引导",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Our mission to move the world forward begins with each of our employees.", "url": "https://careers.timken.com/content/Culture/?locale=en_US"},
+      {"text": "Ethics & Integrity: Do what's right under all circumstances.", "url": "https://careers.timken.com/content/Culture/?locale=en_US"},
+      {"text": "“If we all thought the same way, there would be no progress.” – Henry Timken", "url": "https://careers.timken.com/content/Culture/?locale=en_US"}
+    ],
+    "note": "文化内容在招聘子站 careers.timken.com 的 OUR CULTURE 页：Our Culture 引导段 + Our Core Values 四条（Ethics & Integrity / Quality / Teamwork / Excellence，各一句定义）+ An Inclusive, Diverse Environment 段与创始人 Henry Timken 语录；主站 timken.com/about/ 为品牌介绍页（工程轴承与工业传动全球技术领导者），无使命/愿景/价值观栏目；supplier code of conduct 页复述同一组价值观（The core values of The Timken Company - ethics & integrity, quality, teamwork and excellence - are the foundation of how we conduct business and the primary source of our enduring success as a company.）。careers 子站正文由前端渲染，web_fetch 仅得导航，引文取自同页搜索索引原文。"
+  },
+  {
+    "name": "美国铝业",
+    "nameEn": "Alcoa Corporation",
+    "industry": "铝",
+    "country": "美国",
+    "url": "https://www.alcoa.com/global/en/who-we-are",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "行为准则", "子文化"],
+    "valueCount": 4,
+    "style": "动词短语价值+3 条行为 bullet；Purpose/Vision 各为单句",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We Turn Raw Potential into Real Progress", "url": "https://www.alcoa.com/global/en/who-we-are"},
+      {"text": "Build a legacy of excellence for future generations", "url": "https://www.alcoa.com/global/en/who-we-are"},
+      {"text": "Put safety and health first", "url": "https://www.alcoa.com/global/en/who-we-are"}
+    ],
+    "note": "/who-we-are 页含 Purpose、Vision、Values 四条（Act with Integrity / Operate with Excellence / Care for People / Lead with Courage），每条下 3 条 bullet 行为要点（如 Be open, honest, and accountable / Do the right thing the right way / Challenge the status quo），另有 Our Priorities 三块（Excel Today / Continuously Improve / Invest for Tomorrow）；价值观页与 who-we-are 同一 URL（/values/ 指向同页）。"
+  },
+  {
+    "name": "帕卡",
+    "nameEn": "PACCAR Inc",
+    "industry": "重型卡车",
+    "country": "美国",
+    "url": "https://www.paccar.com.au/about-us/",
+    "hasCulturePage": true,
+    "layers": ["价值观", "口号"],
+    "valueCount": 4,
+    "style": "一句式陈述（4 个价值观名词并列嵌入一句）；招聘页为 7 条标题+一句定义清单",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Our key values of Quality, Innovation, Integrity and Operational Excellence drive our business strategy; our efforts support these values and help create a globally responsible, profitable and cutting-edge transport industry.", "url": "https://www.paccar.com.au/about-us/"},
+      {"text": "Integrity – We do what we say we are going to do", "url": "https://www.paccar.com.au/careers/"},
+      {"text": "Arrive Safe. Work Safe. Home Safe.", "url": "https://www.paccar.com.au/careers/"}
+    ],
+    "note": "paccar.com、paccar.com.au/about-us/ 与 /careers/ 直取均 HTTP 403（CloudFront 按访问国家封锁），官网文化页无法核对版式，引文取自 paccar.com.au 两页的搜索索引原文。About 页一句列 4 条价值观（Quality、Innovation、Integrity、Operational Excellence）；Careers 页另列 7 条不同表述（Arrive Safe. Work Safe. Home Safe. / Quality / Social Responsibility / Customer Service / Innovation / Integrity / People，各配一句定义），两处口径不一致，原样记录。第三方案例材料另称 constancy of purpose，并称 Environmental responsibility is one of PACCAR's core values。"
+  }
+]

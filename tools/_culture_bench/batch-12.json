@@ -1,0 +1,254 @@
+[
+  {
+    "name": "木村铸造",
+    "nameEn": "Kimura Chuzosho (Kimura Foundry)",
+    "industry": "铸造（消失模铸造）",
+    "country": "日本",
+    "url": "https://www.kimuragrp.co.jp/company/philosophy.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "作风", "口号", "符号"],
+    "valueCount": 3,
+    "style": "経営理念一句＋存在意義一句＋组织气候三词各一句短释；页末另设 logo 释义与两个吉祥物设定",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      { "text": "私たちは鋳造の革命児となり、産業基盤を支える素形材を世界に提供し、絶えず社会に貢献します。", "url": "https://www.kimuragrp.co.jp/company/philosophy.html" },
+      { "text": "ITを駆使した鋳造技術で夢をかたちにし、世界の人々に幸せを届ける。", "url": "https://www.kimuragrp.co.jp/company/philosophy.html" },
+      { "text": "常に全力で夢に挑戦し、達成しようとする熱い気持ち", "url": "https://www.kimuragrp.co.jp/company/philosophy.html" }
+    ],
+    "note": "页分三层：第1层経営理念（私たちは…）＋第2层Kimuraの存在意義一句＋第3层組織風土『3つの気持ち』（情熱Passion/創造Create/調和Harmonized各一短释）；另设コンセプト（IT=Iron Tactics造语、I.T.+I.T.＝∞）、コーポレートマーク四元素释义（円=調和/クサビ型=創造/ブルー=情熱/K字）、两名吉祥物（8ピーさん、チューゾーくん99歳火の守り神）。英文站 en.kimuragrp.co.jp 全站 html lang=ja、正文仍为日文（/en/ 路径亦同、/english/ 404），故 enVersion=false。"
+  },
+  {
+    "name": "大同特殊钢",
+    "nameEn": "Daido Steel",
+    "industry": "特殊钢",
+    "country": "日本",
+    "url": "https://www.daido.co.jp/about/philosophy/index.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号", "行为准则"],
+    "valueCount": 5,
+    "style": "経営理念一句＋行动指针5个四字动词短语（日英并列）＋理念体系图；行动基准为章-条-项三层清单，全用『私たちは…』句式",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "素材の可能性を追求し、人と社会の未来を支え続けます", "url": "https://www.daido.co.jp/about/philosophy/index.html" },
+      { "text": "高い志を持つ／誠実に行動する／自ら成長する／チームの力を活かす／挑戦しつづける", "url": "https://www.daido.co.jp/about/philosophy/index.html" },
+      { "text": "Pursuing the potential of materials to support our future.", "url": "https://www.daido.co.jp/en/about/philosophy/index.html" }
+    ],
+    "note": "页面结构：Daido Steel Group Management Philosophy（経営理念一句）→行動指針5条（高い志を持つ/誠実に行動する/自ら成長する/チームの力を活かす/挑戦しつづける，英文Aim High/Sincere Action/Personal Growth/Team Strengths/Open to Challenges）→Daido Steel Way理念体系图→Purpose & Mission视频→公司名/logo由来页链接→企業倫理憲章10原則→行動基準（第1章事業活動/第2章会社と社員/第3章会社と社会，細目『私たちは…』句式）→ガイドブック三语PDF；另设2030年のありたい姿（統合レポート2024）与グループスローガンBeyond the Special（2016制定）。"
+  },
+  {
+    "name": "爱知制钢",
+    "nameEn": "Aichi Steel",
+    "industry": "特殊钢（丰田集团）",
+    "country": "日本",
+    "url": "https://www.aichi-steel.co.jp/ENGLISH/about/vision/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号", "故事"],
+    "valueCount": 3,
+    "style": "経営理念一段长句＋①②③编号，另设ミッション独立一句；Aichi Way三词（和语＋罗马字＋英文Sustain/Appreciate/Create）各带一段释义；愿景为三柱×三小标题矩阵",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": true,
+    "enVersion": true,
+    "quotes": [
+      { "text": "国際的視野に立ち、活力に溢れ、信頼される企業体質をもとに、魅力ある商品を提供することによって社会に貢献する。", "url": "https://aichi-steel.co.jp/saiyo/about-us/future/" },
+      { "text": "よき社会は、よき素材から。", "url": "https://aichi-steel.co.jp/saiyo/about-us/future/" },
+      { "text": "We will strive to make positive contributions to society by providing appealing products from global perspectives and based on our vibrant and trustworthy corporate qualities.", "url": "https://www.aichi-steel.co.jp/ENGLISH/about/vision/" }
+    ],
+    "note": "日本版公司站（aichi-steel.co.jp/company/*、/about/*）为JS渲染，抓取工具返回 unable to convert safely；理念内容取自采用页 /saiyo/about-us/future/（経営理念＋ミッション＋2030年ビジョン＋Aichi Way）与英文 Our Vision 页（/ENGLISH/about/vision/，英文路径只用大写 ENGLISH）。页面结构：Our Vision（経営理念英译＋3条）→Philosophy System→Aichi Way（Enactment January 2018，伝承Densho/感謝Kansha/創造Souzou）→Aichi Steel Group's Action Guidelines（Revised December 2018，10条）。品牌口号『つくろう、未来を。つくろう、素材で。』；2030年ビジョン含環境危険物質ゼロ化/リサイクル100%等量化目标。"
+  },
+  {
+    "name": "旭有机材",
+    "nameEn": "Asahi Yukizai",
+    "industry": "合成树脂/管材/水处理",
+    "country": "日本",
+    "url": "https://www.asahi-yukizai.co.jp/about_philosophy",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "行为准则", "子文化"],
+    "valueCount": 4,
+    "style": "『存在価値・使命・目指す姿』各一句为题＋行动指针4条、行动规范8项、心得3条的清单；另附Great Niche Explorer叙事文",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "信頼の品質と真摯な対応による安心の提供", "url": "https://www.asahi-yukizai.co.jp/about_philosophy" },
+      { "text": "ものづくりのプロセスを、お役立ちで支えます", "url": "https://www.asahi-yukizai.co.jp/about_philosophy" },
+      { "text": "「はじめて」に挑み「違い」をつくる", "url": "https://www.asahi-yukizai.co.jp/about_philosophy" }
+    ],
+    "note": "ページ構成：企業理念を存在価値/使命/目指す姿/行動指針/行動規範の5ブロックに分け、各一句＋長段の釈義；行動指針4条（あたらしいことに関心を持ちトライする／高い専門性を磨き続ける／相手をよく知り、困りごとを見出す／目的意識を共有し、各々の役割を全うする）、行動規範8項目＋心得3（誠実であること/公平・公正であること/多様な価値観を受け入れること）。末尾にGreat Niche Explorer長文（1945年創業、ニッチトップ、なくてはならない存在）。英文版 /en/about_philosophy/ あり（Basic philosophy/management philosophy/human resources philosophy）。"
+  },
+  {
+    "name": "日本铸造",
+    "nameEn": "Nippon Chuzo",
+    "industry": "铸造",
+    "country": "日本",
+    "url": "https://www.nipponchuzo.co.jp/company/rinen/",
+    "hasCulturePage": true,
+    "layers": ["使命", "作风", "行为准则", "口号"],
+    "valueCount": 5,
+    "style": "一句标语＋两句経営理念；社長方針7条编号（每条口语一段、第一人称）；行動規範5条口语短句，其中两条否定式",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "日本鋳造は、自ら培った技術により、より高い価値・サービスを社会に提供し、貢献していきます。また、それを実行するために社員全員がプライドを持って努力し続けていきます。", "url": "https://www.nipponchuzo.co.jp/company/rinen/" },
+      { "text": "強く、長く、求められる＂品質の日本鋳造＂へ", "url": "https://www.nipponchuzo.co.jp/company/rinen/" },
+      { "text": "1.うそをつかない　2.手を抜かない", "url": "https://www.nipponchuzo.co.jp/company/rinen/" }
+    ],
+    "note": "页面结构：标语→経営理念两句→社長方針7条（1安全/2一体感OneTeam/3ボトムアップ/4Bad News First/5時間や期限を守る/6基礎体力向上/7レクリエーション，每条口语一段、含『私』）→行動規範5条（うそをつかない/手を抜かない/配慮と思いやり/協力/奉仕と感謝）。多语言：英语站 /en/ 正文英文、中文版 /ch/company/rinen.html 存在；但 /en/company/rinen/ 抓取时正文回落日文（语言切换JS），enVersion 按英文站存在记为 true。"
+  },
+  {
+    "name": "三菱重工",
+    "nameEn": "Mitsubishi Heavy Industries",
+    "industry": "重工业（能源/航空/防务）",
+    "country": "日本",
+    "url": "https://www.mhi.com/jp/company/overview/vision",
+    "hasCulturePage": true,
+    "layers": ["使命", "企业精神", "历史"],
+    "valueCount": 3,
+    "style": "社是三条汉文调『一、…』并列＋一篇制定趣旨（昭和45年、三菱创业百年、岩崎小彌太三綱領）；另列ミッション一句",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "一、顧客第一の信念に徹し、社業を通じて社会の進歩に貢献する", "url": "https://www.mhi.com/jp/company/overview/vision" },
+      { "text": "一、誠実を旨とし、和を重んじて公私の別を明らかにする", "url": "https://www.mhi.com/jp/company/overview/vision" },
+      { "text": "長い歴史の中で培われた技術に最先端の知見を取り入れ、変化する社会課題の解決に挑み、人々の豊かな暮らしを実現する", "url": "https://www.mhi.com/jp/company/overview/vision" }
+    ],
+    "note": "页面结构：社是三条（汉文『一、』体：顧客第一/誠実・和・公私の別/世界的視野と経営革新・技術開発）→社是制定趣旨（昭和45年6月1日、三菱重工創業百年の佳節、直接には第四代社長岩崎小彌太の三綱領『所期奉公、処事光明、立業貿易』に基づく）→另设グループ・ミッション一句（2024事業計画公表時策定）与全社戦略ITO。web_fetch 对该页被 Cloudflare 403（Just a moment...），原文经 pwsh Invoke-WebRequest 取得；英文站同路径 https://www.mhi.com/company/overview/vision 仅见 Our Principles/Mission（Combine cutting-edge technology with many years of expertise to provide solutions to the evolving challenges facing the world while enriching people's lives），无社是英文栏目。"
+  },
+  {
+    "name": "IHI",
+    "nameEn": "IHI Corporation",
+    "industry": "重工业（能源/航空/防务）",
+    "country": "日本",
+    "url": "https://www.ihi.co.jp/en/company/philosophy/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "行为准则"],
+    "valueCount": 0,
+    "style": "分层英文短标题（Management philosophies／IHI Group Aims／Business Areas／Employees／Employees' Aims），每层一段长句，无数值、无对仗",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Contribute to the development of society through technology", "url": "https://www.ihi.co.jp/en/company/philosophy/" },
+      { "text": "Human resources are our single most valuable asset", "url": "https://www.ihi.co.jp/en/company/philosophy/" },
+      { "text": "The IHI Group seeks to solve the various environmental, industrial, social, and energy related problems of the 21st century, through using engineering expertise to focus on 'Monozukuri' technology.", "url": "https://www.ihi.co.jp/en/company/philosophy/" }
+    ],
+    "note": "页题『IHI Group vision』，无编号价值观清单，按四节分层：1. IHI Group Aims（一段长句）2. IHI Group Business Areas（4项：Resources, Energy and Environment／Social Infrastructure／Industrial Systems, General-Purpose Machinery／Aero Engine, Space and Defense）3. IHI Group Employees（(a)(b)两条）4. Employees' Aims（一段长句）。开篇导语把二句経営理念与『good corporate citizen』并置；日文站同构。2040 Desired State/IHI Compass 2026 另见管理消息页，不在此页。"
+  },
+  {
+    "name": "川崎重工",
+    "nameEn": "Kawasaki Heavy Industries",
+    "industry": "重工业（船舶/航空/轨道交通）",
+    "country": "日本",
+    "url": "https://global.kawasaki.com/en/corp/profile/statement.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "作风", "行为准则"],
+    "valueCount": 3,
+    "style": "Mission一句＋两条We…；Kawasaki Value三条／Management Principles 4条（Trust・Harmonious coexistence・People・Strategy）／Action Guidelines 6条三层清单",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Kawasaki, working as one for the good of the planet", "url": "https://global.kawasaki.com/en/corp/profile/statement.html" },
+      { "text": "We create new value—for a better environment and a brighter future for generations to come.", "url": "https://global.kawasaki.com/en/corp/profile/statement.html" },
+      { "text": "We constantly achieve new heights in technology", "url": "https://global.kawasaki.com/en/corp/profile/statement.html" }
+    ],
+    "note": "页面为2007年制定的 Kawasaki Group Mission Statement：Group Mission（一句＋两条解释 We are…/We create…）→Kawasaki Value 3条（respond to customers/achieve new heights in technology/pursue originality and innovation）→Management Principles 4条（Trust/Harmonious coexistence/People/Strategy，各一段）→Action Guidelines 6条。另有 Group Vision 2030 专页（/en/corp/profile/gv2030.html、/en/groupvision2030/）与品牌语『カワる、サキへ。Changing forward』（khi.co.jp/changingforward），本页不含2030愿景。"
+  },
+  {
+    "name": "THK",
+    "nameEn": "THK",
+    "industry": "直线运动零部件（LM导轨/滚珠丝杠）",
+    "country": "日本",
+    "url": "https://www.thk.com/jp/ja/ir/management/pmvv/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观"],
+    "valueCount": 3,
+    "style": "PMVV四层各一句；Values三词各配一句定义（日文『〜します』、英文Courage/Communication/Integrity）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "世にない新しいものを提案し、世に新しい風を吹き込み、豊かな社会作りに貢献する", "url": "https://www.thk.com/jp/ja/ir/management/pmvv/" },
+      { "text": "メカトロエッジ “ころがる・つながる技術”でものづくりの世界を革新していく", "url": "https://www.thk.com/jp/ja/ir/management/pmvv/" },
+      { "text": "Continue to grow by taking the initiative and embracing change.", "url": "https://www.thk.com/jp/en/ir/management/pmvv/" }
+    ],
+    "note": "2026年1月に新PMVV（Purpose/Mission/Vision/Values）を制定。頁構成：Purpose経営理念→Missionミッション→Visionビジョン『ものづくりサービス業』→Values三词（挑戦/対話/誠実，英文Courage/Communication/Integrity）各一句定義；页脚附Monozukuri/Mechatroedge/gemba释义。英文页与日文页同结构。"
+  },
+  {
+    "name": "NSK",
+    "nameEn": "NSK",
+    "industry": "轴承/直线运动",
+    "country": "日本",
+    "url": "https://www.nsk.com/jp-ja/company/about-us/corporate-philosophy/",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "口号", "行为准则"],
+    "valueCount": 5,
+    "style": "理念体系四层：企業理念一句＋経営姿勢5条各带释义＋コーポレートメッセージ（破折号夹句）＋行動指針5个『〜しよう』英日并列短句",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "NSKは、MOTION & CONTROL™を通じ、円滑で安全な社会に貢献し、地球環境の保全をめざすとともに、グローバルな活動によって、国を越えた人と人の結びつきを強めます。", "url": "https://www.nsk.com/jp-ja/company/about-us/corporate-philosophy/" },
+      { "text": "世界をリードする技術力によって、顧客に積極的提案を行う", "url": "https://www.nsk.com/jp-ja/company/about-us/corporate-philosophy/" },
+      { "text": "―しなやかに、限りなくMOTION & CONTROL―", "url": "https://www.nsk.com/jp-ja/company/about-us/corporate-philosophy/" }
+    ],
+    "note": "企业理念体系四块：企業理念/経営姿勢/コーポレートメッセージ/行動指針；経営姿勢5条（技術力で積極提案/個性と可能性の尊重/柔軟で活力ある企業風土/地域への使命感/グローバル経営）；行動指針标题『個を越えて、今を超えて（Beyond Limits, Beyond Today）』，5条各带英文副题（Beyond Frontiers/Beyond Individuals/Beyond Imagination/Beyond Perceptions/Challenging the Future）。英文页同结构（Mission Statement/Management Principles 'We will:' 5条/Corporate Message 'Responsive and Creative MOTION & CONTROL'/Action Guidelines）。NSKビジョン2026『あたらしい動きをつくる。』与コアバリュー4（安全・品質・環境・コンプライアンス）另见报告书，本页未列。"
+  },
+  {
+    "name": "NTN",
+    "nameEn": "NTN",
+    "industry": "轴承/等速万向节",
+    "country": "日本",
+    "url": "https://www.ntn.co.jp/japan/corporate/idea/corporate_philosophy.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "行为准则", "故事"],
+    "valueCount": 3,
+    "style": "企業理念一句＋四项编号；創業者精神两条命名；NTNスピリット用『芽が出て/葉が育ち/花や実をつける』植物隐喻三信条，各配3条行动指针",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "新しい技術の創造と新商品の開発を通じて国際社会に貢献する", "url": "https://www.ntn.co.jp/japan/corporate/idea/corporate_philosophy.html" },
+      { "text": "開拓者精神で挑戦することで、芽が出て", "url": "https://www.ntn.co.jp/japan/corporate/idea/corporate_philosophy.html" },
+      { "text": "現状に満足することなく、熱意をもって挑戦します。", "url": "https://www.ntn.co.jp/japan/corporate/idea/corporate_philosophy.html" }
+    ],
+    "note": "页面结构：企業理念一句＋4项（独創的技術の創造/付加価値技術・サービスの提供/社員生活向上・株主還元・社会貢献/グローバリゼーション）→創業者精神2条（開拓者精神・共存共栄精神）→NTNスピリット（信条3：挑戦/協働/約束，各配3条行動指針共9条）→長期目標『持続可能な「なめらかな社会の実現」』。英文页 ntnglobal.com 同构，Credos 三行诗（Buds/Leaves/Flowers）、Guidelines 全 'We…' 句式，NAMERAKA Society 有英文定义。"
+  },
+  {
+    "name": "神户制钢",
+    "nameEn": "Kobe Steel (KOBELCO)",
+    "industry": "钢铁/铝/机械",
+    "country": "日本",
+    "url": "https://www.kobelco.co.jp/english/about-kobelco/philosophy.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "行为准则", "故事"],
+    "valueCount": 3,
+    "style": "四要素分层：View of the Future／Mission／Core Values 3条／Six Pledges 6条（每条标题＋一段释义），全篇We句式；附Quality Charter",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "We envision a world in which people, now and in the future, can fulfill their hopes and dreams while enjoying safe, secure, and prosperous lives.", "url": "https://www.kobelco.co.jp/english/about-kobelco/philosophy.html" },
+      { "text": "Our mission is to provide solutions to the needs of society, by making the best use of the talents of our employees and our technologies.", "url": "https://www.kobelco.co.jp/english/about-kobelco/philosophy.html" },
+      { "text": "We provide technologies, products and services that win the trust and confidence of our customers we serve and the society in which we live.", "url": "https://www.kobelco.co.jp/english/about-kobelco/philosophy.html" }
+    ],
+    "note": "KOBELCO Group Corporate Philosophy 于2020年制定，系2017年质量数据造假公开后重建，历时约一年、经Dialogue Platform等自下而上讨论。四要素：View of the Future/Mission/Core Values 3条/Six Pledges 6条（Uphold the Highest Sense of Ethics and Professionalism…/Contribute to the Society by Providing Superior Products and Services（附Quality Charter）/Establish a Comfortable but Challenging Work Environment/Live in Harmony with the Local Community/Contribute to a Sustainable Environment/Respect Each Stakeholder）；另有Core Values of KOBELCO—Next 100 Project页（/english/about-kobelco/next100.html）。日文页 https://www.kobelco.co.jp/about-kobelco/philosophy.html 同构。"
+  }
+]

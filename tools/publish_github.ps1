@@ -54,6 +54,13 @@ Write-Host "发布副本：$Staging"
 $robocopyArgs = @($siteDir, $Staging, "/MIR", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1")
 # 注意：/XD 要用绝对路径，相对路径（尤其是两级以上）在这里不可靠
 $robocopyArgs += @("/XD", (Join-Path $Staging ".git"))
+# 临时目录永远不进发布副本（Chrome 自动化配置含 Cookie/登录库，调试脚本等），
+# 即使加了 -IncludeNonSource 也不放行。
+$robocopyArgs += @(
+  "/XD",
+  (Join-Path $siteDir "_tmp_chrome"),
+  (Join-Path $siteDir ".tmp")
+)
 if (-not $IncludeNonSource) {
   $robocopyArgs += @(
     "/XD",
@@ -68,6 +75,13 @@ if ($LASTEXITCODE -ge 8) { throw "robocopy 同步失败（退出码 $LASTEXITCOD
 
 # /MIR 不会清理"被排除目录"的旧内容（例如以前同步进去过的视频），这里显式兜底删一次。
 # 删的是发布副本里的内容，源目录不动。
+foreach ($rel in @("_tmp_chrome", ".tmp")) {
+  $p = [System.IO.Path]::GetFullPath((Join-Path $Staging $rel))
+  if ($p.StartsWith([System.IO.Path]::GetFullPath($Staging)) -and (Test-Path -LiteralPath $p)) {
+    Remove-Item -LiteralPath $p -Recurse -Force
+    Write-Host "已从发布副本移除：$rel"
+  }
+}
 if (-not $IncludeNonSource) {
   foreach ($rel in @("_预览截图", "_素材审阅", "assets\video")) {
     $p = [System.IO.Path]::GetFullPath((Join-Path $Staging $rel))

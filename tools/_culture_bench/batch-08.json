@@ -1,0 +1,254 @@
+[
+  {
+    "name": "西门子",
+    "nameEn": "Siemens",
+    "industry": "工业科技（电气化与自动化）",
+    "country": "德国",
+    "url": "https://www.siemens.com/en-us/company/about/vision-values-turkiye/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观"],
+    "valueCount": 3,
+    "style": "总述段 + 清单：愿景 5 条动名词短语，价值观 3 个单词（无逐条释义）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Our corporate identity reflects our global responsibility. With our knowledge and solutions, we work to create a better world.", "url": "https://www.siemens.com/en-us/company/about/vision-values-turkiye/" },
+      { "text": "Turning words into action", "url": "https://www.siemens.com/en-us/company/about/vision-values-turkiye/" },
+      { "text": "Committed to ethical and responsible actions.", "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:3ecb75c8-bbc2-42e7-a8ee-3c5476decae8/policy-statement.pdf" }
+    ],
+    "note": "全球 About 页只有 purpose「Transform the everyday, for everyone」，无价值观清单；带 Vision/Values 的页面挂在 -turkiye 地区变体下（面包屑 Home>Company>About us>Vision and values），全球导航无文化入口。价值观 3 个单词，本页写作 Responsible / Perfection / Innovative；官方质量政策 PDF 写作 Responsible / Excellent / Innovative 并各带一句释义，两版本对不上（Perfection vs Excellent）。愿景 5 条为动名词短语；无量化、无反面条款。"
+  },
+  {
+    "name": "博世",
+    "nameEn": "Bosch",
+    "industry": "汽车零部件与工业技术",
+    "country": "德国",
+    "url": "https://www.bosch.com/company/",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "口号"],
+    "valueCount": 7,
+    "style": "清单 + 每条一句第一人称定义（We 开头）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Our values reflect the manner in which we run our business: our professional ethics in dealing with our business partners, investors, employees, and society.", "url": "https://www.bosch.com/company/" },
+      { "text": "Initiative and determination: We act on our own initiative, take entrepreneurial responsibility, and pursue our goals with determination.", "url": "https://www.bosch.com/company/" },
+      { "text": "We promise only what we can deliver, accept agreements as binding, and respect and observe the law.", "url": "https://www.bosch.com/company/" }
+    ],
+    "note": "Company overview 页一页承载全部：purpose「Invented for life」、mission statement「Be #LikeABosch」、7 条 values（Future and result focus / Responsibility and sustainability / Initiative and determination / Openness and trust / Fairness and respect / Reliability, credibility, legality / Diversity, equity, inclusion），每条一句定义，通篇第一人称 We；无量化、无反面条款，属各家中结构最紧凑的一页式写法。"
+  },
+  {
+    "name": "ABB",
+    "nameEn": "ABB",
+    "industry": "电气与自动化",
+    "country": "瑞士",
+    "url": "https://www.abb.com/global/en/company/about/how-we-do-business",
+    "hasCulturePage": true,
+    "layers": ["价值观", "口号"],
+    "valueCount": 4,
+    "style": "四条单词价值观（Courage/Care/Curiosity/Collaboration）+ 每条一句行为定义，句式统一「In ABB, we ...」",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Courage: In ABB, we speak openly, challenge ourselves and act with integrity.", "url": "https://www.abb.com/global/en/company/about/how-we-do-business" },
+      { "text": "We developed the four values of Courage, Care, Curiosity and Collaboration, by listening to our employees.", "url": "https://www.abb.com/global/en/company/stories/company-values-care" },
+      { "text": "We help industries outrun – leaner and cleaner", "url": "https://new.abb.com/news/detail/120770/abb-underscores-focus-on-electrification-and-automation-with-new-brand-positioning-and-tagline-engineered-to-outrun" }
+    ],
+    "note": "abb.com 直连多次 30 秒超时（global.abb 会跨域重定向到 www.abb.com），原文取自官方页面索引快照。页面标题 How we do business – the ABB Way，values & behaviors 4 条，每条一句「In ABB, we ...」；招聘站把每条价值再拆成 3 条行为短句（如 Courage - Take action and manage consequences / Speak up and ask for help / Take calculated risks to create success）。2024 年 10 月启用新品牌口号「Engineered to Outrun」与定位语「We help industries outrun – leaner and cleaner」；无量化、无反面条款。"
+  },
+  {
+    "name": "施耐德电气",
+    "nameEn": "Schneider Electric",
+    "industry": "电气与自动化",
+    "country": "法国",
+    "url": "https://www.se.com/ww/en/about-us/company-mission/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观"],
+    "valueCount": 6,
+    "style": "首字母缩略词 IMPACT 六条（Inclusion/Mastery/Purpose/Action/Curiosity/Teamwork）+ 每条一句定义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Schneider's purpose is to empower all to make the most of our energy and resources, bridging progress and sustainability for all. At Schneider, we call this Life Is On.", "url": "https://www.se.com/ww/en/about-us/company-purpose/" },
+      { "text": "Our mission is to be your digital partner for Sustainability and Efficiency.", "url": "https://www.se.com/ww/en/about-us/company-mission/" },
+      { "text": "Inclusion makes every voice heard. Mastery drives excellence. Purpose gives meaning to our work. Action turns ideas into results. Curiosity sparks innovation. And teamwork brings it all together.", "url": "https://careers.se.com/life-at-schneider" }
+    ],
+    "note": "se.com 主站 JS 渲染，直连 200 但抓不到正文；purpose/mission 原文取自官方商店站索引片段。purpose 页（company-purpose）现重定向到 company-mission。价值观两代并存：现行 IMPACT 六条 2024 年 2 月启用（官方博客称 EVP 与价值观一起更新为「Impact Starts With Us」），上一代五条 Customer First / Act Like Owner / Dare to disrupt / Learn Every day / Embrace different 仍出现在部分 2025 年招聘页。中文站有 IMPACT 逐条中译。无量化、无反面条款。"
+  },
+  {
+    "name": "艾默生",
+    "nameEn": "Emerson",
+    "industry": "自动化与工业软件",
+    "country": "美国",
+    "url": "https://www.emerson.com/en-us/about-us/living-our-purpose",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观"],
+    "valueCount": 7,
+    "style": "清单 + 每条一句第一人称定义（We are / We + 动词）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "We drive innovation that makes the world healthier, safer, smarter and more sustainable.", "url": "https://ir.emerson.com/_assets/_40e2f8868285d8f59e21b71cb21fd490/emerson/db/950/9596/annual_report/2020emersonannualreport-en-us-7235172.pdf" },
+      { "text": "Integrity: We are uncompromising in our honest and ethical behavior, which creates trusting relationships with one another, customers, suppliers, and communities.", "url": "https://www.emerson.com/en-us/about-us/living-our-purpose" },
+      { "text": "Safety & Quality: We are unwavering in our commitment to the highest standards of safety and quality for ourselves and our customers.", "url": "https://www.emerson.com/en-us/about-us/living-our-purpose" }
+    ],
+    "note": "living-our-purpose 页 JS 渲染，直连只拿到标题，正文取自官方页面索引快照与官方品牌手册 PDF。结构：purpose 一句 + 6 条「Causes」+ 7 条 values（Integrity / Safety & Quality / Support Our People / Customer Focus / Continuous Improvement / Collaborate / Innovation，各一句第一人称定义，2020 年报清单同此 7 条）；purpose 由 2020 年 1 月起 1.7 万余名员工参与共创确立。无量化、无反面条款。"
+  },
+  {
+    "name": "霍尼韦尔",
+    "nameEn": "Honeywell",
+    "industry": "工业科技与自动化",
+    "country": "美国",
+    "url": "https://www.honeywell.com/us/en/careers/life-at-honeywell",
+    "hasCulturePage": true,
+    "layers": ["价值观", "行为准则", "子文化"],
+    "valueCount": 6,
+    "style": "行为清单：6 条行为，每条 4-6 句祈使句短句",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "See the world through the customer's eyes, internally and externally. Know what customers need and what creates value.", "url": "https://www.honeywell.com/us/en/careers/life-at-honeywell" },
+      { "text": "Think one Honeywell by collaborating across businesses, geographies and functions as we are stronger together.", "url": "https://www.honeywell.com/us/en/careers/life-at-honeywell" },
+      { "text": "Take bold action on what you believe is right. Take on seemingly impossible goals and work out of your comfort zone.", "url": "https://www.honeywell.com/us/en/careers/life-at-honeywell" }
+    ],
+    "note": "Life at Honeywell 页以「Our global mindset + behaviors」为纲，列 6 条 Our Behaviors（Innovate and Create Value for Customers / Embrace Transformation / Win Together / Build Exceptional Talent / Drive Accountability Culture / Be Courageous），每条由数个祈使句短句组成，语体是行动指令而非第一人称宣言（仅零星出现 we）。官网正文被超长导航截断，前 3 条取到全文，后 3 条名称据第三方整理未逐条核实。员工统称 Futureshapers；另有 Accelerator OS 运营体系页。无量化、无反面条款。"
+  },
+  {
+    "name": "派克汉尼汾",
+    "nameEn": "Parker Hannifin",
+    "industry": "运动与控制",
+    "country": "美国",
+    "url": "https://investors.parker.com/sec-filings/all-sec-filings/content/0001193125-09-222263/dex141.htm",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "行为准则"],
+    "valueCount": 4,
+    "style": "四条短语价值观（Winning Culture/Passionate People/Valued Customers/Engaged Leadership）+ 每条 2-4 句第一人称说明段",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Winning Culture: We insist on integrity, honesty, respect and ethical behavior. We welcome and encourage diversity in all aspects of our global business.", "url": "https://investors.parker.com/sec-filings/all-sec-filings/content/0001193125-09-222263/dex141.htm" },
+      { "text": "Passionate People: We are empowered – every idea counts and every role has a voice.", "url": "https://investors.parker.com/sec-filings/all-sec-filings/content/0001193125-09-222263/dex141.htm" },
+      { "text": "Parker has defined its unique contribution to the world through a new purpose statement: Enabling Engineering Breakthroughs that Lead to a Better Tomorrow.", "url": "https://discover.parker.com/PHMAboutParker2" }
+    ],
+    "note": "www.parker.com 全站 Akamai 403（Access Denied），文化页抓不到；四条价值观原文取自 Parker 官网投资者服务器上的 2009 年 Code of Conduct（Exhibit 14.1）「Parker's Values Statement / We are Parker…」，2015 年年报 PDF 亦列同四条；purpose 新表述见 discover.parker.com 官方公开页。另有一套 WIN Strategy 四支柱（engaged employees / premier customer experience / profitable growth / financial performance），属经营战略而非价值观条款。无量化；反面条款只出现在行为准则正文（如禁止竞争对手间价格商谈），价值观段落里没有。"
+  },
+  {
+    "name": "斯凯孚",
+    "nameEn": "SKF",
+    "industry": "轴承与旋转技术",
+    "country": "瑞典",
+    "url": "https://www.skf.com/group/about-skf/our-values",
+    "hasCulturePage": true,
+    "layers": ["价值观", "行为准则"],
+    "valueCount": 4,
+    "style": "四个单词（Collaboration/Curiosity/Courage/Care）平列，无逐条释义，行为展开放在 Code of Conduct",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "The code of conduct guides our employees in their everyday work. It highlights how we apply our core values – Collaboration, Curiosity, Courage and Care – to our different stakeholder responsibilities.", "url": "https://www.skf.com/se/organisation/sustainability/caring-for-our-people" },
+      { "text": "COLLABORATION | CURIOSITY | COURAGE | CARE", "url": "https://investors.skf.com/sites/skf-ir/files/pr/SKF_CoC_Digital_2024_en.pdf" },
+      { "text": "Inclusivity is at the core of our values – Curiosity, Courage, Collaboration, and Care.", "url": "https://www.skf.com/in/news-and-events/news/2024/2024-07-15-skf-india-and-special-olympics-bharat-gear-up-for-the-gothia-cup-in-sweden" }
+    ],
+    "note": "skf.com 页面 JS 渲染，直连只返回站名「SKF」，正文取自官方站点索引快照与 2024 年 Code of Conduct PDF 页眉（四词并排）。四条价值观均为单词、无逐条定义，行为层在 Code of Conduct 里按员工/客户/分销商/供应商/股东/社会分角色展开；旧版四条为 High ethics / Empowerment / Openness / Teamwork。站点只有四级语言变体（各国子站），无独立中文文化页。无量化、无反面条款。"
+  },
+  {
+    "name": "山特维克",
+    "nameEn": "Sandvik",
+    "industry": "工程与刀具材料",
+    "country": "瑞典",
+    "url": "https://www.home.sandvik/en/about-us/purpose-and-strategic-objectives/",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观"],
+    "valueCount": 4,
+    "style": "purpose 一句话 + 4 条价值观（Winning together/Curiosity/Responsibility/Customer focus），每条一句第一人称定义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Advancing the world through Engineering", "url": "https://www.home.sandvik/en/about-us/purpose-and-strategic-objectives/" },
+      { "text": "Responsibility — We put safety first and act with integrity and responsibility for our people and our planet, building trust in everything we do.", "url": "https://www.home.sandvik/en/about-us/purpose-and-strategic-objectives/" },
+      { "text": "Curiosity — We explore, challenge and innovate to shape the future.", "url": "https://www.home.sandvik/en/about-us/purpose-and-strategic-objectives/" }
+    ],
+    "note": "purpose-and-strategic-objectives 页把 purpose 与 4 条核心价值放在同一页，每条价值一句第一人称定义；同页另列 5 条带 2030 量化指标的战略目标（7% growth through a business cycle、TRIFR 2.1、Digital revenue 13 BSEK、EBITA 20-22%、emissions -50%），量化指标属战略目标而非价值观条款。招聘站另有 /en/careers/our-culture/purpose-and-core-values/ 页。集团 1862 年创立、约 42,000 员工、总部 Stockholm。无反面条款。"
+  },
+  {
+    "name": "阿特拉斯·科普柯",
+    "nameEn": "Atlas Copco",
+    "industry": "压缩机与工业工具",
+    "country": "瑞典",
+    "url": "https://www.atlascopcogroup.com/en/about-us/vision-mission-and-purpose",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神"],
+    "valueCount": 3,
+    "style": "愿景/使命/宗旨各一段完整第一人称句；价值观为三个名词（commitment/interaction/innovation），不逐条定义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "to develop ideas and technologies that empower our customers to grow and drive society forward; this is how we transform the future.", "url": "https://www.atlascopcogroup.com/en/about-us/vision-mission-and-purpose" },
+      { "text": "Our culture is founded on three core values; commitment, interaction and innovation.", "url": "https://www.atlascopcogroup.com/en/careers/our-culture" },
+      { "text": "we believe that the one closest to the problem is the one closest to the solution.", "url": "https://www.atlascopcogroup.com/en/careers/reasons-to-join-atlas-copco-group/our-culture" }
+    ],
+    "note": "vision-mission-and-purpose 页：Vision「First in Mind—First in Choice」、Mission 讲 sustainable, profitable growth、Purpose 一段句。三条价值观 commitment / interaction / innovation 靠「Our company spirit」体系灌输：1996 年起全员 study circle「Atlas Copco Circles」，用约 50 页插图本（children's book / strategy book）逐队讨论 vision/values，官方页配一线员工长引语。careers 文化页标题「A culture of trust and accountability」，并列「Act as an entrepreneur」「Be mission-driven」两条。英文价值观页未直连成功，三条名词取自官方 careers 文化页。无量化、无反面条款。"
+  },
+  {
+    "name": "通快",
+    "nameEn": "TRUMPF",
+    "industry": "激光与机床",
+    "country": "德国",
+    "url": "https://www.trumpf.com/en_US/company/principles/company-principles/",
+    "hasCulturePage": true,
+    "layers": ["价值观", "口号"],
+    "valueCount": 0,
+    "style": "无编号条目；按四类利益相关者（客户/员工/股东/社会）分节的成段原则叙述",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "We are a family-owned company with a clear set of values amid changing times.", "url": "https://www.trumpf.com/en_US/company/principles/company-principles/" },
+      { "text": "We set the highest standards for ourselves and for our actions, internally as well as externally.", "url": "https://www.trumpf.com/en_US/company/principles/company-principles/" },
+      { "text": "“Trusting in brave ideas” – this is our promise to every single person working at TRUMPF.", "url": "https://www.trumpf.cn/en_CN/careers/people-at-trumpf/" }
+    ],
+    "note": "Company Principles 页导航极长（百余条），正文被截断，只取到框架：宣言段 + 标题「Customers, employees, ownership, society – stakeholders in our Core Principles」，正文按四类利益相关者（我们的客户/我们的员工/我们的股东/社会）分节陈述，每节是成段原则而非编号条目，故 valueCount 记 0。招聘站以「Trusting in brave ideas」为对每位员工的承诺，并分 Creative freedom / Team spirit / Outstanding corporate culture 三节写文化；另有 Quality、SYNCHRO、供应商准则三个并列原则页与 1967—2025 分期历史页。宣言里有「without conforming to the times」这类对照表述，但无量化指标。"
+  },
+  {
+    "name": "费斯托",
+    "nameEn": "Festo",
+    "industry": "气动与自动化",
+    "country": "德国",
+    "url": "https://www.festo.com/ae/en/e/about-festo/company/festo-a-family-owned-company-id_3700",
+    "hasCulturePage": true,
+    "layers": ["价值观", "历史"],
+    "valueCount": 5,
+    "style": "第一人称排比标题句（我们胸怀大志。/我们坚持不懈。/我们放眼未来。/我们互信互助。/我们勇于承担。）+ 每条一段 2-3 句定义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "我们胸怀大志。作为独立而自豪的家族企业，我们把握自己的航向,并不断追求成功。", "url": "https://www.festo.com.cn/cn/zh/e/about-festo/company/festo-a-family-owned-company-id_3700/" },
+      { "text": "我们放眼未来。我们致力于研发智能化和便捷的解决方案。", "url": "https://www.festo.com.cn/cn/zh/e/about-festo/company/festo-a-family-owned-company-id_3700/" },
+      { "text": "We are ambitious. As a proudly independent family-owned company, we shape our destiny and are relentless in our pursuit of success.", "url": "https://www.festo.com/ae/en/e/about-festo/company/festo-a-family-owned-company-id_3700" }
+    ],
+    "note": "festo.com 主站 Akamai 403，中文站 festo.com.cn 可直连取全文。价值观 5 条均以「我们…。」短句作标题、后接一段定义，页内自称全球员工参与共创；英文站常见措辞 We are ambitious / We are determined / We are visionary / … 与中文五条（胸怀大志/坚持不懈/放眼未来/互信互助/勇于承担）对应不完全一致，美国站另作 ambitious/determined/visionary/respectful/dependable。正文前两段是家族企业定位叙述：传承三代、按代际而非财年思考，小标题「立足传统，着眼创新」「思维可持续，行为负责任」。无量化、无反面条款（只有「而非短期利益最大化」这类对照）。"
+  }
+]

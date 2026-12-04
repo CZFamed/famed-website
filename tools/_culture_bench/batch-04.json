@@ -1,0 +1,254 @@
+[
+  {
+    "name": "广东鸿图",
+    "nameEn": "Guangdong Hongtu Technology (Holdings) Co., Ltd.",
+    "industry": "汽车铝合金压铸件/内外饰零部件",
+    "country": "中国",
+    "url": "https://www.ght-china.com/culture/index.html",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values"],
+    "valueCount": 3,
+    "style": "短语对仗（四字排比为主）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {"text": "使 命：鸿图科技 智造未来", "url": "https://www.ght-china.com/culture/index.html"},
+      {"text": "愿 景：共铸世界一流产业集团", "url": "https://www.ght-china.com/culture/index.html"},
+      {"text": "核 心 价 值 观：客户导向 价值为本 励新图强", "url": "https://www.ght-china.com/culture/index.html"}
+    ],
+    "note": "文化专栏挂在官网导航「党建文化」下；页面只有三条短语式条目，无长文注解。质量方针/质量理念（优质高效、改进创新、永恒追求；质量第一、效益优先；一次把工作做好）散见「关于我们」页，未逐条核实。英文站 enw.ght-china.com 存在，但 /culture/index.html 返回404，未取得文化页英译。"
+  },
+  {
+    "name": "文灿股份",
+    "nameEn": "Wencan Group Co., Ltd.",
+    "industry": "汽车铝合金精密铸件（压铸/一体化压铸）",
+    "country": "中国",
+    "url": "https://www.wencan.com/about-us",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit"],
+    "valueCount": 4,
+    "style": "清单+短语（四字/八字短语）",
+    "firstPerson": false,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "企业精神：同心同德、群策群力", "url": "https://www.wencan.com/about-us"},
+      {"text": "企业核心价值观：以员工为根本 以技术为先导 以质量为保证 以管理为基础", "url": "https://www.wencan.com/about-us"},
+      {"text": "企业人才观：德才兼备者优先用 有德欠才者培养用 无德有才者不用", "url": "https://www.wencan.com/about-us"}
+    ],
+    "note": "企业文化是公司简介页内的JS标签页（data-id=03），正文需从页面HTML解析才可见；同块另有企业经营理念“诚信为本、追求卓越”、企业发展目标“打造成为全球领先的创新型汽车铝合金精密铸件研发制造企业”、企业发展宗旨“不忘初心，铸造梦想”。英文站 en.wencan.com/about-us 有完整 Corporate Culture 英译（Corporate Ethos/Talent Strategy/Business Philosophy/Core Values/Vision/Mission）。"
+  },
+  {
+    "name": "宁波旭升",
+    "nameEn": "Ningbo Xusheng Group Co., Ltd.",
+    "industry": "新能源轻量化铝合金压铸件",
+    "country": "中国",
+    "url": "https://www.nbxus.com/about.html",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values"],
+    "valueCount": 4,
+    "style": "清单式短语（散句+四字词）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "使命：成就员工，让更多的人过上美好生活", "url": "https://www.nbxus.com/about.html"},
+      {"text": "愿景：成为全球新能源轻量化领域的领跑者", "url": "https://www.nbxus.com/about.html"},
+      {"text": "价值观：坚持，超越，快乐，感恩", "url": "https://www.nbxus.com/about.html"}
+    ],
+    "note": "文化内容嵌于「关于我们」页（无独立文化页）；英文版 /en/about.html 有 Company Culture 英译（Perseverance, Transcendence, Happiness, Gratitude）。"
+  },
+  {
+    "name": "浙江万丰",
+    "nameEn": "Zhejiang Wanfeng Auto Wheel Co., Ltd.",
+    "industry": "铝合金车轮/轻量化部件",
+    "country": "中国",
+    "url": "https://wfaw.com.cn/qiyewenhua/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "style", "code", "slogan", "leadership"],
+    "valueCount": 2,
+    "style": "标题短语+大段注解（训导式长文，引经据典）",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {"text": "万丰使命：为客户提供满意的优质产品（服务）", "url": "https://wfaw.com.cn/qiyewenhua/"},
+      {"text": "万丰价值观：永恒提升价值，不断奉献社会", "url": "https://wfaw.com.cn/qiyewenhua/"},
+      {"text": "万丰作风：实事求是，艰苦奋斗；雷厉风行，一抓到底", "url": "https://wfaw.com.cn/qiyewenhua/"}
+    ],
+    "note": "单页文化专栏，按「万丰文化三层次（万丰精神/万丰理念/万丰制度）」组织，每项后附大段注解；含反面条款（“不能报喜不报忧”“不搞形式主义、花架子”）与干部标准（“各级干部是‘领头羊’的角色”）。另有方针“万里之行，始于轮下；丰功伟业，基在创新”、准则“敬业、竞争、实干、学习、团队”、目标“百强万丰、百誉万丰、百年万丰”、行为“共识 共担 共创 共享 共发展”。页脚有EN链接(/?p=81)，抓取失败，英译未核。"
+  },
+  {
+    "name": "宁波合力",
+    "nameEn": "Ningbo Heli Mold Technology Co., Ltd.",
+    "industry": "压铸/低压/重力铸造模具",
+    "country": "中国",
+    "url": "http://helimould.com/about/content/144.html",
+    "hasCulturePage": true,
+    "layers": ["story"],
+    "valueCount": 0,
+    "style": "叙事段（培训体系/爱心故事/员工活动）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": true,
+    "enVersion": false,
+    "quotes": [
+      {"text": "公司依据管理架构建立“梯队式”三层级培训体系及“岗位订单式”的项目培训体系", "url": "http://helimould.com/about/content/144.html"},
+      {"text": "03年以来相继组织培训多达2000多人次，累计培训达10000多课时，投入培训费用达近200万元。", "url": "http://helimould.com/about/content/144.html"},
+      {"text": "公司以“创时代精品，为客户提供最佳服务”的质量方针为宗旨，以ISO9001质量体系为保障，本着质量第一、诚信为本的原则，精心制作精品模具、铸就合力国际品牌", "url": "http://helimould.com/about/index.html"}
+    ],
+    "note": "「企业文化」页内容为三块：合力员工培训（梯队式/岗位订单式、360°考核、SMART、KPI）、合力文化在线（无偿献血、2008年为员工张江明父亲心脏病捐款70000余元、汶川地震现场捐款二万余元）、一个和谐的家园（企业文化节、元旦之夜、感恩之夜、相约中秋、人才鹊桥相亲会、人才俱乐部、“扶上马，并送一程”、“感情留人/事业留人/待遇留人”），没有使命/愿景/价值观条目。中文站无英文版。"
+  },
+  {
+    "name": "亚德林",
+    "nameEn": "Suzhou Yadelin Co., Ltd.",
+    "industry": "铝合金压铸件（汽车零部件）",
+    "country": "中国",
+    "url": "http://www.yadelin.com/intro/2.html",
+    "hasCulturePage": true,
+    "layers": ["spirit", "slogan"],
+    "valueCount": 0,
+    "style": "叙事散句（公司简介段落）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {"text": "本公司拥有完整、科学的质量管理体系。我们的诚信、实力和产品质量获得业界的广泛认可。", "url": "http://www.yadelin.com/CompanyProfile.html"},
+      {"text": "本着“敢于创新，稳重求进”的精神，大胆引进先进自动化生产设备，加强生产管理、严把质量关", "url": "http://www.yadelin.com/CompanyProfile.html"},
+      {"text": "我们深信，别人做不到的，我们能做到；别人做得到的，我们将会做得更好。", "url": "http://www.yadelin.com/CompanyProfile.html"}
+    ],
+    "note": "导航「关于我们」下有独立的“企业文化”(/intro/2.html)与“公司愿景”(/intro/3.html)页，但两页以及英文站 en.yadelin.com 对应页均返回 HTTP 406 Not Acceptable（tengine，URL被转到:82端口），web.archive.org 与 m.yadelin.com 也失败，文化页正文不可得；hasCulturePage 按导航判 true，layers 仅据公司概况页“精神/深信”表述记 spirit、slogan，公司愿景具体内容未知。公司概况另载：成立于2012年、自上海青浦搬迁而建；客户威巴克(Vibracoustic)/博戈(BOGE)/蒂森克虏伯，终用于奔驰/宝马/大众/通用。"
+  },
+  {
+    "name": "银宝山新",
+    "nameEn": "Shenzhen Silver Basis Technology Co., Ltd.",
+    "industry": "精密模具/精密结构件",
+    "country": "中国",
+    "url": "https://www.silverbasis.cn/about-us/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "history"],
+    "valueCount": 5,
+    "style": "清单+四字短语（首字嵌“银宝山新”）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {"text": "核心价值观：与客共赢、人才为宝、诚信为山、持续创新、结果导向", "url": "https://www.silverbasis.cn/about-us/"},
+      {"text": "愿景：融汇尖端科技 雕琢世界品牌", "url": "https://www.silverbasis.cn/about-us/"},
+      {"text": "使命：让制造更简单、让客户更满意、让员工更幸福", "url": "https://www.silverbasis.cn/about-us/"}
+    ],
+    "note": "文化区嵌于「关于我们」页（无独立文化页），同页附1993—2023公司历史时间轴；价值观四字词组首字对应“银宝山新”（部分招聘材料作“诚信如山”，官网写“诚信为山”）。英文站 www.silverbasis.com 存在，但 /about-us/ 返回404，未取得文化页英译。"
+  },
+  {
+    "name": "浙江三花",
+    "nameEn": "Zhejiang Sanhua Intelligent Controls Co., Ltd.",
+    "industry": "制冷空调与汽车热管理零部件",
+    "country": "中国",
+    "url": "https://www.zjshc.com/about/index.html",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "style", "subculture"],
+    "valueCount": 4,
+    "style": "清单+一句定义（中英双语标签）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "核心价值观：创造客户价值，守正创新，奋斗担责，多元共享", "url": "https://www.zjshc.com/about/index.html"},
+      {"text": "三花精神：精益求精 追求卓越", "url": "https://www.zjshc.com/about/index.html"},
+      {"text": "三花内涵：管理之花、科技之花、人才之花", "url": "https://www.zjshc.com/about/index.html"}
+    ],
+    "note": "文化块位于「关于我们」页底部，中英双语标签（使命愿景 MISSION AND VISION／战略 STRATEGY／三花内涵 CONNOTATION／经营理念 BUSINESS PHILOSOPHY／经营方针 BUSINESS GUIDELINE／三花精神 SPIRIT／核心价值观 CORE VALUES／三花作风 STYLE／人才理念 TALENT PHILOSOPHY）；另有“树根理论”（企业是树，人才是根，根有多深，树有多盛）、经营理念“专注领先，创新超越”、经营方针“全球化、高科技、高质量、专业化、数智化”。三花控股集团站 www.sanhuagroup.com 的 culture.html、shiming.html 会跨域重定向到 zjshc.com 并404，故以 zjshc.com 页为准；英文版见 zjshc.com/en。"
+  },
+  {
+    "name": "恒立液压",
+    "nameEn": "Jiangsu Hengli Hydraulic Co., Ltd.",
+    "industry": "液压元件/液压系统",
+    "country": "中国",
+    "url": "https://www.henglihydraulics.com/col43/index",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values"],
+    "valueCount": 4,
+    "style": "四条价值观+一句释义（六字/八字）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "使命：关注客户需求，在液压行业为客户、股东、员工、社会创造价值", "url": "https://www.henglihydraulics.com/col43/index"},
+      {"text": "愿景：以技术领导行业，品质铸造未来，品牌带动发展，管理成就员工，实现百年企业", "url": "https://www.henglihydraulics.com/col43/index"},
+      {"text": "诚信：守诚于心，立信于行，一诺千金", "url": "https://www.henglihydraulics.com/col43/index"}
+    ],
+    "note": "开篇以第一人称“我们都是恒立这一大家庭的成员……恪守价值、信任、创新、培养的企业价值观”引入；四条价值观各带一句释义：诚信—守诚于心，立信于行，一诺千金；团队协作—主动协同，聚力攻坚，共赢共进；创新—拥抱变化，突破边界，持续革新；追求卓越—对标顶尖，精益求精，臻于至善。另有战略目标“走向世界，引领行业，成为全球卓越的液压传动控制与系统集成制造商第一品牌”。英文版同结构（/en/col755/index）。"
+  },
+  {
+    "name": "艾迪精密",
+    "nameEn": "Yantai Eddie Precision Machinery Co., Ltd.",
+    "industry": "高端液压件/工程机械属具/工业机器人/刀具",
+    "country": "中国",
+    "url": "https://www.cceddie.com/about/about_us.htm#about04",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "slogan"],
+    "valueCount": 3,
+    "style": "四字对仗+标签句（中英双语）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "企业愿景：创建百年艾迪", "url": "https://www.cceddie.com/about/about_us.htm#about04"},
+      {"text": "企业使命：致力于为人类劳动提供环保、智能、高效、耐用的高端工业产品", "url": "https://www.cceddie.com/about/about_us.htm#about04"},
+      {"text": "核心价值观：融合创新 携手共进 / 技术精湛 诚信永远 / 质量至上 客户第一", "url": "https://www.cceddie.com/about/about_us.htm#about04"}
+    ],
+    "note": "文化块在「关于我们」页锚点#about04（导航 Culture），非独立页；同块另有“品质艾迪：高效 专业 环保 为客户创造价值”。英文版同页全英译（Corporate Vision／Corporate Mission／Core Values／EDDIE Quality）。"
+  },
+  {
+    "name": "双环传动",
+    "nameEn": "Zhejiang Shuanghuan Driveline Co., Ltd.",
+    "industry": "齿轮及传动系统",
+    "country": "中国",
+    "url": "http://www.shgears.com/culture1.html",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "slogan", "subculture", "code"],
+    "valueCount": 1,
+    "style": "短句口号体（一句话定义+排比短语）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "企业使命：致力于为全球机械传动系统提供高速低噪、安全低碳的产品，实现客户、员工、股东、供方和社会多方价值的持续提升", "url": "http://www.shgears.com/culture1.html"},
+      {"text": "核心价值观：好一点，好很多", "url": "http://www.shgears.com/culture1.html"},
+      {"text": "企业口号：小齿轮转动大世界", "url": "http://www.shgears.com/culture1.html"}
+    ],
+    "note": "同页另有企业精神“一群人，一件事，一辈子”、五大文化（家文化、奋斗文化、责任文化、改善文化、目标文化）、五大素养（创新、专业、敬业、高效、廉洁）；价值观仅“好一点，好很多”一条。英文版 http://www.shgears.com/EN/culture1.html。"
+  },
+  {
+    "name": "豪迈集团",
+    "nameEn": "Himile Group Co., Ltd.",
+    "industry": "轮胎模具/高端机械零部件/铸造",
+    "country": "中国",
+    "url": "https://www.himile.com/about.aspx#ccul",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "spirit", "style", "subculture"],
+    "valueCount": 0,
+    "style": "表格清单+六字短句排比",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "公司宗旨：努力把豪迈建设成员工实现自我价值奉献社会的理想平台", "url": "https://www.himile.com/about.aspx#ccul"},
+      {"text": "管理理念：人人有目标 事事有人干 行为有规范 结果有激励", "url": "https://www.himile.com/about.aspx#ccul"},
+      {"text": "创新理念：改善即是创新 人人皆可创新；鼓励创新 宽容失败；创新失败的代价可分段设控 创新成功的收益却难以估算", "url": "https://www.himile.com/about.aspx#ccul"}
+    ],
+    "note": "文化内容在「关于我们」页#ccul（豪迈文化），按 宗旨／愿景和使命／理念表／创新文化 组织；理念表含12项（公司与员工的关系“合伙 合作”及四前提：平等、自愿、诚信、能够给彼此带来价值；公司氛围；工作理念；豪迈精神；团队建设理念；管理理念；人才理念；质量理念；学习理念；工作作风；机会理念；打造利益共同体、事业共同体和精神共同体），因无“核心价值观”编号条目故 valueCount=0。豪迈愿景“成为一流公司”，豪迈使命三句（成为员工实现梦想的平台／成为中国企业转型升级的领跑者／成为民族品牌的骄傲），豪迈精神“勇于创新 持续超越”，工作作风“快速反应，马上行动”。英文版 https://www.himile.com/en/about.aspx#ccul 全英译，宗旨项作 PRINCIPLE。"
+  }
+]

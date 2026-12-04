@@ -1,0 +1,323 @@
+[
+  {
+    "name": "福耀玻璃",
+    "nameEn": "Fuyao Glass Industry Group Co., Ltd.",
+    "industry": "汽车玻璃",
+    "country": "中国",
+    "url": "https://www.fuyaogroup.com/values.html",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "slogan", "history"],
+    "valueCount": 12,
+    "style": "清单+一句定义：核心价值观分4组、每组3条，每条「二字词+半句释义」；另有三段叙事式理念说明",
+    "firstPerson": false,
+    "negative": true,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "从最早的“为中国人做一片汽车玻璃”到“树立汽车玻璃供应商的典范”到”福耀全球”",
+        "url": "https://www.fuyaogroup.com/values.html"
+      },
+      {
+        "text": "为善 不以善小而不为，不以恶小而为之",
+        "url": "https://www.fuyaogroup.com/values.html"
+      },
+      {
+        "text": "使命创造未来 A CLEAR VISION OF TOMORROW",
+        "url": "https://www.fuyaogroup.com/values.html"
+      }
+    ],
+    "note": "「关于我们」下单独设「福耀价值观」页。无独立的使命/愿景标签：核心理念段以「使命感」叙事承担使命层，愿景功能由「福耀的追求」4条（全球客户的忠实伙伴／全球行业的行为典范／全球员工的最佳雇主／全球公众的信赖品牌）承担；核心价值观4组（勤劳/朴实/学习/创新）×3条共12条；另有「品牌理念：以“四品”打造福耀品牌形象」（人品/产品/品质/品位）。EN 版 /en/values.html。"
+  },
+  {
+    "name": "万向集团",
+    "nameEn": "Wanxiang Group Corporation",
+    "industry": "汽车零部件、清洁能源",
+    "country": "中国",
+    "url": "https://www.wanxiang.com.cn/index.php/join/idea",
+    "hasCulturePage": true,
+    "layers": ["mission", "spirit", "code", "slogan"],
+    "valueCount": 0,
+    "style": "短句口诀：企业精神4个短句、岗位目标4个「一…」排比句，口语化、无释义段",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      {
+        "text": "企业精神 讲真话，干实事，能思考，会解决。",
+        "url": "https://www.wanxiang.com.cn/index.php/join/idea"
+      },
+      {
+        "text": "岗位目标 一天做一件实事，一月做一件新事，一年做一件大事，一生做一件有意义的事。",
+        "url": "https://www.wanxiang.com.cn/index.php/join/idea"
+      },
+      {
+        "text": "以“让空气更清新”为使命",
+        "url": "https://www.wanxiang.com.cn/index.php/about"
+      }
+    ],
+    "note": "官网无「企业文化」栏目（一级导航仅走进万向/产业视界/研发与服务/资讯动态/人才招聘）。企业精神、管理原则「人人头上一方天，各个争当一把手」、岗位目标集中挂在「人力资源>人才理念」页；使命见「关于万向」页；主页发展历程栏有口号「奋斗十年添个零」。EN 站仅 CEO message 等页面，无文化页。"
+  },
+  {
+    "name": "均胜电子",
+    "nameEn": "Ningbo Joyson Electronic Corporation (Joyson Electronics)",
+    "industry": "汽车电子、汽车安全",
+    "country": "中国",
+    "url": "https://www.joyson.com/index.php/about.html",
+    "hasCulturePage": true,
+    "layers": ["vision", "mission", "values", "history"],
+    "valueCount": 6,
+    "style": "清单+一句定义：愿景、使命各一句，价值观6条「四字标题+一段释义」",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "企业愿景：让我们的智能汽车科技点亮全球每一次出行。",
+        "url": "https://www.joyson.com/index.php/about.html"
+      },
+      {
+        "text": "使命：让全球每一程旅途愉悦、安心。",
+        "url": "https://www.joyson.com/index.php/about.html"
+      },
+      {
+        "text": "诚信为本：为客户提供优质的产品和服务，遵守法律和商业道德规范，真诚地对待股东和员工，员工诚实地对待公司。",
+        "url": "https://www.joyson.com/index.php/about.html"
+      }
+    ],
+    "note": "文化内容并入「走进均胜>企业介绍」同一页，与公司简介、发展历程（2004–2008 初创岁月…2025 港股上市）同页，无独立文化栏目；价值观6条为诚信为本/鼓励员工/注重业绩/支持改革/高效团队/多元宽容。EN 站 /en/index.php。"
+  },
+  {
+    "name": "华域汽车",
+    "nameEn": "HUAYU Automotive Systems Company Limited",
+    "industry": "汽车零部件",
+    "country": "中国",
+    "url": "https://www.hasco-group.com/about/index.html",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [],
+    "note": "「关于我们」下仅企业战略、合规与反腐、全球合作三个入口，全站检索未发现文化/价值观栏目。战略表述见 about/strategy.html「坚持“零级化、中性化、国际化”战略…把华域汽车建设成为具备可持续发展能力和国际影响力的独立供应汽车零部件公司」；招聘页 https://www.hasco-group.com/join/work.html 页脚口号「专业创造价值 零级化 | 中性化 | 国际化」。"
+  },
+  {
+    "name": "中鼎股份",
+    "nameEn": "Anhui Zhongding Sealing Parts Co., Ltd. (Zhongding Group)",
+    "industry": "橡塑密封件、汽车零部件",
+    "country": "中国",
+    "url": "https://www.zhongdinggroup.com/col17/index",
+    "hasCulturePage": true,
+    "layers": ["vision", "mission", "values", "spirit", "subculture", "code", "slogan"],
+    "valueCount": 4,
+    "style": "四字对仗＋一句释义：每层用两个四字短语；价值观4词逐条释义；应用理念与幸福文化分小节清单式罗列",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": true,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "我们的文化，驱动于共创，归宿于共享",
+        "url": "https://www.zhongdinggroup.com/col17/index"
+      },
+      {
+        "text": "企业愿景：中国智造 鼎誉全球",
+        "url": "https://www.zhongdinggroup.com/col17/index"
+      },
+      {
+        "text": "品质观：人品决定产品 品质重于泰山",
+        "url": "https://www.zhongdinggroup.com/col17/index"
+      }
+    ],
+    "note": "「关于中鼎>企业文化」页分三层：核心理念（企业愿景「中国智造 鼎誉全球」／经营宗旨「共创价值 共享幸福」／核心价值观「敬业 诚信 文明 友善」／企业精神「万众鼎力 引领创新」）＋应用理念5项（发展观/创新观/品质观/学习观/人才观）＋幸福文化（HCC：定位「幸福家园 成长平台」、宗旨「快乐工作 幸福成长」、使命「以幸福小家共建中鼎大家」、目标「全员参与 自主管理」、核心「关注人，成就事」），并列「截至2025年3月，共建成550个幸福文化圈，覆盖30多家企业，两万一千多名员工」；末尾以《中鼎人手册》PDF 承载行为准则。EN 版 /en/col242/index。"
+  },
+  {
+    "name": "银轮股份",
+    "nameEn": "Zhejiang Yinlun Machinery Co., Ltd.",
+    "industry": "热管理、尾气后处理",
+    "country": "中国",
+    "url": "https://newsite.yinlun.cn/upload/html/chtml_1743055652.html",
+    "hasCulturePage": true,
+    "layers": ["vision", "mission", "values", "spirit", "subculture", "code", "slogan", "history"],
+    "valueCount": 4,
+    "style": "清单＋一句定义：愿景/使命/价值观/各观各一条成句，核心经营理念分5小节带标题与解释，开篇为「和合思想」叙事段",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": true,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "愿景：成为全球热管理领域受人尊敬的公司。",
+        "url": "https://newsite.yinlun.cn/upload/html/chtml_1743055652.html"
+      },
+      {
+        "text": "价值观：诚信 创新 团队 可持续",
+        "url": "https://newsite.yinlun.cn/upload/html/chtml_1743055652.html"
+      },
+      {
+        "text": "质量观：质量是银轮的生命，质量是银轮的灵魂，质量是银轮的品牌，质量是银轮人的自尊心",
+        "url": "https://newsite.yinlun.cn/upload/html/chtml_1743055652.html"
+      }
+    ],
+    "note": "文化页为上传静态 HTML 的多节长页：开篇「银轮文化之和合思想」（天台山和合文化；经营之道「敬天爱人、厚德载物」；企业精神「开放、包容、合作、共赢、利他」；特色家文化）＋愿景/使命/价值观＋质量观/客户观/学习观＋核心经营理念5条（主动变革持续创新、三个一切、四个统一、战略引领、高质量发展）＋经营思路＋梦想「实现百年银轮，千亿事业」＋利益观（含「绝不让“雷锋”吃亏」）/三梦统一/企业特质＋人才五观＋管理准则。旧版页 yinlun.cn/upload/html/chtml_1634523071.html 价值观为「诚信、卓越、拼搏、创新」，现行页改为「诚信 创新 团队 可持续」。EN 版 www.yinlun.cn/upload/html/chtml_1743056989.html。"
+  },
+  {
+    "name": "瑞立集团",
+    "nameEn": "SORL Auto Parts, Inc. (Ruili Group)",
+    "industry": "汽车制动系统、轨道车辆零部件",
+    "country": "中国",
+    "url": "https://www.sorl.com.cn/gyrl/qyjj/index.html",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [],
+    "note": "「走进瑞立」栏目仅企业简介/董事长致辞/领导关怀/发展历程/资质荣誉/制造基地，无文化栏目。发展理念「思路决定出路、战略成就未来、细节决定成败」以正文句出现在企业简介与《董事长致辞》中，经营格局表述为「一业为主、适度多元经营，多元投资、专业管理」，未条目化为价值观/愿景/使命。"
+  },
+  {
+    "name": "拓普集团",
+    "nameEn": "Ningbo Tuopu Group Co., Ltd.",
+    "industry": "汽车零部件（NVH、底盘、饰件）",
+    "country": "中国",
+    "url": "https://www.tuopu.com/about/aboutus?language=zh",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "slogan", "subculture"],
+    "valueCount": 8,
+    "style": "四字/二字词并列＋单句定义：司训为中英对仗句，使命/愿景各一句，准则8个二字词并列，方针理念分条",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": true,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "司训：不断攀登，大有希望 KEEP CLIMBING HOPE BOOMING",
+        "url": "https://www.tuopu.com/about/aboutus?language=zh"
+      },
+      {
+        "text": "使命：提供更安全、更舒适、更智能、更绿色的技术和产品",
+        "url": "https://www.tuopu.com/about/aboutus?language=zh"
+      },
+      {
+        "text": "愿景：让客户、员工、股东、社会、伙伴满意，努力做优秀企业公民",
+        "url": "https://www.tuopu.com/about/aboutus?language=zh"
+      }
+    ],
+    "note": "文化内容放在「关于拓普>企业简介」页内的「文化理念」「方针理念」两节，无独立文化页。价值观以「准则」命名，8条为激情、严谨、团结、学习、俭约、规范、诚信、尊重；方针理念含质量方针、质量目标（产品100%满足客户质量目标／产品交付正时率100%／售后服务正时率100%）、综合方针（依法经营、节能降耗、防治污染、安全健康、持续改进）、人才理念（以人为本、公平公正、内部选拔、任人唯贤）。EN/DE/JA/ES 版齐。"
+  },
+  {
+    "name": "天润工业",
+    "nameEn": "Tianrun Industrial Technology Co., Ltd.",
+    "industry": "曲轴、内燃机零部件",
+    "country": "中国",
+    "url": "http://www.tianrun.com/about/culture.htm",
+    "hasCulturePage": true,
+    "layers": ["spirit", "mission", "values"],
+    "valueCount": 8,
+    "style": "对仗句＋排比＋二字词并列：精神为两个分句对仗，使命三个「为…」排比，核心价值观8个二字词用顿号连排",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "企业精神：视声誉为生命，勇驾市场；视今天为落后，永争一流。",
+        "url": "http://www.tianrun.com/about/culture.htm"
+      },
+      {
+        "text": "企业使命：为员工创造美好生活，为顾客提供超值服务，为股东提供良好回报。",
+        "url": "http://www.tianrun.com/about/culture.htm"
+      },
+      {
+        "text": "企业核心价值观：诚信、尊重、奉献、担当、卓越、纪律、创新、合作。",
+        "url": "http://www.tianrun.com/about/culture.htm"
+      }
+    ],
+    "note": "「走进天润>企业文化」页只有企业精神、企业使命、企业核心价值观三块，无愿景栏、无子文化；同页另有集团定位长句「以动力零部件为龙头，以系统零部件为突破，使天润工业成为全球技术领先、制造能力领先、受人尊敬、可持续发展的智能化汽车零部件产业集团」及页首「科技引领·转型升级·高质量发展」；导航另有发展历程/企业荣誉/红色天润/社会责任。EN 页 http://www.tianrun.com/en/about/culture.htm（直译式英文）。"
+  },
+  {
+    "name": "中集车辆",
+    "nameEn": "CIMC Vehicles (Group) Co., Ltd.",
+    "industry": "半挂车、专用车",
+    "country": "中国",
+    "url": "https://www.cimcvehiclesgroup.com/index.php/portal/page/index/id/1234.html",
+    "hasCulturePage": true,
+    "layers": ["spirit", "values", "mission", "vision"],
+    "valueCount": 6,
+    "style": "短句＋四字并列：企业精神与核心价值观均为四字词顿号排比，使命为一句长定语；页首用一句「致力于成为…」宣言",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "企业精神：自强不息、追求卓越",
+        "url": "https://www.cimcvehiclesgroup.com/index.php/portal/page/index/id/1234.html"
+      },
+      {
+        "text": "核心价值观：诚信正直、成就客户、开拓创新、持续改善、合作共赢、结果导向",
+        "url": "https://www.cimcvehiclesgroup.com/index.php/portal/page/index/id/1234.html"
+      },
+      {
+        "text": "使命：为全球道路运输提供可靠、高效的车辆装备，并提供及时、专业的全生命周期服务",
+        "url": "https://www.cimcvehiclesgroup.com/index.php/portal/page/index/id/1234.html"
+      }
+    ],
+    "note": "「集团概况>企业文化」页仅企业精神、核心价值观、使命三条（以「●」列表），无愿景栏；页首导语「中集车辆致力于成为值得信赖的半挂车及专用车行业世界级领先企业」承担愿景功能。站内可切 lang=en-us 英文版。"
+  },
+  {
+    "name": "潍柴雷沃",
+    "nameEn": "Weichai Lovol Intelligent Agricultural Technology Co., Ltd.",
+    "industry": "农业装备、智能农机",
+    "country": "中国",
+    "url": "https://www.lovol.com/about/company-culture.htm",
+    "hasCulturePage": true,
+    "layers": ["values", "subculture", "slogan"],
+    "valueCount": 3,
+    "style": "标签+一句口号：核心价值观一句成条，核心文化三项词，另以「××文化」命名4种子文化各配一句口语口号",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": true,
+    "enVersion": true,
+    "quotes": [
+      {
+        "text": "核心价值观：客户满意是我们的宗旨",
+        "url": "https://www.lovol.com/about/company-culture.htm"
+      },
+      {
+        "text": "核心文化：责任、沟通、包容",
+        "url": "https://www.lovol.com/about/company-culture.htm"
+      },
+      {
+        "text": "激情文化：不争第一 就是在混",
+        "url": "https://www.lovol.com/about/company-culture.htm"
+      }
+    ],
+    "note": "「我们的公司>企业文化」页正文为图片，文字经英文站与站内其它页核对：核心价值观「客户满意是我们的宗旨」；核心文化「责任、沟通、包容」并附内涵诠释（责任：牢记使命，永葆激情／沟通：真情交流，融合升华／包容：海纳百川，博采众长）；子文化4条：激情文化「不争第一 就是在混」、效率文化「一天当两天半用」、执行力文化「干就负责 做就到位」、岗位责任文化「这是我生产的产品，我向客户保证」。无独立使命/愿景栏，站内常驻语「智慧农业先行者／为现代农业提供智能科技整体解决方案」。EN 旧页 en.lovol.com/about/company-culture.htm（Core values: Customer satisfaction is our aim；Core culture: Responsibility, Communication, Tolerance）。"
+  },
+  {
+    "name": "宁波华翔",
+    "nameEn": "Ningbo Huaxiang Electronic Co., Ltd. (NBHX)",
+    "industry": "汽车内外饰件、车身金属件",
+    "country": "中国",
+    "url": "https://www.nbhx.com.cn/about",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [],
+    "note": "官网为 Vue 单页应用，前端路由仅 /、/about、/business、/product、/award、/client、/globalDistribution、/partnership、/talentsDevelopment、/corporateGovernance、/integrity、/news 等，无企业文化栏目，静态抓取只返回「宁波华翔」。文化要素见深交所披露的年度 ESG/社会责任报告「企业文化」节：愿景「成为客户信赖、品质卓越、可持续发展的汽车零部件科技公司」；6条价值观（客户、包容、诚信、合作、创新、透明，各附一句释义，如客户条「以客户的成功为己任，全心全意满足客户需求，为客户创造价值，以客户的信赖为骄傲」）；2024年报告另载宗旨「持续的盈利能力，坚持稳健的财务政策；让股东方受益，让客户满意，让合作者发展」。"
+  }
+]

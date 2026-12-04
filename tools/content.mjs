@@ -21,7 +21,7 @@ export const SITE = {
   emailService: "czfamed1@outlook.com",
   // 询盘表单的接收接口（Formspree）。置空字符串即回到"打开访客邮件客户端"的兜底模式。
   formEndpoint: "https://formspree.io/f/meaqbowe",
-  domain: "https://www.famedcasting.com", // PLACEHOLDER 域名待注册/确认
+  domain: "https://www.czfamed.com", // 2026-12-04 由 famedcasting.com 改为真实主站
   icp: "冀ICP备00000000号-1", // PLACEHOLDER 备案号待确认
   // 地址
   plantZh: "河北省沧州市泊头市营子镇玉皇庙村",

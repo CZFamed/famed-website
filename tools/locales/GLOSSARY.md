@@ -1,6 +1,6 @@
 # Translation glossary — FAMED website (TR / RU)
 
-Source site: <https://www.famedcasting.com> (Cangzhou FAMED Machinery Equipment Co., Ltd.,
+Source site: <https://www.czfamed.com> (Cangzhou FAMED Machinery Equipment Co., Ltd.,
 lost-foam casting + CNC machining plant in Botou, Hebei, China). Tone: professional B2B
 industrial supplier, concise, no hype.
 

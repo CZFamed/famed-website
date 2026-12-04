@@ -1,0 +1,250 @@
+[
+  {
+    "name": "华为",
+    "nameEn": "HUAWEI",
+    "industry": "信息与通信技术（ICT）",
+    "country": "中国",
+    "url": "https://www.huawei.com/cn/about-huawei",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [],
+    "note": "官网无独立企业文化/价值观页；「关于华为」首页仅一句愿景与使命『我们的愿景与使命是把数字世界带入每个人、每个家庭、每个组织，构建万物互联的智能世界』，其下导航只有公司简介/公司年报/公司治理/可持续发展等，无文化入口；/cn/about-huawei/culture 返回 503。核心价值观『以客户为中心，以奋斗者为本，长期坚持艰苦奋斗』与《华为基本法》只见于年报和出版物，中英文站均无文化页。"
+  },
+  {
+    "name": "海尔集团",
+    "nameEn": "Haier Group",
+    "industry": "家电与物联网生态",
+    "country": "中国",
+    "url": "https://www.haier.com/about-haier/culture",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "企业精神", "作风", "故事", "历史"],
+    "valueCount": 0,
+    "style": "四字对仗（每代海尔精神、海尔作风各两组四字）+ 时代背景阐释段",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "成为生态经济的引领者", "url": "https://www.haier.com/about-haier/?to=intro" },
+      { "text": "我们相信：当更多界限被打破，更多有价值的关系被建立，更多的共创才会发生，世界的未来将因此充满无限精彩的可能。", "url": "https://www.haier.com/about-haier/?to=intro" },
+      { "text": "Selfless Devotion, Nonstop Excellency", "url": "https://www.haier.com/global/about-haier/culture/" }
+    ],
+    "note": "中文文化页按五代列海尔精神/海尔作风（1990.07、1996.07、2005.12.26、2016.12.26、2019.12.26），每代配时代背景与寓意长文，第一代以「砸冰箱」故事作注脚；英文 Corporate Culture 页只有四代（把中文第一、二代合并为 1984.12.26—2005.12.26），中英版本代数不一致；使命/愿景/战略定位/宗旨「人的价值最大化」见集团介绍页。"
+  },
+  {
+    "name": "美的集团",
+    "nameEn": "Midea Group",
+    "industry": "家电与智能制造",
+    "country": "中国",
+    "url": "https://www.midea.com.cn/zh/careers/Midea-Culture",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "子文化"],
+    "valueCount": 5,
+    "style": "四字词+冒号+一句释义（5条各十余字）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "科技尽善，生活尽美", "url": "https://www.midea.com.cn/zh/careers/Midea-Culture" },
+      { "text": "联动人与万物，启迪美的世界", "url": "https://www.midea.com.cn/zh/careers/Midea-Culture" },
+      { "text": "宁可放弃一百万的利润，也不放弃一个对企业有用的人才", "url": "https://www.midea.com.cn/zh/careers/Midea-Culture" }
+    ],
+    "note": "文化页挂在招聘子站 Careers 下（美的文化）：愿景、使命各一句，价值观以「敢知未来」为总题列5条四字词并各带释义；另有「重视人才」板块引创始人何享健语录。英文版 /en/careers/Midea-Culture 结构更薄，愿景/使命等四块以图片呈现，可提取的英文文字只有两段（技术创新提升品质、开放公平的工作环境）。"
+  },
+  {
+    "name": "格力电器",
+    "nameEn": "GREE Electric Appliances",
+    "industry": "暖通空调与家电",
+    "country": "中国",
+    "url": "https://www.gree.com/about/idea",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号"],
+    "valueCount": 12,
+    "style": "否定式三重排比长句 + 四字短语连排（核心价值观为12个四字词成6组对句）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "一个没有创新的企业是没有灵魂的企业；一个没有核心技术的企业是没有脊梁的企业；一个没有精品的企业是没有未来的企业。", "url": "https://www.gree.com/about/idea" },
+      { "text": "弘扬工业精神，掌握核心科技，追求完美质量，提供一流服务，让世界爱上中国造！", "url": "https://www.gree.com/about/idea" },
+      { "text": "Every little thing you do is a big thing for Gree.", "url": "https://global.gree.com/channels/106.html" }
+    ],
+    "note": "中国官网「企业理念」页（gree.com/about/idea，SPA 直连返回 404 壳页），原文经搜索引擎对同一 URL 的索引确认；结构为企业理念统摄经营理念/服务理念/企业使命/企业愿景/核心价值观，另有「让世界爱上中国造」品牌句。英文站 global.gree.com「Cultures」页可正常抓取，为中文逐句英译，另含 Staff Style 图片栏与董明珠语录。"
+  },
+  {
+    "name": "宁德时代",
+    "nameEn": "CATL",
+    "industry": "动力电池与新能源",
+    "country": "中国",
+    "url": "https://www.catl.com/about/philosophy/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "子文化"],
+    "valueCount": 4,
+    "style": "四字并列（价值观）+ 岗位第一人称短句（员工风采七岗各一句）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "创新成就客户！", "url": "https://www.catl.com/about/philosophy/" },
+      { "text": "修己 达人 奋斗 创新", "url": "https://www.catl.com/about/philosophy/" },
+      { "text": "质量是自尊和颜面，客户很在乎，我们更在意", "url": "https://www.catl.com/about/philosophy/" }
+    ],
+    "note": "文化页名「企业文化」：愿景为一句长句、使命一句、核心价值观四词；下方「员工风采」按质量/SPP团队/测试/制造/设计/售后/研发七个岗位各配一句口语化第一人称短句。英文版 /en/about/philosophy 三块一一对应（Core Value: Refine Enable Strive Innovate）。"
+  },
+  {
+    "name": "比亚迪",
+    "nameEn": "BYD",
+    "industry": "新能源汽车、电池与电子",
+    "country": "中国",
+    "url": "https://www.bydglobal.com/cn/about",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "口号", "企业精神"],
+    "valueCount": 0,
+    "style": "品牌标语式短句（每项一句，无释义）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": true,
+    "enVersion": false,
+    "quotes": [
+      { "text": "用技术创新满足人们对美好生活的向往", "url": "https://www.bydglobal.com/cn/about" },
+      { "text": "为地球降温1℃", "url": "https://www.bydglobal.com/cn/about" },
+      { "text": "凭借着“敢想、敢干、敢坚持”的工程师精神，比亚迪历经30余年已由最初仅20人在小厂房里的创业团队，蜕变为拥有数十万员工的世界级企业", "url": "https://www.bydglobal.com/cn/about" }
+    ],
+    "note": "无独立企业文化页；「关于比亚迪-公司简介」页顶部直接列品牌使命/品牌愿景/品牌主张/发展理念四个短句，属品牌口号层；「敢想、敢干、敢坚持」工程师精神出现在同页发展历程叙述句里；/en/about 会重定向回中文 /cn，未见英文文化页。"
+  },
+  {
+    "name": "隆基绿能",
+    "nameEn": "LONGi",
+    "industry": "光伏与新能源",
+    "country": "中国",
+    "url": "https://www.longi.com/cn/culture/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "行为准则"],
+    "valueCount": 3,
+    "style": "三词价值观（可靠 增值 愉悦）各配排比释义 + 收尾散文句",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "善用太阳光芒 创造绿能世界", "url": "https://www.longi.com/cn/culture/" },
+      { "text": "成为全球最具价值的太阳能科技公司", "url": "https://www.longi.com/cn/culture/" },
+      { "text": "从平凡到伟大，有千里之遥，又仅有一步之远。", "url": "https://www.longi.com/cn/culture/" }
+    ],
+    "note": "文化页三块：使命（三个「我们致力：」排比）、愿景（一句+释义）、核心价值观（可靠/增值/愉悦，各三条短语）；另有独立「行为准则」段落，结尾以「从平凡到伟大…」散文句收束。英文版 /eu/culture 三块对应（Our Mission / Our Vision / values）。"
+  },
+  {
+    "name": "京东方",
+    "nameEn": "BOE Technology Group",
+    "industry": "半导体显示与物联网",
+    "country": "中国",
+    "url": "https://www.boe.com/about/valuesAndIdeas",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号"],
+    "valueCount": 4,
+    "style": "四词语并列（品牌原则）+ 单句愿景/使命 + 一句长句品牌承诺",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "成为地球上最受人尊敬的伟大企业", "url": "https://www.boe.com/about/valuesAndIdeas" },
+      { "text": "用心改变生活", "url": "https://www.boe.com/about/valuesAndIdeas" },
+      { "text": "科技引领 | 产品卓越 | 融合共生 | 以人为本", "url": "https://www.boe.com/about/valuesAndIdeas" }
+    ],
+    "note": "「价值与理念」页由愿景（含显示领域/物联网创新领域两个定位）、全新品牌定位、品牌使命、品牌承诺、品牌原则五块组成；核心价值观「诚信担当、倾情客户、以人为本、开放创新」另见公司年报，当前页面未列。英文页 /en/about/valuesAndIdeas 一一对应（Vision / Brand Mission / Brand Promise / Brand Principles）。"
+  },
+  {
+    "name": "TCL 科技",
+    "nameEn": "TCL Technology",
+    "industry": "半导体显示与新能源光伏",
+    "country": "中国",
+    "url": "https://www.tcltech.com/about",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "口号", "符号", "历史"],
+    "valueCount": 0,
+    "style": "短句使命/愿景 + 创始人拆字释义段（「和」「合」各一句解释）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "我们的使命是“领先科技 和合共生” 我们的愿景是“成为全球领先的科技产业集团”", "url": "https://www.tcltech.com/about" },
+      { "text": "“和”是指人与自然、人与社会、人与人之间能够和谐相处,“合”是指社会中不同的组织和个人能够携手合作，达成共赢共生的局面。", "url": "https://www.tcltech.com/about" },
+      { "text": "Building a sustainable & connected future with advanced technology.", "url": "https://tcltech.com/en/about" }
+    ],
+    "note": "文化内容附在「关于我们」长页：企业文化块只给使命与愿景各一句，随后「经营思想」（同使命句）配创始人/董事长长段释义；品牌释义为图片无文字；企业里程碑 1981→2023 与全球化布局同页。英文版 /en/about 企业文化块为另一套英文表述（Our mission: Building a sustainable & connected future with advanced technology）。"
+  },
+  {
+    "name": "海信集团",
+    "nameEn": "Hisense Group",
+    "industry": "家电与电子信息",
+    "country": "中国",
+    "url": "https://uk.hisense.com/about/innovation",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神"],
+    "valueCount": 4,
+    "style": "英文单句宣言（Vision/Mission 各一句）+ 四词价值观",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "To be a century-old company, and to become the most reliable brand in the world", "url": "https://uk.hisense.com/about/innovation" },
+      { "text": "To pursue scientific and technological innovation, take the lead in the advanced manufacturing with intelligence at the core, and bring happiness to millions of families with high-quality products and services.", "url": "https://uk.hisense.com/about/innovation" },
+      { "text": "We've always adhered to the core values of integrity, innovation, customer focus and sustainability.", "url": "https://uk.hisense.com/about/innovation" }
+    ],
+    "note": "集团中国官网 hisense.com 的 sitemap 只有 about-us/technology/global-responsibility 等，无企业文化页；文化内容见海信英国官网 About › Innovation 的 Mission and Vision / Our Values，以及集团 ESG 报告（中文核心价值观「诚实正直、务实创新、用户至上、永续经营」，2019 年升级版；愿景「建百年海信，成为全球最值得信赖的品牌」）；企业精神「敬人、敬业、创新、高效」见海信体系子站（如 medical.hisense.com/html/about_us/cul/）。"
+  },
+  {
+    "name": "联想集团",
+    "nameEn": "Lenovo Group",
+    "industry": "计算机与智能设备",
+    "country": "中国",
+    "url": "https://www.lenovo.com/us/en/about/who-we-are/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "子文化"],
+    "valueCount": 4,
+    "style": "英文短句标题 + 小段落释义（Who We Are 页多小节）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      { "text": "Our Vision is to Be the Leader and Enabler of Intelligent Transformation", "url": "https://www.lenovo.com/us/en/about/who-we-are/" },
+      { "text": "Our leadership team is committed to the mission of “smarter technology for all”.", "url": "https://www.lenovo.com/us/en/about/who-we-are/" },
+      { "text": "Our culture is who we are and an essential part of our identity. As a diverse organization, we celebrate collaboration across all borders.", "url": "https://www.lenovo.com/us/en/about/who-we-are/" }
+    ],
+    "note": "文化内容在英文「Who We Are」页：Our Vision / Our Leadership（含 mission）/ Diverse Culture, Diverse Minds / Acting With Integrity（列 Mutual Respect、Accountability、Courage、Commitment to Customers 四个价值观词条）。页面正文为 JS 渲染，直接抓取只回页头，文字取自搜索引擎对同一模板页（il/ch 等区域站）的索引；中文站只有「品牌愿景」页（brand.lenovo.com.cn/brandstory/brandvision.html），无对应文化页。"
+  },
+  {
+    "name": "小米集团",
+    "nameEn": "Xiaomi Corporation",
+    "industry": "消费电子与智能硬件",
+    "country": "中国",
+    "url": "https://hr.xiaomi.com/website/culture.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号"],
+    "valueCount": 8,
+    "style": "编号清单：8条四字价值观，每条下挂3句行为指引；页首标语「真诚 热爱」",
+    "firstPerson": true,
+    "negative": true,
+    "quantified": false,
+    "enVersion": false,
+    "quotes": [
+      { "text": "始终坚持做“感动人心、价格厚道”的好产品，让全球每个人都能享受科技带来的美好生活", "url": "https://hr.xiaomi.com/website/culture.html" },
+      { "text": "和用户交朋友，做用户心中最酷的公司", "url": "https://hr.xiaomi.com/website/culture.html" },
+      { "text": "决不为短期目标而牺牲公司长期价值", "url": "https://hr.xiaomi.com/website/culture.html" }
+    ],
+    "note": "文化页挂在招聘站 hr.xiaomi.com（小米文化），非集团主站；页首「真诚 热爱」为总纲，下分使命/愿景/8条价值观（01-08），每条3句行为指引，含两处明确反面表述（「决不为短期目标而牺牲公司长期价值」「绝对不能说“那不是我的工作”」）；英文站 mi.com 的 About Us 有使命/愿景英文版，8条价值观未见英文版。"
+  }
+]

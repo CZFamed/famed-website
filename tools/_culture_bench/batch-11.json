@@ -1,0 +1,254 @@
+[
+  {
+    "name": "丰田汽车",
+    "nameEn": "Toyota Motor Corporation",
+    "industry": "汽车",
+    "country": "日本",
+    "url": "https://global.toyota/en/company/vision-and-philosophy/philosophy/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "企业精神", "行为准则", "历史"],
+    "valueCount": 7,
+    "style": "编号完整陈述句清单（每条一句英文），配锥形层级图",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Always be faithful to your duties, thereby contributing to the company and to the overall good.", "url": "https://global.toyota/en/company/vision-and-philosophy/philosophy/"},
+      {"text": "Producing Happiness for All", "url": "https://global.toyota/en/company/vision-and-philosophy/philosophy/"},
+      {"text": "Honor the language and spirit of the law of every country and region, and undertake open and fair business activities to be a strong corporate citizen of the world.", "url": "https://global.toyota/en/company/vision-and-philosophy/guiding-principles/"}
+    ],
+    "note": "Philosophy Cone 锥形分层：Founding Spirit（丰田纲领五条）→ Mission → Vision → Value（The Toyota Way）；另设 Guiding Principles at Toyota 7 条（1992 制定、1997 修订）与 Toyota Way 2020、Toyota Code of Conduct；页内称丰田用\"we\"叙述。"
+  },
+  {
+    "name": "本田技研工业",
+    "nameEn": "Honda Motor Co., Ltd.",
+    "industry": "汽车/摩托车",
+    "country": "日本",
+    "url": "https://global.honda/en/about/philosophy/",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "行为准则", "符号", "口号"],
+    "valueCount": 6,
+    "style": "条目+一句释义段落，按 Fundamental Beliefs / Company Principle / Management Policies 三层罗列",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Maintaining a global viewpoint, we are dedicated to supplying products of the highest quality, yet at a reasonable price for worldwide customer satisfaction.", "url": "https://global.honda/en/about/philosophy/"},
+      {"text": "Proceed always with ambition and youthfulness.", "url": "https://global.honda/en/about/philosophy/"},
+      {"text": "good products come from clean workplaces.", "url": "https://global.honda/en/about/philosophy/"}
+    ],
+    "note": "Honda Philosophy 三层：Fundamental Beliefs（Respect for the Individual 3 项：Initiative/Equality/Trust；The Three Joys 3 项）→ Company Principle（Mission Statement）→ Management Policies 5 条；另设符号说明栏\"The Passion behind the White Coveralls\"（白工作服）与品牌口号 The Power of Dreams；valueCount 数为 Beliefs 下 6 个子项。"
+  },
+  {
+    "name": "电装",
+    "nameEn": "DENSO Corporation",
+    "industry": "汽车零部件",
+    "country": "日本",
+    "url": "https://www.denso.com/global/en/corporate-philosophy/philosophy/basic-philosophy/",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "行为准则"],
+    "valueCount": 4,
+    "style": "Mission 一句 + 两组编号清单（每条一句英文）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Contributing to a better world by creating value together with a vision for the future.", "url": "https://www.denso.com/global/en/corporate-philosophy/philosophy/basic-philosophy/"},
+      {"text": "Customer satisfaction through quality products and services.", "url": "https://www.denso.com/global/en/corporate-philosophy/philosophy/basic-philosophy/"},
+      {"text": "To be creative in thought and steady in action.", "url": "https://www.denso.com/global/en/corporate-philosophy/philosophy/basic-philosophy/"}
+    ],
+    "note": "DENSO Philosophy = Mission（一句）+ Management Principles（4 条，valueCount 计此）+ Individual Spirit（3 条，属个人行为准则）；同栏目另有 DENSO Spirit 页，收 1994 年制定、2004 年改称 DENSO Spirit 的 DENSO Creed；denso.com 对海外直连返回 Akamai 403，正文经只读转取，URL 已核对为现官网路径。"
+  },
+  {
+    "name": "爱信",
+    "nameEn": "AISIN Corporation",
+    "industry": "汽车零部件",
+    "country": "日本",
+    "url": "https://www.aisin.com/en/profile/policy/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "行为准则", "口号"],
+    "valueCount": 3,
+    "style": "一句口号图 + Mission / Vision / Value 三层；Value 用\"To …\"对三对象排比句",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Inspiring \"movement\", creating tomorrow", "url": "https://www.aisin.com/en/profile/policy/"},
+      {"text": "To our customers, inspiration and trust", "url": "https://www.aisin.com/en/sustainability/report/pdf/aisin_ar2024_en_a3.pdf"},
+      {"text": "Be proactive, make change!", "url": "https://www.aisin.com/en/sustainability/report/pdf/aisin_ar2024_en_a3.pdf"}
+    ],
+    "note": "AISIN Group Philosophy 页正文以图片为主（仅一段说明+口号图），Mission / Vision / Value（3 项）与 AISIN Group Way（3 条行动、每条配 4 项态度）文字见集团英文年报 PDF；AISIN Group Way 定位为行为准则，另设 AISIN Group Charter of Sustainability（2024 年由 Principles of Corporate Behavior 改称）。"
+  },
+  {
+    "name": "发那科",
+    "nameEn": "FANUC Corporation",
+    "industry": "工业自动化/机器人",
+    "country": "日本",
+    "url": "https://www.fanuc.co.jp/en/profile/principle.html",
+    "hasCulturePage": true,
+    "layers": ["愿景", "价值观", "企业精神", "子文化", "历史"],
+    "valueCount": 2,
+    "style": "格言式单句箴言（每条一句英文，附日文原词）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "A company will last forever and be sound with strict preciseness.", "url": "https://www.fanuc.co.jp/en/profile/principle.html"},
+      {"text": "The corruption of an organization and downfall of a company start from a lack of transparency.", "url": "https://www.fanuc.co.jp/en/profile/principle.html"},
+      {"text": "To provide indispensable values throughout the world in the field of industrial automation through unceasingly creating technological innovations, and to continue to be a company that is trusted by stakeholders.", "url": "https://www.fanuc.co.jp/en/profile/profile/policies.html"}
+    ],
+    "note": "无独立\"企业文化\"栏目，哲学拆两页：Basic Principles & The Three Philosophies（Strict Preciseness / Transparency + FA / ROBOT / ROBOMACHINE 三业务以 SERVICE 统合为 one FANUC）；Basic Management Policies 页含 Vision 一句与 1955/1956 年创业叙事（日本首台民营 NC 与伺服）；无独立\"企业文化\"栏目，栏目名称为 Corporate Profile。"
+  },
+  {
+    "name": "日立",
+    "nameEn": "Hitachi, Ltd.",
+    "industry": "综合电机/社会基础设施",
+    "country": "日本",
+    "url": "https://www.hitachi.com/en/about/identity/",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "愿景", "口号", "故事", "历史"],
+    "valueCount": 3,
+    "style": "英文短句+括注日文原词（Wa/Makoto/Kaitakusha-seishin）+一段释义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Contribute to society through the development of superior, original technology and products.", "url": "https://www.hitachi.com/en/about/identity/mission/"},
+      {"text": "Harmony (Wa)", "url": "https://www.hitachi.com/en/about/identity/values/"},
+      {"text": "We transform social infrastructure through digital technology, building a future where environmental sustainability, human wellbeing, and economic growth advance together.", "url": "https://www.hitachi.com/en/about/identity/vision/"}
+    ],
+    "note": "Hitachi Group Identity 分 MISSION / VALUES / VISION 三页（各页均为独立栏目），每层配创始故事（小平浪平）与 Social Innovation 叙事；品牌口号 Inspire the next 用于全站页脚/页头。"
+  },
+  {
+    "name": "小松",
+    "nameEn": "Komatsu Ltd.",
+    "industry": "工程机械",
+    "country": "日本",
+    "url": "https://www.komatsu.jp/en/aboutus/corporate-identity",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号", "企业精神", "行为准则", "历史"],
+    "valueCount": 4,
+    "style": "Purpose 一句长陈述；Values 四词标题+一句释义；Promise 口号+设计释义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Creating value through manufacturing and technology innovation to empower a sustainable future where people, businesses, and our planet thrive together.", "url": "https://www.komatsu.jp/en/aboutus/corporate-identity"},
+      {"text": "With a 'challenging spirit' and without fear of failure, we innovate and always aspire to do more.", "url": "https://www.komatsu.jp/en/aboutus/corporate-identity"},
+      {"text": "“Creating value together” – this is the promise Komatsu makes to its customers and all other stakeholders.", "url": "https://www.komatsu.jp/en/aboutus/corporate-identity"}
+    ],
+    "note": "Corporate identity 五段式导航：Our Purpose / Our Values（Ambition、Perseverance、Collaboration、Authenticity 共 4 条）/ Our Promise（Creating value together，含 logo 设计释义）/ Our Strategy（Quality and Reliability 经营原则）/ Our Action（1921 年创始原则 4 条 + The Komatsu Way + Worldwide Code of Business Conduct）；区域站另有 K-Way 页称\"seven principles\"，全球站未单列 7 条。"
+  },
+  {
+    "name": "久保田",
+    "nameEn": "Kubota Corporation",
+    "industry": "农业机械/水环境",
+    "country": "日本",
+    "url": "https://www.kubota.com/corporate/identity/index.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "企业精神", "故事", "历史"],
+    "valueCount": 3,
+    "style": "三条动词开头无主语句+创始故事叙事段",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "For Earth, For Life", "url": "https://www.kubota.com/corporate/identity/index.html"},
+      {"text": "Work for the development of society by drawing on all of our capabilities and know-how to offer superior products and technologies.", "url": "https://www.kubota.com/corporate/identity/index.html"},
+      {"text": "Challenge the unknown with creativity and courage.", "url": "https://www.kubota.com/corporate/identity/index.html"}
+    ],
+    "note": "Kubota Global Identity = 创始人故事（1890 年 19 岁起家于金属铸造，\"If you try hard, you can get it done\"、\"Do not be afraid of making mistakes\"）+ three Spirits 3 条 + 使命 For Earth, For Life + Kubota Global Loop（食/水/环境三位一体）；另设长期愿景页（Global Major Brand 定义）。"
+  },
+  {
+    "name": "三菱电机",
+    "nameEn": "Mitsubishi Electric Corporation",
+    "industry": "综合电机",
+    "country": "日本",
+    "url": "https://www.mitsubishielectric.com/en/about/philosophy/",
+    "hasCulturePage": true,
+    "layers": ["使命", "愿景", "价值观", "口号"],
+    "valueCount": 3,
+    "style": "英文大写短语标题（BE BOLD / CO-CREATE / WITH INTEGRITY）+祈使句释义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We create new possibilities for a better tomorrow, with bold vision and boundless innovation.", "url": "https://www.mitsubishielectric.com/en/about/philosophy/"},
+      {"text": "BE BOLD — Dare to think differently. Try new ideas quickly. Turn setbacks into assets.", "url": "https://www.mitsubishielectric.com/en/about/philosophy/"},
+      {"text": "WITH INTEGRITY — Always act with integrity.", "url": "https://www.mitsubishielectric.com/en/about/philosophy/"}
+    ],
+    "note": "Our Philosophy 为 2026-04-01 启用的新版：Purpose（一句）+ Guiding Principle（沿用 Changes for the Better 作图片标语）+ Core Values 3 项（英文大写短语，各配一句英文释义）；页内附改制新闻稿 PDF 链接。"
+  },
+  {
+    "name": "日本电产",
+    "nameEn": "Nidec Corporation",
+    "industry": "电机",
+    "country": "日本",
+    "url": "https://www.nidec.com/en/corporate/about/philosophy/",
+    "hasCulturePage": true,
+    "layers": ["口号", "企业精神"],
+    "valueCount": 0,
+    "style": "诗体短句分行（Dreams 反复排比）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We begin with dreams. Dreams drive our motivation. Dreams are our future.", "url": "https://www.nidec.com/en/nidec-motor/corporate/about/slogan/"},
+      {"text": "Our passion creates ideas that make dreams come alive.", "url": "https://www.nidec.com/en/nidec-motor/corporate/about/slogan/"},
+      {"text": "All for dreams", "url": "https://www.nidec.com/en/nidec-motor/corporate/about/slogan/"}
+    ],
+    "note": "英文哲学页标题 Re-Definition Declaration，正文仅一张 JPG 图片、无可抓取文字（未取到 Value 条目，valueCount 记 0）；可读文本为集团 Corporate Statement \"All for dreams\"（诗体分段）及口号 logo 释义（A 字内的 Dream Horizon）；另集团中文站有\"企业共同声明\"与\"三大精神\"表述。"
+  },
+  {
+    "name": "松下",
+    "nameEn": "Panasonic Holdings Corporation",
+    "industry": "家电/综合电子",
+    "country": "日本",
+    "url": "https://holdings.panasonic/global/corporate/about/philosophy.html",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "行为准则", "作风", "历史"],
+    "valueCount": 7,
+    "style": "章节体：小标题+整段释义，条文用 We will 整句",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "We will conduct ourselves at all times in accordance with the Basic Management Objective, faithfully fulfilling our responsibilities as industrialists to the communities in which we operate.", "url": "https://na.panasonic.com/about/seven-principles"},
+      {"text": "We will pool our abilities to accomplish our shared goals.", "url": "https://na.panasonic.com/about/seven-principles"},
+      {"text": "We will act out of a sense of gratitude for all the benefits we have received, confident that this attitude will be a source of unbounded joy and vitality, enabling us to overcome any obstacles we encounter.", "url": "https://na.panasonic.com/about/seven-principles"}
+    ],
+    "note": "Business Philosophy 分 9 节（1 企业使命；2 集团使命与当下应做；3 基本经营方针；4 公司信条与七原则；5 基本经营理念；6 践行；7 客户第一；8 自主责任经营；9 参与式经营）；Seven Principles 7 条（valueCount）；holdings.panasonic 对海外直连 403，七原则原文取 Panasonic 北美官网同源页面。"
+  },
+  {
+    "name": "安川电机",
+    "nameEn": "Yaskawa Electric Corporation",
+    "industry": "工业自动化",
+    "country": "日本",
+    "url": "https://www.yaskawa-global.com/company/management/policy",
+    "hasCulturePage": true,
+    "layers": ["使命", "价值观", "行为准则", "愿景", "历史"],
+    "valueCount": 3,
+    "style": "Purpose 一句陈述；Values 名词+一句释义；Actions 对勾短句清单",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "Yaskawa's mission is to contribute broadly to social development and human welfare through the execution of our business.", "url": "https://www.yaskawa-global.com/company/management/policy"},
+      {"text": "Stay customer-focused.", "url": "https://www.yaskawa-global.com/company/management/policy"},
+      {"text": "Deepen mutual trust and strive for unity and cooperation.", "url": "https://www.yaskawa-global.com/company/management/policy"}
+    ],
+    "note": "2022 年将 1979 年制定的企业原则重构为 Yaskawa Principles：Our Purpose（使命一句）+ Our Values（Quality / Profitability / Market 3 项）+ Our Actions（5 条带 ✓ 清单）；同栏另有 Yaskawa group code of conduct 页与 Vision 2035（PDF）页。"
+  }
+]

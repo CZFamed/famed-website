@@ -226,7 +226,7 @@ Formspree，由它转成邮件发到 `czfamed1@outlook.com`；成功后表单会
 核心几项是：
 
 - ~~邮箱~~ **已确定**：`czfamed1@outlook.com`（`tools\content.mjs` → `SITE.email` / `SITE.emailService`）
-- 域名 `https://www.famedcasting.com`
+- ~~域名~~ **已确定**：`https://www.czfamed.com`（2026-12-04 统一了 canonical / hreflang / JSON-LD）
 - 备案号 `冀ICP备00000000号-1`
 - ~~网站 Logo~~ **已确定**：公司提供的 LOGO 已转成矢量与全套位图，见 `..\LOGO\`；
   网站上用到的是它的同步副本，改 LOGO 请改 `LOGO\input\logo-source.jpg` 后重跑生成脚本
@@ -327,8 +327,7 @@ powershell -File tools\publish_github.ps1 -Message "改了什么"
 powershell -File tools\publish_github.ps1 -IncludeNonSource
 ```
 
-仓库里的文件是**网站根目录**（`index.html` 在最外层），所以直接开 GitHub Pages
-（Settings → Pages → Branch: `main` / root）就能得到一个在线预览地址。
+仓库里的文件是**网站根目录**（`index.html` 在最外层）。不再建议开 GitHub Pages 做预览：仓库曾经公开，预览会把源码和运维说明一起暴露；预览用本地 `node tools/serve.mjs` 即可（只监听 localhost）。
 
 ---
 
@@ -392,8 +391,35 @@ ssh root@43.172.68.85 "cd /var/www/famed-website && git pull --ff-only"
 `*.md`、`*.bak`、`*.mjs`、`*.py`、`*.yml` 一律返回 404。改配置前的原件备份在
 `/root/www.czfamed.com.conf.bak-20261116`。
 
-### Cloudflare Workers（历史方案，已不用于主站）
+发布脚本（`tools/publish_github.ps1`）和站点 `.gitignore` 都会排除
+`_tmp_chrome/`（Chrome 自动化配置，含 Cookie/登录库）和 `.tmp/`；nginx 里也建议加
+`location ~ ^/(_tmp_chrome|\.tmp|\.git)/ { return 404; }` 兜底。
 
-早期计划过 Cloudflare Workers 部署，`wrangler.jsonc`、`.assetsignore` 和
-`czfamed.czfamed1.workers.dev` 都还留在仓库里，但主站现在走腾讯云，这些只作历史保留。
-`.github/workflows/deploy-cloudflare.yml` 默认只跑完整性检查，不做部署。
+### 安全响应头（2026-12-04 新增，待服务器执行）
+
+线上原本缺 CSP/HSTS/X-Frame-Options 等全套安全头。配置片段已写好：
+`D:\agent开发\菲美得\nginx-security-headers.conf`，复制进
+`/etc/nginx/conf.d/www.czfamed.com.conf` 的 `server {}` 块后 `nginx -t && nginx -s reload`。
+其中 CSP 是给当前站量身写的（允许本站、内联脚本、Google 地图 iframe、Formspree），
+不要直接套用到别的站点。验证：
+
+```bash
+curl -sI https://www.czfamed.com/ | grep -iE 'content-security|strict-transport|x-frame|x-content|referrer|permissions'
+```
+
+### 询盘接口 Formspree 的加固（需要后台操作）
+
+`https://formspree.io/f/meaqbowe` 写在每个联系页的 `SITE_CONFIG` 里，静态站在**代码侧无法隐藏**
+（任何人查看源码都能拿到）；`_gotcha` 蜜罐只是提高机器人成本，不构成防护。真正的控制在 Formspree 后台：
+
+1. 表单 → Settings → **Restrict to domain**，填 `www.czfamed.com`（以及 `czfamed.com` 若同时用）；
+2. 打开 **reCAPTCHA / 垃圾过滤**（Formspree 自带 spam filter 建议全开）；
+3. 在 Dashboard 看提交量，异常时直接轮换表单 endpoint（改 `tools\content.mjs` 的 `formEndpoint` 后重新生成）。
+
+若被刷得严重，也可以把 `formEndpoint` 置空，回到 `mailto:` 兜底模式。
+
+### Cloudflare Workers 遗留文件（2026-12-04 已清理）
+
+`wrangler.jsonc`、`.assetsignore`、`.github/workflows/deploy-cloudflare.yml` 已从站点源码删除
+（主站早已走腾讯云 nginx，Workers 只在早期用过）。如果 Cloudflare 后台还有 `famed-website`
+的 Git 构建，需要手动删掉，避免仓库转私有后它拉不到代码。

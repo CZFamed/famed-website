@@ -1,0 +1,250 @@
+[
+  {
+    "name": "潍柴动力",
+    "nameEn": "Weichai Power Co., Ltd.",
+    "industry": "内燃机及动力总成制造",
+    "country": "中国",
+    "url": "https://www.weichaihm.com/subsidiary/weichaipower/cn/about-us/culture/index.html",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "code"],
+    "valueCount": 3,
+    "style": "四字或短语对偶 + 括号内一句定性（如『心无旁骛攻主业』标注『战略聚焦』）；行为准则为短句口诀，多条含第一人称",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "科技赋能 装备美好", "url": "https://www.weichaihm.com/subsidiary/weichaipower/cn/about-us/culture/index.html"},
+      {"text": "打造科技领先、绿色发展、世界一流的高端装备跨国集团", "url": "https://www.weichaihm.com/subsidiary/weichaipower/cn/about-us/culture/index.html"},
+      {"text": "心无旁骛攻主业", "url": "https://www.weichaihm.com/subsidiary/weichaipower/cn/about-us/culture/index.html"}
+    ],
+    "note": "官网称『核心理念』（三项价值基石：心无旁骛攻主业/永不懈怠 永立潮头 永争第一/重于德 工于匠 成于行），valueCount 按此 3 条计；另设『行为准则』七大关键要素 7 条（客户满意是我们的宗旨/链合创新 勇攀高峰/我生产的产品 我向客户保证/一家人一条心 一起干一定成/重德 重勤 重廉/干就负责 做就到位/责任 沟通 包容）；英文站 en.weichaipower.com About Us 有 Mission/Vision 英文版"
+  },
+  {
+    "name": "中国一重",
+    "nameEn": "China First Heavy Industries (CFHI)",
+    "industry": "重型装备制造（大型铸锻件/冶金/核电）",
+    "country": "中国",
+    "url": "https://www.cfhi.com/yizhonggroup/qywh/index.shtml",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "spirit", "code", "history", "symbol"],
+    "valueCount": 0,
+    "style": "四字对偶短语作标题 + 『我们要…』两段式释义（半文半白、排比叙事，单条释义二三百字）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "以一为重 永争第一", "url": "https://www.cfhi.com/yizhonggroup/qywh/index.shtml"},
+      {"text": "发展壮大民族装备工业", "url": "https://www.cfhi.com/yizhonggroup/qywh/index.shtml"},
+      {"text": "我们要有诺必践，宁失利益，不失信誉。", "url": "https://www.cfhi.com/yizhonggroup/qywh/index.shtml"}
+    ],
+    "note": "文化体系名『第一之道』（2022-05 发布，建厂近 70 年）；无价值观栏目，valueCount=0，另有『八个一』行为准则 8 条（廉洁/效率/匠心/担当/创新/企业/社会/国家八个维度，每条 8 字+两段释义）；logo 释义为字母 C 与数字 1 组合，象征『以一为重，永争第一』；英文站 www.cfhi.com/yizenglish/"
+  },
+  {
+    "name": "中国二重",
+    "nameEn": "China National Erzhong Group / SINOMACH Heavy Equipment Group (国机重装)",
+    "industry": "重型装备制造（大型铸锻件）",
+    "country": "中国",
+    "url": "http://www.sinomach-he.cn/qywh/hxln/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "subculture", "history", "symbol"],
+    "valueCount": 4,
+    "style": "短语清单 + 分层定义句（『…是责任、是担当』『…是原则、是信念、是底线』）再展开一段释义；核心理念为一段长叙事",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "诚信为本 客户至上 造福员工 回报社会", "url": "http://www.sinomach-he.cn/qywh/hxln/"},
+      {"text": "技术报国、装备世界", "url": "http://www.sinomach-he.cn/gjzz/dszzc/"},
+      {"text": "打造卓越长青企业 幸福有爱家园", "url": "http://www.sinomach-he.cn/qywh/hxln/"}
+    ],
+    "note": "文化页正文为图片，文字经页面检索快照核对；核心理念『为国而生、因国而兴、与国同行』；文化体系名『和·善之道』；企业文化栏目设视觉识别/核心理念/执行理念三子页，执行理念含经营理念『创新超越、臻于至善』；企业精神『奋斗 创新 协同 担当』；英文站 en.sinomach-he.cn"
+  },
+  {
+    "name": "中信重工",
+    "nameEn": "CITIC Heavy Industries Co., Ltd. (CITIC HIC)",
+    "industry": "重型装备制造（矿山机械/水泥装备）",
+    "country": "中国",
+    "url": "https://www.citichmc.com/",
+    "hasCulturePage": false,
+    "layers": [],
+    "valueCount": 0,
+    "style": "",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [],
+    "note": "官网 citichmc.com 无独立『企业文化』栏目，检索仅见新闻与董事长致辞；文化事实见年度社会责任报告：以『诚信』为核心价值观（单条概念、非并列条目），企业精神『诚信敬业、拼搏奉献、开拓创新』，使命『为客户创造价值，以诚信铸就基业』，愿景『打造具有全球竞争力的一流先进装备制造企业』，特色为焦裕禄精神+岗位诚信体系；英文站 citicheavyindustries.com（CITIC HIC 品牌站）无文化页"
+  },
+  {
+    "name": "太原重工",
+    "nameEn": "Taiyuan Heavy Industry Co., Ltd. (TYHI)",
+    "industry": "重型机械制造（轨道交通/风电/矿山/起重）",
+    "country": "中国",
+    "url": "http://www.tz.com.cn/zjtz/qywh.htm",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "style", "subculture", "history"],
+    "valueCount": 5,
+    "style": "四字短语并列（核心价值观 5 条排一行）；理念/作风多为四字或短句；『太重诚文化』用 5 个『诚』字条目各配二字注解（忠诚感恩/竭诚共赢/坦诚协作/精诚创新/真诚团结）",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "用户至上 效益导向 以人为本 改革创新 对标一流", "url": "http://www.tz.com.cn/zjtz/qywh.htm"},
+      {"text": "为用户创造最具竞争力的产品", "url": "http://www.tz.com.cn/zjtz/qywh.htm"},
+      {"text": "把创新当使命 视创新如生命 抓创新要拼命", "url": "http://www.tz.com.cn/zjtz/qywh.htm"}
+    ],
+    "note": "以集团官网（太原重型机械集团）企业文化页为准，上市公司站为 tyhi.com.cn；核心价值观附注『必须共同遵循的价值标尺和行动准则』；企业精神『艰苦奋斗』，企业作风『忠诚 干净 担当 执行 成事』；『太重诚文化』5 条外另有态度/能力/品德三要素、创新理念、质量理念；英文站 en.tz.com.cn"
+  },
+  {
+    "name": "大连重工",
+    "nameEn": "Dalian Huarui Heavy Industry Group Co., Ltd. (DHIDCW)",
+    "industry": "重型机械制造（冶金/港口/能源装备）",
+    "country": "中国",
+    "url": "https://dhidcw.com/company2.php",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "subculture"],
+    "valueCount": 4,
+    "style": "四字/八字清单式：核心价值观 4 条排一行；企业理念为『X理念 + 一句口诀』7 组",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "成就客户 务实创新 团队合作 至诚守信", "url": "https://dhidcw.com/company2.php"},
+      {"text": "聚焦客户需求，提供具有国际竞争力的重工装备解决方案，为客户创造最大价值", "url": "https://dhidcw.com/company2.php"},
+      {"text": "满足顾客期待，携手共赢未来", "url": "https://dhidcw.com/company2.php"}
+    ],
+    "note": "企业文化为『关于我们』下独立栏目（company2.php），页面结构：核心价值观/企业使命/企业愿景 + 企业理念 7 条（经营/人才/管理/创新/工作/质量/廉洁）；英文站 www.dhhi.com.cn"
+  },
+  {
+    "name": "上海电气",
+    "nameEn": "Shanghai Electric Group Co., Ltd.",
+    "industry": "综合装备制造（能源装备/工业装备/集成服务）",
+    "country": "中国",
+    "url": "https://www.shanghai-electric.com/group/qywh_whln_hxjzg/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "subculture", "history", "symbol"],
+    "valueCount": 4,
+    "style": "四字短语 4 条并列 + 每条一段『我们…』释义（工程师文化/工匠精神语汇）",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "匠心卓越 创新赋能 合作共赢 成就客户", "url": "https://www.shanghai-electric.com/group/qywh_whln_hxjzg/"},
+      {"text": "能动全球工业，智创美好生活", "url": "https://www.sewpg.com/listed/upload/resources/file/2023/05/04//95911.pdf"},
+      {"text": "引领工业发展的世界一流装备企业集团", "url": "https://www.sewpg.com/listed/upload/resources/file/2023/05/04//95911.pdf"}
+    ],
+    "note": "2022 年（120 周年）发布企业文化理念体系；『五彩电气』（党旗红/科技蓝/生态绿/活力橙/开放金）为文化落地平台；精神谱系含『首创』『一丝不苟、精益求精』『扁担电机』『万吨』『蚂蚁啃骨头』『李斌』6 种精神；『一体多元』集团文化；核心价值页抓取返回异常，其文字经站内页检索快照核对，使命/愿景引自集团年报 PDF（sewpg.com）"
+  },
+  {
+    "name": "东方电气",
+    "nameEn": "Dongfang Electric Corporation (DEC)",
+    "industry": "发电设备制造（清洁能源装备）",
+    "country": "中国",
+    "url": "https://www.dongfang.com/dfwh/t_c_wh/hxlnp.htm",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "style", "code", "subculture", "story", "history"],
+    "valueCount": 1,
+    "style": "核心理念四组标题（我们的使命/我们的愿景/我们的核心价值观/我们的企业精神）+ 每条短语各 1 条；『行为六则』用『我们要…』三段式排比 + 叙事段，每则 3 条我们要 + 释义",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "绿色动力 驱动未来", "url": "https://www.dongfang.com/dfwh/t_c_wh/hxlnp.htm"},
+      {"text": "求实 创新 人和 图强", "url": "https://www.dongfang.com/dfwh/t_c_wh/hxlnp.htm"},
+      {"text": "我们要爱党爱国，立德立行，修身立业。", "url": "https://www.dongfang.com/dfwh/xwlz/dsz1.htm"}
+    ],
+    "note": "『东方文化』栏目 8 个子栏目：同创文化（核心理念篇/经营管理篇）、东汽精神、作风六要、行为六则（6 则，每则 3 条『我们要…』共 18 条）、基本品格、东方人物、东方生活、东方之美；核心价值观『共创价值 共享成功』按 1 条对联计；愿景『世界的东方 一流的电气』；中/英/俄/西四语站并行（English 站 www.dongfang.com.cn）"
+  },
+  {
+    "name": "哈尔滨电气",
+    "nameEn": "Harbin Electric Corporation (HE)",
+    "industry": "发电设备制造（动力装备）",
+    "country": "中国",
+    "url": "https://www.harbin-electric.com/hdwh/qywh.htm",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "style", "subculture", "symbol"],
+    "valueCount": 1,
+    "style": "12 项理念清单，每项『标题 + 四字/五字对仗短语一行』，无释义段；配套《企业文化手册》",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "同心而动 聚力生辉", "url": "https://www.harbin-electric.com/hdwh/qywh.htm"},
+      {"text": "承载民族工业希望 彰显中国动力风采", "url": "https://www.harbin-electric.com/hdwh/qywh.htm"},
+      {"text": "许党报国 改革创新 精益求精 勇攀高峰 无私奉献", "url": "https://www.harbin-electric.com/hdwh/qywh.htm"}
+    ],
+    "note": "『哈电文化』栏目下理念体系共 12 项（企业愿景/企业精神/企业使命/创新理念/企业宗旨/诚信理念/企业目标/管理理念/核心理念/企业作风/核心价值观/道德理念）；核心价值观为 1 条 8 字对联（同心而动 聚力生辉），valueCount=1；logo 由四个 C 字母构成、体现核心价值观（见企业文化手册 PDF ../info/1531/191251.htm）；英文站 en.harbin-electric.com"
+  },
+  {
+    "name": "陕鼓动力",
+    "nameEn": "Xi'an Shaangu Power Co., Ltd.",
+    "industry": "透平机械/能量转换装备制造与系统服务",
+    "country": "中国",
+    "url": "http://www.shaangu.com/about/shan-gu-wen-hua.htm",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "subculture", "story"],
+    "valueCount": 1,
+    "style": "短句口号式条目（使命、核心价值观各 1 条）+ 一段释义；愿景为三行『企业 平台 学校——…』排比",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "为人类文明创造智慧绿色能源", "url": "http://www.shaangu.com/about/shan-gu-wen-hua.htm"},
+      {"text": "向上向善 优良风气创未来", "url": "http://www.shaangu.com/about/shan-gu-wen-hua.htm"},
+      {"text": "成就伟大的事业——打造世界一流智慧绿色能源强企", "url": "http://www.shaangu.com/about/shan-gu-wen-hua.htm"}
+    ],
+    "note": "企业文化页在『关于我们』下；核心价值观为 1 条 12 字联（向上向善 / 优良风气创未来），非并列条目，valueCount=1；另设『六大特色文化』『两个转变』『双轮驱动』『四大核心竞争力』『五大支撑保障体系』与『陕鼓文化故事』；战略定位『世界一流能源装备系统方案服务商』；英文站 www.shaan-gu.com"
+  },
+  {
+    "name": "沈鼓集团",
+    "nameEn": "Shengu Group Co., Ltd. (SBW)",
+    "industry": "风机/透平压缩机/泵制造（能源化工动力装备）",
+    "country": "中国",
+    "url": "https://www.shengu.com.cn/liniantixi/",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "spirit", "code", "history"],
+    "valueCount": 4,
+    "style": "四字短语 4 条 + 逐条释义；英文版为陈述句 + Introduction/Interpretation 两段式解释",
+    "firstPerson": false,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "智造强芯 装备世界", "url": "https://www.shengu.com.cn/liniantixi/"},
+      {"text": "全球能源化工动力装备的领跑者", "url": "https://www.shengu.com.cn/liniantixi/"},
+      {"text": "Forge smart core strength, equip the world", "url": "https://www.shengu.com/CorporateCulture/"}
+    ],
+    "note": "企业文化栏目设『主题定位』『理念体系』『精神谱系』三页；理念体系页正文为图片，使命/愿景/核心价值观文字经检索快照核对；英文版 Corporate Culture 页含 Mission/Vision/Core Values 及 7 条 Enterprise Tenets（Realize self-value by continuously creating value for clients 等）；企业愿景英文作 A global leader in power equipment for energy and chemical industries"
+  },
+  {
+    "name": "杭氧股份",
+    "nameEn": "Hangzhou Oxygen Plant Group Co., Ltd. (Hangyang)",
+    "industry": "空分设备/工业气体",
+    "country": "中国",
+    "url": "https://www.hangyang.com/new_dect_41_269.html",
+    "hasCulturePage": true,
+    "layers": ["mission", "vision", "values", "slogan", "symbol"],
+    "valueCount": 3,
+    "style": "清单式：使命/愿景各一句长句定义；核心价值观 3 条两字词（团结、创新、共进）各配一段释义；品牌宣言 4 字口号 + 注解",
+    "firstPerson": true,
+    "negative": false,
+    "quantified": false,
+    "enVersion": true,
+    "quotes": [
+      {"text": "作为中国气体产业的开拓者和引领者，为世界提供可持续创造价值的绿色装备、气体产品和服务。", "url": "https://www.hangyang.com/new_dect_41_269.html"},
+      {"text": "共创低碳绿色社会，成为气体产业的世界一流企业。", "url": "https://www.hangyang.com/new_dect_41_269.html"},
+      {"text": "大气行天下", "url": "https://www.hangyang.com/new_dect_41_269.html"}
+    ],
+    "note": "官网无独立『企业文化』栏目（走进杭氧仅公司简介/董事长致辞/品牌发展/企业荣誉/研发创新），企业理念以《杭氧企业形象识别系统 CIS（2021 版）》发布新闻页承载，故 hasCulturePage 记 true 但注明载体为新闻页；CIS 含 MIS（理念识别）与 VIS（标志/标准字/标准色）；核心价值观释义见同文微信版（团结：团队精神是杭氧的立业基础…）；英文版 CIS 新闻页 hangyang.com/EN/new_dect_141_1269.html，EN 站 hangyang.com/EN/"
+  }
+]

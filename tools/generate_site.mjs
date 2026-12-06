@@ -37,6 +37,88 @@ const esc = (s) =>
 /** JSON-LD 专用：先 JSON.stringify，再把 `<` 转义为 \u003c，避免正文出现 `</script>` 时逃逸脚本块。 */
 const ldSafe = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 
+/* ------------------------------------------------ 搜索结果里的长度收口
+ * <title> 超过约 60 个"视觉宽度"、description 超过约 158 个，就会被搜索结果截断。
+ * 视觉宽度按字符宽度算：CJK/全角算 2，拉丁字母算 1——中文 30 字≈英文 60 字符。
+ * 收口规则先去品牌后缀、再退词边界，尽量不破坏语义；正文与 og: 标签保留完整文案。 */
+const dwidth = (s) =>
+  Array.from(String(s)).reduce(
+    (n, ch) => n + (/[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch) ? 2 : 1),
+    0
+  );
+
+/** 末尾的品牌后缀：" | FAMED Botou Plant"、" — 菲美得"、" | Cangzhou FAMED …" */
+const BRAND_TAIL = /\s*(?:[|｜]|—|–)\s*(?:FAMED\b[^|｜—–]*|Cangzhou FAMED[^|｜—–]*|菲美得[^|｜—–]*)\s*$/i;
+
+/** 在词/句边界处截断，并补省略号——宁可看出被截断，也不要留半截词、半个数字或悬空虚词 */
+const SEP_CH = /[\s，、；：,;:·]/;
+const CONNECTOR_TAIL = /^(.*[^\s])\s+([\p{Ll}\p{Lu}]{1,2})$/u;
+const CJK_CH = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/;
+
+function clip(s, max) {
+  const chars = Array.from(s);
+  let w = 0;
+  let cut = chars.length;
+  let lastSep = -1;
+  for (let i = 0; i < chars.length; i++) {
+    const cw = dwidth(chars[i]);
+    /* 预留 1 个宽度给省略号 */
+    if (w + cw > max - 1) {
+      cut = i;
+      break;
+    }
+    w += cw;
+    if (SEP_CH.test(chars[i])) lastSep = i;
+  }
+  if (cut === chars.length) return s;
+  const at = lastSep > cut * 0.55 ? lastSep : cut;
+  let head = chars.slice(0, at).join("").trim().replace(/[，、；：,;:·\s]+$/, "");
+  /* 硬截可能劈开单词或 30,000 这样的数字，退回上一个词边界 */
+  if (at === cut && lastSep > 0) head = chars.slice(0, lastSep).join("").trim().replace(/[，、；：,;:·\s]+$/, "");
+  /* 别让标题停在 and / ve / и 这类一到两字母的虚词上 */
+  const m = head.match(CONNECTOR_TAIL);
+  if (m && !CJK_CH.test(m[2])) head = m[1];
+  if (!head) return chars.slice(0, cut).join("") + "…";
+  return /[.!?。！？…]$/.test(head) ? head : head + "…";
+}
+
+/** <title> 收口：去品牌后缀 → 去副标题 → 词边界截断 */
+function serpTitle(title, max = 60) {
+  const s = String(title).replace(/\s+/g, " ").trim();
+  if (dwidth(s) <= max) return s;
+  const noBrand = s.replace(BRAND_TAIL, "").trim();
+  if (noBrand && dwidth(noBrand) <= max) return noBrand;
+  const base = noBrand || s;
+  const noSub = base.replace(/\s*(?:[|｜]|—|–)\s*[^|｜—–]+$/, "").trim();
+  if (noSub && dwidth(noSub) <= max) return noSub;
+  return clip(base, max);
+}
+
+/** description 收口：优先在句号处收尾；整句太长就退到词/逗号边界加省略号。
+ *  句末只认「标点 + 空格或结尾」，避免把 30,000 / Co. 这类写法当成句末。 */
+function serpDesc(text, max = 158) {
+  const s = String(text).replace(/\s+/g, " ").trim();
+  if (dwidth(s) <= max) return s;
+  const chars = Array.from(s);
+  let w = 0;
+  let sentenceEnd = -1;
+  let cut = chars.length;
+  for (let i = 0; i < chars.length; i++) {
+    const cw = dwidth(chars[i]);
+    if (w + cw > max - 1) {
+      cut = i;
+      break;
+    }
+    w += cw;
+    const next = chars[i + 1];
+    if (/[.!?。！？]/.test(chars[i]) && (next === undefined || next === " " || CJK_CH.test(chars[i]))) {
+      if (w < max) sentenceEnd = i;
+    }
+  }
+  if (sentenceEnd > cut * 0.6) return chars.slice(0, sentenceEnd + 1).join("").trim();
+  return clip(s, max);
+}
+
 /** 取文案：先取当前语言字段；tr/ru 再查词典（英文原文为键）；都没有则回退英文。
  *  纯字符串也支持（用于生成器里的少量硬编码文案）。 */
 function t(o, lang) {
@@ -105,30 +187,41 @@ function write(lang, file, html) {
 
 /* ----------------------------------------------------------- 页面级上下文 */
 
+/** 站点内某语言页面的绝对 URL；首页统一输出为目录形式（/ 与 /zh/），避免 index.html 与 / 两个地址并存 */
+function pageUrl(langKey, file) {
+  const d = LOCALE[langKey].dir;
+  return `${SITE.domain}/${d ? d + "/" : ""}${file === "index.html" ? "" : file}`;
+}
+
 function ctx(lang) {
   const meta = LOCALE[lang];
   const dir = meta.dir; // "" 或 "zh" / "tr" / "ru"
   /** 从当前语言页面指向另一个语言页面的相对链接（各语言目录都在站点根下） */
   const urlIn = (targetLang, file) => {
     const tdir = LOCALE[targetLang].dir;
-    if (targetLang === lang) return file;
-    if (!dir) return tdir + "/" + file;
-    if (!tdir) return "../" + file;
-    return "../" + tdir + "/" + file;
+    /* 首页统一指到目录：/、/zh/，不写 index.html */
+    const idx = file === "index.html";
+    if (targetLang === lang) return idx ? "./" : file;
+    if (!dir) return idx ? `${tdir}/` : `${tdir}/${file}`;
+    if (!tdir) return idx ? "../" : `../${file}`;
+    return idx ? `../${tdir}/` : `../${tdir}/${file}`;
   };
   return {
     lang,
     meta,
     dir,
     isZh: lang === "zh",
-    /** 站内页面链接（同语言，相对路径） */
-    u: (file) => file,
+    /**
+     * 站内页面链接（同语言，一律相对路径）：首页指到所在目录，既避免 /index.html
+     * 与 / 重复收录，也让 file:// 双击预览时链接仍然走得通。
+     */
+    u: (file) => (file === "index.html" ? "./" : file),
     /** 静态资源链接 */
     a: (p) => (dir ? "../assets/" : "assets/") + p,
     /** 其他语言版本的同一页面 */
     urlIn,
-    /** 规范化链接 */
-    canon: (file) => `${SITE.domain}/${dir ? dir + "/" : ""}${file}`,
+    /** 规范化链接（首页为目录形式） */
+    canon: (file) => pageUrl(lang, file),
     t: (o) => t(o, lang),
     /** 后缀成对字段取文案：pick(obj, "label") → labelEn / labelZh */
     pick: (o, field) => t({ en: o[field + "En"], zh: o[field + "Zh"] }, lang),
@@ -241,19 +334,25 @@ function chart(c, ch) {
       </figure>`;
 }
 
-function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "website", extraLd = [], alts = null }) {
+function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "website", extraLd = [], alts = null, noindex = false, baseHref = "" }) {
   const ogUrl = `${SITE.domain}/assets/img/${ogImage}.jpg`;
+  const seo = SITE.seo || {};
+  const sameAs = (seo.sameAs || []).filter(Boolean);
   const jsonld = [
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      /* 工厂型 B2B：同时按 LocalBusiness 输出，本地/地图类结果才认这家厂 */
+      "@type": ["Organization", "LocalBusiness"],
+      "@id": `${SITE.domain}/#organization`,
       name: c.name,
       alternateName: c.isZh ? SITE.nameEn : SITE.nameZh,
       url: SITE.domain,
       logo: `${SITE.domain}/assets/img/brand/logo-mark-square.png`,
+      image: `${SITE.domain}/assets/img/brand/logo-mark-square.png`,
       email: SITE.email,
       telephone: SITE.phoneIntl,
       foundingDate: "2006-02-17",
+      currenciesAccepted: "USD, EUR, CNY",
       address: {
         "@type": "PostalAddress",
         streetAddress: c.plant,
@@ -263,25 +362,60 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
         addressCountry: "CN",
       },
       geo: { "@type": "GeoCoordinates", latitude: SITE.lat, longitude: SITE.lng },
+      ...(SITE.openDays?.length
+        ? {
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: SITE.openDays,
+                opens: SITE.opens,
+                closes: SITE.closes,
+              },
+            ],
+          }
+        : {}),
+      ...(sameAs.length ? { sameAs } : {}),
       knowsAbout: [
         "lost foam casting", "ductile iron castings", "grey iron castings",
         "CNC machining", "valve bodies", "counterweights", "machine tool castings",
       ],
     },
   ];
+
+  /* 站长验证：拿到真实字符串再填，留空则整段不输出（避免出现空 content 的假验证） */
+  const verify = [
+    seo.gsc ? `<meta name="google-site-verification" content="${esc(seo.gsc)}">` : "",
+    seo.bing ? `<meta name="msvalidate.01" content="${esc(seo.bing)}">` : "",
+    seo.baidu ? `<meta name="baidu-site-verification" content="${esc(seo.baidu)}">` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  /* 统计：只有配了 GA4 衡量 ID 才输出，默认零埋点（网站目前不收集访客数据） */
+  const analytics = seo.ga4
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(seo.ga4)}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", ${JSON.stringify(seo.ga4)});
+</script>`
+    : "";
   /* 只对本页确实存在的语种发声明的 hreflang；x-default 优先英文，英文缺席时用首个可用语种 */
   const headLangs = alts ? LOCALES.filter((l) => alts.includes(l.key)) : LOCALES;
   const hreflang = headLangs.map(
-    (l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${SITE.domain}/${l.dir ? l.dir + "/" : ""}${file}">`
+    (l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${pageUrl(l.key, file)}">`
   ).join("\n");
-  const xDefault = `${SITE.domain}/${headLangs[0]?.dir ? headLangs[0].dir + "/" : ""}${file}`;
+  const xDefault = pageUrl(headLangs[0]?.key ?? "en", file);
   return `<!DOCTYPE html>
 <html lang="${c.meta.htmlLang}"${alts ? ` data-langs="${alts.join(",")}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+${baseHref ? `<base href="${baseHref}">\n` : ""}<title>${esc(serpTitle(title))}</title>
+<meta name="description" content="${esc(serpDesc(desc))}">
+<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
+${verify}
 <link rel="canonical" href="${c.canon(file)}">
 ${hreflang}
 <link rel="alternate" hreflang="x-default" href="${xDefault}">
@@ -302,6 +436,7 @@ ${headLangs.filter((l) => l.key !== c.lang).map((l) => `<meta property="og:local
 <link rel="apple-touch-icon" href="${c.a("img/brand/apple-touch-icon.png")}">
 <link rel="stylesheet" href="${c.a("css/site.css")}">
 <script type="application/ld+json">${ldSafe([...jsonld, ...extraLd])}</script>
+${analytics}
 <script>
   /* 询盘表单收件地址等运行期配置（改这里或改 tools/content.mjs → SITE.email） */
   window.SITE_CONFIG = { mailTo: "${SITE.email}", formEndpoint: "${SITE.formEndpoint}" };
@@ -414,7 +549,31 @@ function header(c, active) {
 </div>`;
 }
 
+/* 可见面包屑与 BreadcrumbList 结构化数据必须同源：
+ * banner() 渲染时把这条路径记下来，page() 再原样写成 JSON-LD，避免两处各写一份而对不上。 */
+let CRUMB_TRAIL = null;
+
+function crumbLd(c, trail) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      ...(it.file ? { item: pageUrl(c.lang, it.file) } : {}),
+    })),
+  };
+}
+
 function banner(c, { title, sub, base, file, crumbs = [], w = 2000, h = 800, sectionCls = "" }) {
+  if (!CRUMB_TRAIL) {
+    CRUMB_TRAIL = [
+      { name: c.t(UI.breadcrumbHome), file: "index.html" },
+      ...crumbs.map((x) => ({ name: x.label, file: x.file })),
+      { name: title },
+    ];
+  }
   return `
 <section class="banner${sectionCls ? " " + sectionCls : ""}">
   <div class="banner__media">${img(c, base, title, { w, h, sizes: "100vw", lazy: false })}</div>
@@ -640,9 +799,14 @@ function sprite() {
     .join("")}</svg>`;
 }
 
-function page(c, { file, active, title, desc, body, ogImage, ogType, extraLd, alts = null }) {
+function page(c, { file, active, title, desc, body, ogImage, ogType, extraLd, alts = null, noindex = false, baseHref = "" }) {
   const act = alts ? { ...active, alts } : active;
-  return `${head(c, { file, title, desc, ogImage, ogType, extraLd, alts })}
+  /* 面包屑在 body 渲染时由 banner() 记录，这里取走并清空，避免串到下个页面 */
+  const trail = CRUMB_TRAIL;
+  CRUMB_TRAIL = null;
+  const ld = [...(extraLd || [])];
+  if (trail) ld.push(crumbLd(c, trail));
+  return `${head(c, { file, title, desc, ogImage, ogType, extraLd: ld, alts, noindex, baseHref })}
 ${sprite()}
 ${topbar(c, act)}
 ${header(c, act)}
@@ -1246,6 +1410,16 @@ function pageProduct(c, p) {
     manufacturer: { "@type": "Organization", name: c.name },
     material: c.t(p.specs[0].v),
     category: c.t(CATEGORIES_TITLE),
+    /* 页面上已经公示的规格，同步成结构化属性，便于检索侧按"材质/单重/尺寸"匹配 */
+    ...(p.specs?.length
+      ? {
+          additionalProperty: p.specs.map((s) => ({
+            "@type": "PropertyValue",
+            name: c.t(s.k),
+            value: c.t(s.v),
+          })),
+        }
+      : {}),
   };
 
   const body = `
@@ -1325,8 +1499,9 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}
   return page(c, {
     file: `product-${p.slug}.html`,
     active: { ...nav("products"), file: `product-${p.slug}.html` },
-    title: `${c.t(p.name)} | ${c.name}`,
-    desc: `${c.t(p.tagline)} — ${c.t(p.intro[0]).slice(0, 110)}`,
+    title: `${c.t(p.name)} | FAMED`,
+    /* 一句话卖点 + 首段概述，中间补句号，避免两段文字黏在一起 */
+    desc: `${c.t(p.tagline).replace(/[.。!！?？]$/, "")}. ${c.t(p.intro[0])}`,
     ogImage: `products/${p.slug}/01`,
     body,
   });
@@ -1740,8 +1915,11 @@ ${sources.map((s) => `      <a href="${esc(s.url)}" target="_blank" rel="nofollo
     headline: c.t(n.title),
     description: c.t(n.summary),
     datePublished: publishDate(n),
+    dateModified: n.updated || publishDate(n),
+    author: { "@type": "Organization", name: c.name, url: SITE.domain },
     inLanguage: c.meta.hreflang,
     mainEntityOfPage: c.canon(`news-${n.slug}.html`),
+    url: c.canon(`news-${n.slug}.html`),
     image: `${SITE.domain}/assets/img/${n.image}.jpg`,
     articleSection: c.t(NEWS_META.categoryLabel[n.category]),
     publisher: {
@@ -1805,8 +1983,8 @@ ${ctaBand(c, { title: c.t(HOME.ctaTitle), text: c.t(HOME.ctaText) })}`;
   return page(c, {
     file: `news-${n.slug}.html`,
     active: { ...nav("news"), file: `news-${n.slug}.html` },
-    title: `${c.t(n.title)} | ${c.t({ en: "FAMED", zh: SITE.nameZh })}`,
-    desc: c.t(n.summary).slice(0, 158),
+    title: `${c.t(n.title)} | FAMED`,
+    desc: c.t(n.summary),
     ogImage: n.image,
     ogType: "article",
     extraLd: [articleLd],
@@ -2019,6 +2197,11 @@ function page404(c) {
     title: c.t({ en: "Page not found | FAMED", zh: "页面不存在 | 菲美得" }),
     desc: c.t({ en: "The page you requested could not be found.", zh: "页面不存在。" }),
     body,
+    noindex: true,
+    /* nginx 只把站点根的 404.html 作为错误页（error_page 404 /404.html），
+       而它可能在 /foo/bar 这样的深层 URL 上被渲染，相对链接会跟着跑偏；
+       用 <base href="/"> 把相对地址固定回站点根目录。zh/tr/ru 的 404 不参与这套机制。 */
+    baseHref: c.dir ? "" : "/",
   });
 }
 
@@ -2067,12 +2250,62 @@ for (const lang of LANGS) {
   }
 }
 
-/* ------------------------------------------------------------------ robots */
+/* --------------------------------------------------------- robots / sitemap */
 
-fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *
+/* AI 检索型爬虫显式列出：既保证被模型侧收录（GEO 的前提是能被抓），
+   也让服务器日志能把这部分流量和传统搜索引擎区分开。 */
+const AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"];
+
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `# Cangzhou FAMED Machinery Equipment Co., Ltd. · ${SITE.domain}
+User-agent: *
 Allow: /
+
+${AI_CRAWLERS.map((u) => `User-agent: ${u}\nAllow: /`).join("\n\n")}
+
+Sitemap: ${SITE.domain}/sitemap.xml
 `, "utf8");
 written.push("robots.txt");
+
+/* sitemap：每个 URL 带上"该页真实存在的语种"alternate——新闻稿不是四语通发，
+   声明不存在的语种会把爬虫引到 404。 */
+{
+  const pages = new Map(); // file -> { langs: [], lastmod }
+  const add = (file, lang, lastmod) => {
+    const rec = pages.get(file) || { langs: [], lastmod: null };
+    if (!rec.langs.includes(lang)) rec.langs.push(lang);
+    if (lastmod && (!rec.lastmod || lastmod > rec.lastmod)) rec.lastmod = lastmod;
+    pages.set(file, rec);
+  };
+  for (const lang of LANGS) {
+    for (const r of BASE_ROUTES) if (r.file !== "404.html") add(r.file, lang);
+    for (const n of visibleNews(lang)) add(`news-${n.slug}.html`, lang, publishDate(n));
+  }
+  const meta = new Map([
+    ...BASE_ROUTES.map((r) => [r.file, r]),
+    ...LIVE_NEWS.map((n) => [`news-${n.slug}.html`, { priority: "0.6", freq: "monthly" }]),
+  ]);
+  const urls = [];
+  for (const [file, rec] of pages) {
+    const m = meta.get(file) || {};
+    const alt = rec.langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${LOCALE[l].hreflang}" href="${pageUrl(l, file)}"/>`).join("\n");
+    /* 每个语种版本各占一条 <url>，每条都带完整 alternate 组——这是 Google 多语种
+       sitemap 的推荐写法，也让每个语言页都能被单独抓取。 */
+    for (const l of rec.langs) {
+      urls.push(
+        `  <url>\n    <loc>${pageUrl(l, file)}</loc>\n` +
+          (rec.lastmod ? `    <lastmod>${rec.lastmod}</lastmod>\n` : "") +
+          `    <changefreq>${m.freq || "monthly"}</changefreq>\n    <priority>${m.priority || "0.5"}</priority>\n${alt}\n  </url>`
+      );
+    }
+  }
+  fs.writeFileSync(
+    path.join(ROOT, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`,
+    "utf8"
+  );
+  written.push("sitemap.xml");
+  console.log(`sitemap.xml：${urls.length} 个 URL`);
+}
 
 /* -------------------------------------------------------------------- RSS */
 

@@ -23,6 +23,20 @@ export const SITE = {
   formEndpoint: "https://formspree.io/f/meaqbowe",
   domain: "https://www.czfamed.com", // 2026-12-04 由 famedcasting.com 改为真实主站
   icp: "冀ICP备00000000号-1", // PLACEHOLDER 备案号待确认
+  // ---------------------------------------------------------------- 搜索与统计
+  // 全部留空时不会输出任何标签：站点目前零埋点，不收集访客数据。
+  // 拿到真实 ID 后填进来，重新跑 node tools/generate_site.mjs 即可全站生效。
+  seo: {
+    ga4: "", // GA4 衡量 ID，形如 "G-XXXXXXXXXX"
+    gsc: "", // Google Search Console 的 HTML 标记值（content）
+    bing: "", // Bing Webmaster Tools 的 content 值
+    baidu: "", // 百度搜索资源平台的 content 值（codeva-...）
+    sameAs: [], // 企业主页/店铺/社媒 URL，会进 Organization.sameAs，例如 ["https://famed.en.alibaba.com"]
+  },
+  // 结构化数据里的营业时间（与 hoursEn/hoursZh 文案保持一致：周一至周六 08:00–18:00）
+  openDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  opens: "08:00",
+  closes: "18:00",
   // 地址
   plantZh: "河北省沧州市泊头市营子镇玉皇庙村",
   plantEn: "Yuhuangmiao Village, Yingzi Town, Botou, Cangzhou, Hebei, China",
@@ -142,12 +156,12 @@ export const UI = {
 /** 首页 */
 export const HOME = {
   metaTitle: {
-    en: "Lost-Foam Casting & Machined Parts Manufacturer in China | FAMED Botou Plant",
+    en: "Lost-Foam Casting Manufacturer in China | FAMED Foundry",
     zh: "消失模铸造与机加工零部件厂家 | 菲美得泊头生产基地",
   },
   metaDesc: {
-    en: "Cangzhou FAMED Machinery Equipment Co., Ltd. is an ISO 9001 certified lost-foam foundry and machining plant in Botou, Hebei — up to 30,000 t/yr casting capacity, castings up to 2.5 t, part of the FAMED group with its export channels to the US, Japan and Europe.",
-    zh: "沧州菲美得机械设备有限公司位于河北泊头，是 ISO 9001 认证的消失模铸造与机加工工厂：年铸造产能 30000 吨，铸件单重上限 2.5 吨；依托菲美得集团出口美日欧的渠道体系。",
+    en: "ISO 9001 lost-foam foundry and machining plant in Botou, Hebei: 30,000 t/yr casting capacity, castings to 2.5 t, exporting to the US, Japan and Europe.",
+    zh: "河北泊头 ISO 9001 认证的消失模铸造与机加工工厂：年产能 30000 吨，铸件单重上限 2.5 吨，经集团渠道出口美日欧。",
   },
   heroKicker: {
     en: "FAMED Group · Botou casting & machining plant · Group founded 2001",
@@ -520,11 +534,11 @@ export const CULTURE = {
 /** 制造能力 */
 export const CAPABILITIES = {
   metaTitle: {
-    en: "Casting & Machining Capabilities | Lost-Foam Foundry, Hebei",
+    en: "Casting & Machining Capabilities | Hebei Lost-Foam Foundry",
     zh: "铸造与机加工能力 | 河北消失模铸造工厂",
   },
   metaDesc: {
-    en: "Lost-foam pattern foaming, pattern assembly, refractory coating, melting and pouring, cleaning, heat treatment, CNC machining, painting and 3D inspection. Casting capacity up to 30,000 t/yr; castings to 2.5 t and 2,000 × 1,800 × 1,200 mm.",
+    en: "From pattern foaming to CNC machining, heat treatment and 3D inspection: 30,000 t/yr casting capacity, castings to 2.5 t and 2,000 × 1,800 × 1,200 mm.",
     zh: "涵盖发泡成型、白模组装、涂料烘干、熔炼浇注、清理热处理、数控加工、涂装与三维检测的完整工序；年铸造产能 30000 吨，可做单重 2.5 吨、尺寸 2000×1800×1200 mm 的铸件。",
   },
   title: { en: "Manufacturing Capabilities", zh: "制造能力" },
@@ -648,7 +662,7 @@ export const QUALITY = {
 /** 应用领域 */
 export const APPLICATIONS = {
   metaTitle: {
-    en: "Applications | Castings for Machinery, Mining, Railway & Oil Equipment",
+    en: "Casting Applications | Machinery, Mining, Railway, Oil & Gas",
     zh: "应用领域 | 工程机械、矿山、铁路与石油设备铸件",
   },
   metaDesc: {

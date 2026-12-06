@@ -287,7 +287,75 @@ node tools/shots_mobile.mjs          # 终端 B：重生成 _预览截图\手机
 
 ---
 
-## 七、已知限制
+## 七、SEO 基础设施（2026-12-06 新增）
+
+这一节的东西全部由生成器产出，**不要直接改生成的 `sitemap.xml` / `robots.txt`**，
+下次 `node tools/generate_site.mjs` 会覆盖。
+
+### 1. 站点地图与 robots
+
+| 产出 | 说明 |
+|---|---|
+| `sitemap.xml` | 108 条 `<url>`（112 页减去 4 个语言版 404），每条带 `lastmod`、`changefreq`、`priority`，并用 `xhtml:link rel="alternate"` 声明 en / zh-Hans / tr / ru 四语互指 |
+| `robots.txt` | 屏蔽 `tools/` 与 `_素材审阅/` 等内部目录，末尾声明 `Sitemap: https://www.czfamed.com/sitemap.xml` |
+| robots 同文件 | 显式 `Allow: /` 给 GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot、Google-Extended、Applebot-Extended、CCBot（AI 搜索收录口） |
+
+新闻页按真实发布日期写 `lastmod`，所以周更之后重跑一次生成器，`lastmod` 会自动变成当天。
+
+### 2. 统计与站长验证：填 ID 就生效
+
+打开 `tools/content.mjs` 顶部的 `SITE.seo`，把 ID 填进去再重跑生成器即可，
+**留空则一个字都不输出**（不产生空的 `gtag`、不加载 404 脚本）：
+
+```js
+seo: {
+  ga4: "",      // Google Analytics 4 衡量 ID，形如 G-XXXXXXXXXX
+  gsc: "",      // Search Console 验证码（google-site-verification 的 content 值）
+  bing: "",     // Bing 站长验证码（msvalidate.01 的 content 值）
+  baidu: "",    // 百度站长验证码（baidu-site-verification 的 content 值）
+  sameAs: [],   // 企业主页/地图/领英/Facebook 等权威链接，喂给 Organization 的 sameAs
+},
+```
+
+GA4 的脚本在 Cookie 同意之后才加载（沿用原有同意条逻辑）。
+
+### 3. 标题与描述自动收口
+
+生成器现在统一过一遍 `serpTitle()` / `serpDesc()`：标题按**显示宽度**（中文 2、英文 1）
+截到 60 以内，描述截到 158 以内，超长时先去掉 `| FAMED` 品牌后缀、再去副标题，
+最后按词或逗号边界切断并补 `…`（不会出现"半个单词""半个数字"或停在 `and` / `ve` / `и` 上）。
+
+所以以后再往 `content.mjs` 里写 metaTitle 时**不必自己数长度**，但**词序要保证前半句能独立成立**，
+因为被截断时后半句会消失。土耳其语、俄语的译文普遍比英文长 1.5–1.8 倍，被截到 158 宽时
+结尾可能出现 `…`，这属于正常截断；想让某种语言不出现省略号，就把该语种的英文源句再写短一点。
+
+`node tools/check_seo.mjs` 会把超过 60 / 158 的页面列出来（按显示宽度算），周更后跑一次即可。
+
+### 4. 结构化数据
+
+- `Organization` 同时声明 `LocalBusiness`，带 `openingHoursSpecification`（周一至周六 08:00–18:00，来自 `SITE.openDays/opens/closes`）
+- 内页（除首页、隐私政策外）自动输出 `BreadcrumbList`，与页面可见面包屑一一对应
+- 新闻详情页 `NewsArticle` 补了 `author`（Organization）与 `dateModified`（有 `updated` 用 `updated`，否则用发布日期）
+- 产品页 `Product` 补了 `additionalProperty`（材质、单重、铸造工艺、加工、表面处理、执行标准、随件文件）
+- `404.html`（四语各一）输出 `noindex, follow`；站点根的 `404.html` 额外带 `<base href="/">`，
+  这样它在 `/foo/bar` 这类深层 URL 上被 nginx 渲染时，页面里的相对链接仍指向站点根
+
+### 5. 自查
+
+```powershell
+cd "D:\agent开发\菲美得\公司网站"
+node tools/generate_site.mjs     # 重新生成
+node tools/check_site.mjs        # 图标/链接/新闻一致性
+node tools/check_seo.mjs         # sitemap ↔ 页面一致性、JSON-LD、面包屑、noindex
+node tools/serve.mjs 5173        # 本地预览 http://localhost:5173
+```
+
+上线后在 Search Console / Bing / 百度站长里各提交一次 `https://www.czfamed.com/sitemap.xml`，
+之后靠 `lastmod` 让搜索引擎自己来抓。
+
+---
+
+## 八、已知限制
 
 1. **配图有推断成分**。原始素材没有目录说明，"首页大图""熔炼浇注""配重铁"这几处的看图选片
    是按画面指标（亮度/对比度/细节度/饱和度）+ 目录语义推断的，需要你复核。
@@ -300,13 +368,13 @@ node tools/shots_mobile.mjs          # 终端 B：重生成 _预览截图\手机
 
 ---
 
-## 八、下一步
+## 九、下一步
 
 见 `交付说明.md` 的"待确认事项"一节。确认后即可进入高保真视觉定稿与后端对接阶段。
 
 ---
 
-## 九、把源码发布到 GitHub
+## 十、把源码发布到 GitHub
 
 只推送**站点源码**（页面、`assets/css`、`assets/js`、`assets/img`、`tools`、README 等），
 不推送 `_预览截图\`（42 MB 预览长图）、`_素材审阅\`（素材分析中间产物）、
@@ -331,7 +399,7 @@ powershell -File tools\publish_github.ps1 -IncludeNonSource
 
 ---
 
-## 十、部署上线（腾讯云 Lighthouse + nginx）
+## 十一、部署上线（腾讯云 Lighthouse + nginx）
 
 线上地址：<https://www.czfamed.com/>（英文在根目录，中文 `/zh/`，土耳其语 `/tr/`，俄语 `/ru/`）。
 链路：**改内容 → 重新生成 → 推 GitHub → 服务器 `git pull`**。
@@ -342,7 +410,7 @@ powershell -File tools\publish_github.ps1 -IncludeNonSource
 
 ```powershell
 cd "D:\agent开发\菲美得\网站源码-GitHub"
-node tools\generate_site.mjs                 # 重新生成整站（中英各 20 页）
+node tools\generate_site.mjs                 # 重新生成整站（四语共 112 页 + sitemap.xml + robots.txt）
 node tools\check_site.mjs                    # 上线前自检
 git add -A; git commit -m "改了什么"; git push origin main
 ssh root@43.172.68.85 "cd /var/www/famed-website && git pull --ff-only"

@@ -36,7 +36,9 @@ for (const loc of LOCALES) {
     for (const code of new Set(codes)) if (!wantCodes.includes(code)) errs.push(`${tag}: 多余 hreflang ${code}`);
 
     const canon = html.match(/rel="canonical" href="([^"]+)"/);
-    if (!canon || !canon[1].endsWith("/" + (loc.dir ? loc.dir + "/" : "") + name)) errs.push(`${tag}: canonical ${canon && canon[1]}`);
+    /* 首页的 canonical 是目录形式（/ 或 /zh/），其余页面是具体文件名 */
+    const canonTail = name === "index.html" ? "/" + (loc.dir ? loc.dir + "/" : "") : "/" + (loc.dir ? loc.dir + "/" : "") + name;
+    if (!canon || !canon[1].endsWith(canonTail)) errs.push(`${tag}: canonical ${canon && canon[1]}`);
 
     const menu = html.match(/<ul class="langmenu__list">([\s\S]*?)<\/ul>/);
     if (!menu) { errs.push(`${tag}: 无语言菜单`); continue; }
@@ -48,7 +50,9 @@ for (const loc of LOCALES) {
       if (!href) { errs.push(`${tag}: 菜单缺 ${target.key}`); continue; }
       const expected = alts.includes(target.key) ? name : "news.html";
       const expectedPath = path.join(ROOT, target.dir, expected);
-      const resolved = path.resolve(path.dirname(file), href[1].split("#")[0].split("?")[0]);
+      /* 首页链接是目录形式（./、../zh/），解析到目录后补 index.html 再比 */
+      let resolved = path.resolve(path.dirname(file), href[1].split("#")[0].split("?")[0]);
+      if (fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()) resolved = path.join(resolved, "index.html");
       if (!fs.existsSync(resolved)) errs.push(`${tag}: 菜单指向缺失 ${href[1]}`);
       if (path.resolve(expectedPath) !== resolved) errs.push(`${tag}: 菜单 ${target.key} 应为 ${expected}，实际 ${href[1]}`);
     }

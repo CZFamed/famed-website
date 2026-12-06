@@ -400,8 +400,14 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
   /* 百度统计的「代码检查」是在页面源码里找 hm.js?<ID> 这个串，所以这里把完整 URL
      在生成期就写成字面量，而不是运行时拼 `encodeURIComponent(ids.baiduTongji)`。 */
   const baiduTagSrc = JSON.stringify(`https://hm.baidu.com/hm.js?${analyticsIds.baiduTongji}`);
+  /* analyticsEager 只是临时开关：站长平台「代码检查」如果靠执行 JS 来判断，
+     收不到需要点同意才加载的代码，就把这个开关打开发布一次，验完立刻关掉。 */
+  const analyticsAutoRun = seo.analyticsEager
+    ? `window.__loadAnalytics();`
+    : `try { if (localStorage.getItem("famed-cookie-choice") === "accept") window.__loadAnalytics(); } catch (e) { /* 隐私模式下 localStorage 不可用 */ }`;
   const analytics = hasAnalytics
     ? `<script>
+  window._hmt = window._hmt || [];
   window.__loadAnalytics = function () {
     if (window.__analyticsLoaded) return;
     window.__analyticsLoaded = true;
@@ -424,9 +430,7 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
       document.head.appendChild(hm);
     }
   };
-  try {
-    if (localStorage.getItem("famed-cookie-choice") === "accept") window.__loadAnalytics();
-  } catch (e) { /* 隐私模式下 localStorage 可能不可用，静默跳过 */ }
+  ${analyticsAutoRun}
 </script>`
     : "";
   /* 只对本页确实存在的语种发声明的 hreflang；x-default 优先英文，英文缺席时用首个可用语种 */

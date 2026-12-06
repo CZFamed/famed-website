@@ -32,6 +32,7 @@
   window.SITE_CONFIG = { mailTo: "czfamed1@outlook.com", formEndpoint: "https://formspree.io/f/meaqbowe", analytics: {"baiduTongji":"7a0d99bff0141cfe70082355ad1dc4b4","ga4":""} };
 </script>
 <script>
+  window._hmt = window._hmt || [];
   window.__loadAnalytics = function () {
     if (window.__analyticsLoaded) return;
     window.__analyticsLoaded = true;
@@ -54,9 +55,7 @@
       document.head.appendChild(hm);
     }
   };
-  try {
-    if (localStorage.getItem("famed-cookie-choice") === "accept") window.__loadAnalytics();
-  } catch (e) { /* 隐私模式下 localStorage 可能不可用，静默跳过 */ }
+  window.__loadAnalytics();
 </script>
 </head>
 <body class="lang-tr">

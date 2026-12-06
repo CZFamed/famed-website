@@ -27,9 +27,10 @@ export const SITE = {
   // 全部留空时不会输出任何标签：站点目前零埋点，不收集访客数据。
   // 拿到真实 ID 后填进来，重新跑 node tools/generate_site.mjs 即可全站生效。
   seo: {
-    ga4: "", // GA4 衡量 ID，形如 "G-XXXXXXXXXX"
+    baiduTongji: "7a0d99bff0141cfe70082355ad1dc4b4", // 百度统计的站点 ID（hm.js 后面那串 32 位十六进制），国内直连可用
+    ga4: "", // GA4 衡量 ID，形如 "G-XXXXXXXXXX"（需要能登录 Google 账号才有）
     gsc: "", // Google Search Console 的 HTML 标记值（content）
-    bing: "", // Bing Webmaster Tools 的 content 值
+    bing: "", // Bing Webmaster Tools 的 content 值（Microsoft 账号）
     baidu: "", // 百度搜索资源平台的 content 值（codeva-...）
     sameAs: [], // 企业主页/店铺/社媒 URL，会进 Organization.sameAs，例如 ["https://famed.en.alibaba.com"]
   },

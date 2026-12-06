@@ -146,8 +146,11 @@
     cookies.hidden = false;
     $$("[data-cookie]", cookies).forEach(function (btn) {
       btn.addEventListener("click", function () {
-        writeCookie(btn.getAttribute("data-cookie"));
+        var choice = btn.getAttribute("data-cookie");
+        writeCookie(choice);
         cookies.hidden = true;
+        /* 选「接受」后立刻开始统计；选「仅必要」则本次访问不发任何统计请求 */
+        if (choice === "accept" && window.__loadAnalytics) window.__loadAnalytics();
       });
     });
   }

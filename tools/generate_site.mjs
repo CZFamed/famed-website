@@ -391,14 +391,39 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
     .filter(Boolean)
     .join("\n");
 
-  /* 统计：只有配了 GA4 衡量 ID 才输出，默认零埋点（网站目前不收集访客数据） */
-  const analytics = seo.ga4
-    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(seo.ga4)}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", ${JSON.stringify(seo.ga4)});
+  /* 统计：百度统计 / GA4。两个 ID 全空时整段不输出（站点当前零埋点）。
+     非空时也只挂一个加载器：访客在 Cookie 提示里选「接受」才真正去取脚本，
+     选「仅必要」则不发任何统计请求——与 privacy.html 的承诺一致。 */
+  const analyticsIds = { baiduTongji: seo.baiduTongji || "", ga4: seo.ga4 || "" };
+  const hasAnalytics = !!(analyticsIds.baiduTongji || analyticsIds.ga4);
+  const analyticsJson = hasAnalytics ? `, analytics: ${JSON.stringify(analyticsIds)}` : "";
+  const analytics = hasAnalytics
+    ? `<script>
+  window.__loadAnalytics = function () {
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+    var ids = (window.SITE_CONFIG && window.SITE_CONFIG.analytics) || {};
+    if (ids.ga4) {
+      var g = document.createElement("script");
+      g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ids.ga4);
+      document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", ids.ga4);
+    }
+    if (ids.baiduTongji) {
+      window._hmt = window._hmt || [];
+      var hm = document.createElement("script");
+      hm.async = true;
+      hm.src = "https://hm.baidu.com/hm.js?" + encodeURIComponent(ids.baiduTongji);
+      document.head.appendChild(hm);
+    }
+  };
+  try {
+    if (localStorage.getItem("famed-cookie-choice") === "accept") window.__loadAnalytics();
+  } catch (e) { /* 隐私模式下 localStorage 可能不可用，静默跳过 */ }
 </script>`
     : "";
   /* 只对本页确实存在的语种发声明的 hreflang；x-default 优先英文，英文缺席时用首个可用语种 */
@@ -436,11 +461,11 @@ ${headLangs.filter((l) => l.key !== c.lang).map((l) => `<meta property="og:local
 <link rel="apple-touch-icon" href="${c.a("img/brand/apple-touch-icon.png")}">
 <link rel="stylesheet" href="${c.a("css/site.css")}">
 <script type="application/ld+json">${ldSafe([...jsonld, ...extraLd])}</script>
-${analytics}
 <script>
   /* 询盘表单收件地址等运行期配置（改这里或改 tools/content.mjs → SITE.email） */
-  window.SITE_CONFIG = { mailTo: "${SITE.email}", formEndpoint: "${SITE.formEndpoint}" };
+  window.SITE_CONFIG = { mailTo: "${SITE.email}", formEndpoint: "${SITE.formEndpoint}"${analyticsJson} };
 </script>
+${analytics}
 </head>
 <body class="lang-${c.lang}">
 <a class="skip-link" href="#main">${esc(c.t(UI.skipToContent))}</a>`;

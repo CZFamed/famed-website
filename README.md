@@ -309,6 +309,7 @@ node tools/shots_mobile.mjs          # 终端 B：重生成 _预览截图\手机
 
 ```js
 seo: {
+  baiduTongji: "", // 百度统计的站点 ID，即 hm.js? 后面那串 32 位十六进制（国内直连，不依赖墙外）
   ga4: "",      // Google Analytics 4 衡量 ID，形如 G-XXXXXXXXXX
   gsc: "",      // Search Console 验证码（google-site-verification 的 content 值）
   bing: "",     // Bing 站长验证码（msvalidate.01 的 content 值）
@@ -317,7 +318,12 @@ seo: {
 },
 ```
 
-GA4 的脚本在 Cookie 同意之后才加载（沿用原有同意条逻辑）。
+GA4 与百度统计都**在 Cookie 同意之后才加载**：`head` 里只注入一个 `window.__loadAnalytics`
+函数，点同意条「接受」时才真正 append `gtag.js` / `hm.js`。所以
+① 没点同意之前，任何统计请求都不会发出；
+② 站长平台的「验证」不需要等同意——`<meta>` 验证标签是静态输出的，与同意条无关；
+③ 若想改成"不弹同意也照常统计"，把 `assets/js/site.js` 里 `__loadAnalytics()` 的调用点
+从同意回调移到 `DOMContentLoaded` 即可（会与欧盟 Cookie 合规冲突，不建议）。
 
 ### 3. 标题与描述自动收口
 

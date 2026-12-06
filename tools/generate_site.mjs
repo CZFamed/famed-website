@@ -397,6 +397,9 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
   const analyticsIds = { baiduTongji: seo.baiduTongji || "", ga4: seo.ga4 || "" };
   const hasAnalytics = !!(analyticsIds.baiduTongji || analyticsIds.ga4);
   const analyticsJson = hasAnalytics ? `, analytics: ${JSON.stringify(analyticsIds)}` : "";
+  /* 百度统计的「代码检查」是在页面源码里找 hm.js?<ID> 这个串，所以这里把完整 URL
+     在生成期就写成字面量，而不是运行时拼 `encodeURIComponent(ids.baiduTongji)`。 */
+  const baiduTagSrc = JSON.stringify(`https://hm.baidu.com/hm.js?${analyticsIds.baiduTongji}`);
   const analytics = hasAnalytics
     ? `<script>
   window.__loadAnalytics = function () {
@@ -417,7 +420,7 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
       window._hmt = window._hmt || [];
       var hm = document.createElement("script");
       hm.async = true;
-      hm.src = "https://hm.baidu.com/hm.js?" + encodeURIComponent(ids.baiduTongji);
+      hm.src = ${baiduTagSrc};
       document.head.appendChild(hm);
     }
   };

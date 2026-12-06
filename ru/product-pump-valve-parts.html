@@ -37,30 +37,13 @@
   window.SITE_CONFIG = { mailTo: "czfamed1@outlook.com", formEndpoint: "https://formspree.io/f/meaqbowe", analytics: {"baiduTongji":"7a0d99bff0141cfe70082355ad1dc4b4","ga4":""} };
 </script>
 <script>
-  window._hmt = window._hmt || [];
-  window.__loadAnalytics = function () {
-    if (window.__analyticsLoaded) return;
-    window.__analyticsLoaded = true;
-    var ids = (window.SITE_CONFIG && window.SITE_CONFIG.analytics) || {};
-    if (ids.ga4) {
-      var g = document.createElement("script");
-      g.async = true;
-      g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ids.ga4);
-      document.head.appendChild(g);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      gtag("js", new Date());
-      gtag("config", ids.ga4);
-    }
-    if (ids.baiduTongji) {
-      window._hmt = window._hmt || [];
-      var hm = document.createElement("script");
-      hm.async = true;
-      hm.src = "https://hm.baidu.com/hm.js?7a0d99bff0141cfe70082355ad1dc4b4";
-      document.head.appendChild(hm);
-    }
-  };
-  window.__loadAnalytics();
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7a0d99bff0141cfe70082355ad1dc4b4";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
 </script>
 </head>
 <body class="lang-ru">

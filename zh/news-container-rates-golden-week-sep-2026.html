@@ -34,9 +34,33 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":["Organization","LocalBusiness"],"@id":"https://www.czfamed.com/#organization","name":"沧州菲美得机械设备有限公司","alternateName":"Cangzhou FAMED Machinery Equipment Co., Ltd.","url":"https://www.czfamed.com","logo":"https://www.czfamed.com/assets/img/brand/logo-mark-square.png","image":"https://www.czfamed.com/assets/img/brand/logo-mark-square.png","email":"czfamed1@outlook.com","telephone":"+86 150 3173 5404","foundingDate":"2006-02-17","currenciesAccepted":"USD, EUR, CNY","address":{"@type":"PostalAddress","streetAddress":"河北省沧州市泊头市营子镇玉皇庙村","addressLocality":"泊头市","addressRegion":"河北省","postalCode":"062150","addressCountry":"CN"},"geo":{"@type":"GeoCoordinates","latitude":38.146653,"longitude":116.421045},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"18:00"}],"knowsAbout":["lost foam casting","ductile iron castings","grey iron castings","CNC machining","valve bodies","counterweights","machine tool castings"]},{"@context":"https://schema.org","@type":"NewsArticle","headline":"Drewry 运价指数回落 1% 至 4468 美元/40 英尺柜：船公司抢在黄金周前撤运力","description":"Drewry 2026 年 9 月 24 日全球集装箱运价指数下降 1% 至 4468 美元/40 英尺柜。上海—洛杉矶上涨 2% 至 7838 美元，上海—纽约持平于 10,373 美元；上海—热那亚下降 5% 至 3835 美元，上海—鹿特丹下降 4% 至 3485 美元。跨太平洋航线下周公布的空班增至 15 班，本周为 9 班。","datePublished":"2026-09-24","dateModified":"2026-09-24","author":{"@type":"Organization","name":"沧州菲美得机械设备有限公司","url":"https://www.czfamed.com"},"inLanguage":"zh-Hans","mainEntityOfPage":"https://www.czfamed.com/zh/news-container-rates-golden-week-sep-2026.html","url":"https://www.czfamed.com/zh/news-container-rates-golden-week-sep-2026.html","image":"https://www.czfamed.com/assets/img/gallery/factory-18.jpg","articleSection":"行业动态","publisher":{"@type":"Organization","name":"沧州菲美得机械设备有限公司","logo":{"@type":"ImageObject","url":"https://www.czfamed.com/assets/img/brand/logo-mark-square.png"}},"citation":[{"@type":"CreativeWork","name":"Drewry 全球集装箱运价指数（2026 年 9 月 24 日评估值）","url":"https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.czfamed.com/zh/"},{"@type":"ListItem","position":2,"name":"新闻资讯","item":"https://www.czfamed.com/zh/news.html"},{"@type":"ListItem","position":3,"name":"Drewry 运价指数回落 1% 至 4468 美元/40 英尺柜：船公司抢在黄金周前撤运力"}]}]</script>
 <script>
   /* 询盘表单收件地址等运行期配置（改这里或改 tools/content.mjs → SITE.email） */
-  window.SITE_CONFIG = { mailTo: "czfamed1@outlook.com", formEndpoint: "https://formspree.io/f/meaqbowe" };
+  window.SITE_CONFIG = { mailTo: "czfamed1@outlook.com", formEndpoint: "https://formspree.io/f/meaqbowe", analytics: {"ga4":"","clarity":"zp545ctwj3"} };
 </script>
-
+<script>
+  window.__loadAnalytics = function () {
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+    var ids = (window.SITE_CONFIG && window.SITE_CONFIG.analytics) || {};
+    if (ids.ga4) {
+      var g = document.createElement("script");
+      g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ids.ga4);
+      document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", ids.ga4);
+    }
+    if (ids.clarity) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", ids.clarity);
+    }
+  };
+  try { if (localStorage.getItem("famed-cookie-choice") === "accept") window.__loadAnalytics(); } catch (e) { /* 隐私模式下 localStorage 不可用 */ }
+</script>
 </head>
 <body class="lang-zh">
 <a class="skip-link" href="#main">跳到主要内容</a>

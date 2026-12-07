@@ -28,7 +28,7 @@ export const SITE = {
   // 拿到真实 ID 后填进来，重新跑 node tools/generate_site.mjs 即可全站生效。
   seo: {
     ga4: "", // GA4 衡量 ID，形如 "G-XXXXXXXXXX"（需要能登录 Google 账号才有）
-    clarity: "", // Microsoft Clarity 项目 ID（clarity.microsoft.com 新建项目后得到，形如 "abcd1234ef"）
+    clarity: "zp545ctwj3", // Microsoft Clarity 项目 ID（clarity.microsoft.com 新建项目后得到）
     gsc: "", // Google Search Console 的 HTML 标记值（content）
     bing: "", // Bing Webmaster Tools 的 content 值（Microsoft 账号）
     baidu: "", // 百度搜索资源平台的 content 值（codeva-...）

@@ -385,6 +385,37 @@ CSP（`script-src 'self'`）拦掉，所以**统计改在服务器侧做，网�
 上线后在 Search Console / Bing / 百度站长里各提交一次 `https://www.czfamed.com/sitemap.xml`，
 之后靠 `lastmod` 让搜索引擎自己来抓。
 
+### 7. 可引用事实块（GEO）
+
+AI 检索侧只摘"能整段拿走、带数字、带标准号"的内容，散文段落基本不会被引。所以
+`tools/content.mjs` 末尾有 `GEO` 数据块，由 `tools/generate_site.mjs` 里的 `dataTable()`
+渲染成带 `<caption>` 与 `th scope="row"` 的真表格：
+
+| 位置 | 内容 | 回答的问题 |
+|---|---|---|
+| `products.html` | Sourcing at a glance（MOQ、模具、交期、公差、文件、条款） | 询价前的常规问题 |
+| `products.html` | 球墨铸铁 vs 灰铸铁（牌号、抗拉、延伸率、承压、阻尼、切削、典型件） | 材质怎么选 |
+| `capabilities.html` | 厂区与设备参数（能力页原 `dl` 改为表） | 产能与设备 |
+| `capabilities.html` | 消失模 vs 粘土砂（模具、砂芯、分型线、小批量、设计自由度、砂处理、典型件） | 工艺怎么选 |
+| `capabilities.html` | 铸造 + 机加工同一供应商 | 是否会互相扯皮 |
+| `quality.html` | 随货文件清单（材质证明、尺寸报告、硬度、NDT、装箱单、第三方） | 外贸采购要什么单证 |
+| `product-*.html` | 公差 / 交期 / 文件 | 每个产品页都要能独立回答 |
+| `faq.html` | 新增"尺寸公差能做到多少" | 高频问答 |
+
+**改这些表只有一条铁律：数字必须是站内既有口径**（`FAQ`、`CAPABILITIES.equipment`、`products.mjs` 的
+`moq` 与 `specs`），不许为了"看起来专业"新编 MOQ、交期、公差或产能。
+承诺性表述统一收敛到 `GEO.productFacts` 与 `GEO.sourcing` 两处，改一处即可全站生效。
+
+**新增/修改表格的步骤**：
+
+1. 在 `tools/content.mjs` 的 `GEO` 里加数据（`head` 是表头，`rows` 是二维数组，每个单元格是 `{ en, zh }`）。
+2. 在对应页面函数里调用 `${dataTable(c, GEO.xxx)}`，标题用外层 `<h2 class="section__title">`。
+3. `node tools/generate_site.mjs`，再看生成日志有没有 `待翻译 N 条`；有的话把英文原文作为键补进
+   `tools/locales/tr.json` 与 `ru.json`（键必须与英文原文逐字符一致，含 `–`）。
+4. 四套检查：`check_site.mjs`、`check_seo.mjs`、`check_i18n.mjs`、`check_untranslated.mjs`。
+
+样式在 `assets/css/site.css` 的 `.table--data`（长文本换行、首列 row header、caption 只留给读屏）。
+
 ---
 
 ## 八、已知限制

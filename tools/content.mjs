@@ -835,6 +835,8 @@ export const FAQ = {
       a: { en: "Yes. We sign customer NDAs as a matter of routine and do not use customer drawings, patterns or parts in our own marketing without written permission.", zh: "可以。我们按惯例签署客户保密协议；未经书面许可，不会把客户图纸、模具或零件用于自身宣传。" } },
     { q: { en: "Do you supply assembled products or only castings?", zh: "只供铸件，还是可以做组件？" },
       a: { en: "Primarily castings and machined castings. We can also add sub-components, fasteners or surface treatments bought in against your drawing, and ship a kitted assembly — this is quoted case by case.", zh: "以铸件与加工铸件为主。也可按图纸配套外购件、紧固件或表面处理，做成组件交付；此类需求逐单评估报价。" } },
+    { q: { en: "What dimensional tolerance can you hold?", zh: "尺寸公差能做到多少？" },
+      a: { en: "Castings are made to GB/T 6414 dimensional tolerances and ISO 8062 general tolerances; machined features follow GB/T 1804-m unless the drawing calls out something tighter. Where a fit matters we agree the tolerance on the drawing before quoting, and the first article is measured and reported.", zh: "铸件按 GB/T 6414 尺寸公差与 ISO 8062 通用公差执行；机加工未注公差按 GB/T 1804-m，图纸有更严要求时按图纸。涉及配合的部位，我们在报价前先确认图纸公差，首件会实测并出具报告。" } },
     { q: { en: "How do I start an enquiry?", zh: "如何开始询价？" },
       a: { en: "Send the drawing (PDF, STEP or DWG), the material grade if you have one, the annual volume and the finish you need. If you only have a sample part, send photos and a few key dimensions and we will work from that.", zh: "发送图纸（PDF、STEP 或 DWG）、材质牌号（若有）、年用量与表面处理要求。若只有实物样品，发照片和几个关键尺寸也可以，我们从那里开始。" } },
   ],
@@ -921,4 +923,119 @@ export const PRIVACY = {
     { h: { en: "Contact", zh: "联系方式" },
       p: { en: "Data protection enquiries: see the contact details on our Contact page.", zh: "数据保护相关事宜：请使用“联系我们”页面中的联系方式。" } },
   ],
+};
+
+/* ------------------------------------------------------------------ 可引用事实块
+   给"生成式引擎优化"（GEO）用的原料：成表、带数字、带标准号、能整段被摘走。
+   全部沿用站内既有口径（FAQ、制造能力、产品页），不新增对外承诺。 */
+export const GEO = {
+  /* 产品页：公差 / 交期 / 文件，采购最常问的三件事 */
+  productFacts: {
+    title: { en: "Tolerance, lead time and documents", zh: "公差、交期与随货文件" },
+    head: [
+      { en: "Item", zh: "项目" },
+      { en: "What we work to", zh: "我们的口径" },
+    ],
+    rows: [
+      [{ en: "Casting tolerance", zh: "铸件公差" }, { en: "GB/T 6414 dimensional tolerances; general tolerances to ISO 8062", zh: "尺寸公差按 GB/T 6414；通用公差参照 ISO 8062" }],
+      [{ en: "Machining tolerance", zh: "机加工公差" }, { en: "GB/T 1804-m for unmarked dimensions; tighter per drawing", zh: "未注公差按 GB/T 1804-m；图纸更严时按图纸" }],
+      [{ en: "Pattern lead time", zh: "模具周期" }, { en: "10–20 working days after drawing approval", zh: "图纸确认后 10–20 个工作日" }],
+      [{ en: "Production lead time", zh: "生产周期" }, { en: "20–35 days for the first batch; 15–25 days for repeat orders", zh: "首批 20–35 天；返单 15–25 天" }],
+      [{ en: "Inspection documents", zh: "检验文件" }, { en: "Heat-numbered material certificate, dimensional report, hardness record, packing list", zh: "带炉号的材质证明、尺寸检测报告、硬度记录、装箱单" }],
+      [{ en: "Third-party inspection", zh: "第三方检验" }, { en: "SGS, BV or TÜV on request, at the buyer's cost", zh: "可安排 SGS、BV、TÜV，费用由买方承担" }],
+      [{ en: "Terms", zh: "贸易条款" }, { en: "FOB Xingang, Tianjin or Qingdao; CIF or DDP on request", zh: "FOB 新港、天津或青岛；可 CIF / DDP" }],
+      [{ en: "Payment", zh: "付款方式" }, { en: "30% advance, balance against bill of lading copy", zh: "30% 预付，余款见提单副本支付" }],
+    ],
+  },
+
+  /* 产品目录页：采购要点速查 */
+  sourcing: {
+    title: { en: "Sourcing at a glance", zh: "采购要点速查" },
+    lead: { en: "The numbers buyers normally ask for before a drawing is released. Anything binding is written into the order acknowledgement.", zh: "客户在放图前通常要问的几个数字。需要承诺的内容一律写入订单确认。" },
+    head: [
+      { en: "Question", zh: "问题" },
+      { en: "Answer", zh: "答复" },
+    ],
+    rows: [
+      [{ en: "Minimum order quantity", zh: "最小起订量" }, { en: "50–100 pieces for parts with existing patterns; 5–10 pieces for large castings. A new foam tool is paid by the first order, usually covering 100–500 pieces.", zh: "已有模具的小件 50–100 件；大件 5–10 件。新开泡沫模具由首单承担，通常覆盖 100–500 件。" }],
+      [{ en: "Tooling", zh: "模具" }, { en: "Aluminium foam patterns, 10–20 working days; cost itemised separately and owned by the buyer", zh: "铝质泡沫模具，10–20 个工作日；费用单列，所有权归买方" }],
+      [{ en: "Lead time", zh: "交期" }, { en: "20–35 days for the first batch after tooling, 15–25 days for repeat orders, plus sea freight", zh: "开模后首批 20–35 天，返单 15–25 天，另加海运时间" }],
+      [{ en: "Tolerances", zh: "公差" }, { en: "Castings to GB/T 6414 / ISO 8062; machining to GB/T 1804-m unless the drawing is tighter", zh: "铸件按 GB/T 6414 / ISO 8062；机加工按 GB/T 1804-m，图纸更严按图纸" }],
+      [{ en: "Documents", zh: "文件" }, { en: "Material certificate with heat number, dimensional report, hardness record, packing list; SGS / BV / TÜV on request", zh: "带炉号材质证明、尺寸报告、硬度记录、装箱单；可安排 SGS / BV / TÜV" }],
+      [{ en: "Terms", zh: "条款" }, { en: "FOB Xingang, Tianjin or Qingdao; CIF or DDP on request; 30% advance, balance against bill of lading copy", zh: "FOB 新港、天津或青岛；可 CIF / DDP；30% 预付，余款见提单副本" }],
+    ],
+  },
+
+  /* 能力页：设备与检测事实表 */
+  equipmentTitle: { en: "Plant, equipment and inspection", zh: "厂区、设备与检测" },
+
+  /* 能力页：消失模与粘土砂对比（AI 高频问题） */
+  lostFoamVsSand: {
+    title: { en: "Lost-foam casting compared with green-sand casting", zh: "消失模铸造与粘土砂铸造对比" },
+    head: [
+      { en: "Aspect", zh: "对比项" },
+      { en: "Lost-foam casting", zh: "消失模铸造" },
+      { en: "Green-sand casting", zh: "粘土砂铸造" },
+    ],
+    rows: [
+      [{ en: "Tooling", zh: "模具" }, { en: "Aluminium foam pattern; no core boxes", zh: "铝质泡沫模；无需砂芯盒" }],
+      [{ en: "Cores", zh: "砂芯" }, { en: "Not required — the foam pattern is expendable", zh: "不需要，泡沫模样本身就是消耗品" }],
+      [{ en: "Parting line", zh: "分型线" }, { en: "No parting line and little flash, so less fettling", zh: "无分型线、飞边少，清理量小" }],
+      [{ en: "Small batches of large parts", zh: "大件小批量" }, { en: "5–10 pieces is workable", zh: "5–10 件即可生产" }],
+      [{ en: "Design freedom", zh: "设计自由度" }, { en: "Hollow sections and undercuts without cores or loose pieces", zh: "复杂内腔与倒扣不需砂芯或活块" }],
+      [{ en: "Sand system", zh: "砂处理" }, { en: "Dry, unbonded sand; screened and reused, no binder plant", zh: "干砂无粘结剂；筛分回用，无需混砂系统" }],
+      [{ en: "Typical castings", zh: "典型件" }, { en: "Machine tool beds, housings, counterweights", zh: "机床床身、箱体、配重" }],
+    ],
+  },
+
+  /* 产品目录页：球铁与灰铁对比（AI 高频问题） */
+  ironCompare: {
+    title: { en: "Ductile iron compared with grey iron", zh: "球墨铸铁与灰铸铁对比" },
+    head: [
+      { en: "Property", zh: "指标" },
+      { en: "Ductile iron", zh: "球墨铸铁" },
+      { en: "Grey iron", zh: "灰铸铁" },
+    ],
+    rows: [
+      [{ en: "Grades poured", zh: "牌号" }, { en: "QT450-10 to QT700-2; as-cast QT800-5, low-temperature and silicon-strengthened grades, ADI", zh: "QT450-10 至 QT700-2；铸态 QT800-5、低温球铁、硅强化铁素体球铁、ADI" }, { en: "HT150 to HT300", zh: "HT150 至 HT300" }],
+      [{ en: "Tensile strength", zh: "抗拉强度" }, { en: "450–700 MPa depending on grade", zh: "随牌号 450–700 MPa" }, { en: "150–300 MPa depending on grade", zh: "随牌号 150–300 MPa" }],
+      [{ en: "Elongation", zh: "延伸率" }, { en: "3–18% depending on grade", zh: "随牌号 3–18%" }, { en: "Under 1%", zh: "低于 1%" }],
+      [{ en: "Pressure tightness", zh: "承压性" }, { en: "Better crack resistance for pressure-retaining bodies", zh: "抗裂性好，适合承压壳体" }, { en: "Adequate for low-pressure housings", zh: "适合低压壳体" }],
+      [{ en: "Damping", zh: "阻尼" }, { en: "Lower", zh: "较低" }, { en: "Excellent vibration damping", zh: "阻尼性能优异" }],
+      [{ en: "Machining", zh: "切削" }, { en: "Harder on tools, stable machined surfaces", zh: "刀具磨损大，加工面稳定" }, { en: "Easy to machine", zh: "易于切削" }],
+      [{ en: "Typical parts", zh: "典型件" }, { en: "Valve bodies, pump casings, loaded brackets", zh: "阀体、泵壳、受力支架" }, { en: "Machine tool beds, bases, covers, low-pressure housings", zh: "机床床身、底座、端盖、低压壳体" }],
+    ],
+  },
+
+  /* 质量页：随货文件清单 */
+  documents: {
+    title: { en: "Documents that ship with each order", zh: "随货文件清单" },
+    head: [
+      { en: "Document", zh: "文件" },
+      { en: "Contents", zh: "内容" },
+      { en: "When supplied", zh: "提供时机" },
+    ],
+    rows: [
+      [{ en: "Material certificate", zh: "材质证明" }, { en: "Heat number, chemical composition, mechanical properties", zh: "炉号、化学成分、力学性能" }],
+      [{ en: "Dimensional report", zh: "尺寸报告" }, { en: "Key dimensions checked against the drawing", zh: "按图纸核对的关键尺寸" }],
+      [{ en: "Hardness record", zh: "硬度记录" }, { en: "Test locations and measured values", zh: "检测位置与实测值" }],
+      [{ en: "NDT report", zh: "无损检测报告" }, { en: "UT, RT or PT to the agreed standard and coverage", zh: "按约定标准与覆盖比例出具 UT / RT / PT 报告" }],
+      [{ en: "Packing list", zh: "装箱单" }, { en: "Part numbers, quantities, weights and packing method", zh: "件号、数量、重量与包装方式" }],
+      [{ en: "Third-party report", zh: "第三方报告" }, { en: "SGS, BV or TÜV, arranged on request at the buyer's cost", zh: "可安排 SGS、BV、TÜV，费用由买方承担" }],
+    ],
+  },
+
+  /* 能力页：单一供应商做铸件加机加工 */
+  oneSupplier: {
+    title: { en: "Casting and machining from one supplier", zh: "铸造与机加工一体供应" },
+    text: {
+      en: "Castings and finished machining are quoted and shipped by the same company: the foundry, the machine shop and the surface finishing line sit on one site, so the drawing benchmark, the machining set-up and the gauge all come from the same team. When a pore is exposed during machining, the scrap decision and the rework are ours, not a dispute between a foundry and a machine shop.",
+      zh: "铸件与成品机加工由同一家公司报价与交付：铸造、机加工与表面处理在同一条厂区内，图纸基准、机床装夹与量具出自同一套工艺文件。加工中暴露的气孔由我方判定与返修，不存在铸造厂与机加工厂之间的责任扯皮。",
+    },
+    points: [
+      { en: "One drawing, one order acknowledgement, one inspection record", zh: "一份图纸、一份订单确认、一份检验记录" },
+      { en: "Machining set-ups designed with the casting datum from the start", zh: "机加工装夹从一开始就按铸件基准设计" },
+      { en: "First article measured, reported and released by us before series production", zh: "首件由我方实测、出具报告并放行后进入批量" },
+    ],
+  },
 };

@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { SITE, NAV, UI, HOME, ABOUT, CULTURE, CAPABILITIES, QUALITY, APPLICATIONS, CERTIFICATES, FAQ, CONTACT, PRIVACY } from "./content.mjs";
+import { SITE, NAV, UI, HOME, ABOUT, CULTURE, CAPABILITIES, QUALITY, APPLICATIONS, CERTIFICATES, FAQ, CONTACT, PRIVACY, GEO } from "./content.mjs";
 import { LOCALES, LANGS, LOCALE, DICTS, MISSING, normKey } from "./i18n.mjs";
 import { PRODUCTS, CATEGORIES_TITLE, CATEGORIES_LEAD } from "./products.mjs";
 import {
@@ -707,6 +707,31 @@ function ctaBand(c, { title, text, btnLabel, btnHref = "contact.html" }) {
 </section>`;
 }
 
+/**
+ * 数据表：给 GEO 用的"可整段摘走"的事实块。
+ * 有 <caption> 与 scope="row" 的首列，语义完整；长文本单元格允许换行（.table--data）。
+ * head/rows 里的每一项都是 { en, zh }，由 c.t() 取当前语种。
+ */
+function dataTable(c, { title, head, rows, note }) {
+  const cells = (row) =>
+    row.map((cell, i) =>
+      i === 0
+        ? `<th scope="row">${esc(c.t(cell))}</th>`
+        : `<td>${esc(c.t(cell))}</td>`).join("");
+  return `
+<div class="tablescroll">
+  <table class="table table--data">
+    ${title ? `<caption>${esc(c.t(title))}</caption>` : ""}
+    <thead>
+      <tr>${head.map((h) => `<th scope="col">${esc(c.t(h))}</th>`).join("")}</tr>
+    </thead>
+    <tbody>
+${rows.map((r) => `      <tr>${cells(r)}</tr>`).join("\n")}
+    </tbody>
+  </table>
+</div>${note ? `\n    <p class="note">${esc(c.t(note))}</p>` : ""}`;
+}
+
 function footer(c, active) {
   return `
 <footer class="footer">
@@ -1362,6 +1387,25 @@ ${cards}
 </section>
 
 <section class="section section--alt">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 class="section__title">${esc(c.t(GEO.sourcing.title))}</h2>
+      <p class="section__sub">${esc(c.t(GEO.sourcing.lead))}</p>
+    </header>
+    ${dataTable(c, GEO.sourcing)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 class="section__title">${esc(c.t(GEO.ironCompare.title))}</h2>
+    </header>
+    ${dataTable(c, GEO.ironCompare)}
+  </div>
+</section>
+
+<section class="section section--alt">
   <div class="wrap prose">
     <h2 class="section__title">${esc(c.t({ en: "Cannot find your part?", zh: "找不到你的零件？" }))}</h2>
     <p>${esc(c.t({
@@ -1497,6 +1541,8 @@ ${groups}
       en: "Values above are our regular range; the drawing and technical specification agreed with you take precedence.",
       zh: "以上参数为常规范围，实际以双方确认的图纸与技术要求为准。",
     }))}</p>
+    <h2 class="section__title" style="margin-top:44px">${esc(c.t(GEO.productFacts.title))}</h2>
+    ${dataTable(c, GEO.productFacts)}
   </div>
 </section>
 
@@ -1604,9 +1650,17 @@ ${photoGroups}
       <h2 class="section__title">${esc(c.t(CAPABILITIES.equipmentTitle))}</h2>
       <p class="section__sub">${esc(c.t(CAPABILITIES.equipmentText))}</p>
     </header>
-    <dl class="speclist">
-      ${CAPABILITIES.equipment.map((e) => `<div class="speclist__row"><dt>${esc(c.t({ en: e.kEn, zh: e.kZh }))}</dt><dd>${esc(c.t({ en: e.vEn, zh: e.vZh }))}</dd></div>`).join("\n      ")}
-    </dl>
+    ${dataTable(c, {
+      title: GEO.equipmentTitle,
+      head: [
+        { en: "Area", zh: "区域 / 环节" },
+        { en: "Equipment and parameters", zh: "设备与参数" },
+      ],
+      rows: CAPABILITIES.equipment.map((e) => [
+        { en: e.kEn, zh: e.kZh },
+        { en: e.vEn, zh: e.vZh },
+      ]),
+    })}
   </div>
 </section>
 
@@ -1617,6 +1671,25 @@ ${photoGroups}
 ${materials}
     </div>
     <p class="note">${esc(c.t(CAPABILITIES.materialNote))}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 class="section__title">${esc(c.t(GEO.lostFoamVsSand.title))}</h2>
+    </header>
+    ${dataTable(c, GEO.lostFoamVsSand)}
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap prose">
+    <h2 class="section__title">${esc(c.t(GEO.oneSupplier.title))}</h2>
+    <p>${esc(c.t(GEO.oneSupplier.text))}</p>
+    <ul class="ticks">
+      ${GEO.oneSupplier.points.map((x) => `<li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>${esc(c.t(x))}</li>`).join("\n      ")}
+    </ul>
   </div>
 </section>
 
@@ -1705,6 +1778,15 @@ ${points}
     <dl class="speclist">
       ${QUALITY.standards.map((s) => `<div class="speclist__row"><dt>${esc(c.t(s))}</dt><dd>${esc(c.pick(s, "v"))}</dd></div>`).join("\n      ")}
     </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 class="section__title">${esc(c.t(GEO.documents.title))}</h2>
+    </header>
+    ${dataTable(c, GEO.documents)}
   </div>
 </section>
 

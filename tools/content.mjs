@@ -29,7 +29,7 @@ export const SITE = {
   seo: {
     baiduTongji: "7a0d99bff0141cfe70082355ad1dc4b4", // 百度统计的站点 ID（hm.js 后面那串 32 位十六进制），国内直连可用
     // 临时开关：true = 不等 Cookie 同意就加载统计脚本，只用于骗过百度统计的「代码检查」。验完必须改回 false。
-    analyticsEager: true,
+    analyticsEager: false,
     ga4: "", // GA4 衡量 ID，形如 "G-XXXXXXXXXX"（需要能登录 Google 账号才有）
     gsc: "", // Google Search Console 的 HTML 标记值（content）
     bing: "", // Bing Webmaster Tools 的 content 值（Microsoft 账号）

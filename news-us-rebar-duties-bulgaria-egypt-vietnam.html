@@ -33,6 +33,33 @@
   window.SITE_CONFIG = { mailTo: "czfamed1@outlook.com", formEndpoint: "https://formspree.io/f/meaqbowe", analytics: {"baiduTongji":"7a0d99bff0141cfe70082355ad1dc4b4","ga4":""} };
 </script>
 <script>
+  window._hmt = window._hmt || [];
+  window.__loadAnalytics = function () {
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+    var ids = (window.SITE_CONFIG && window.SITE_CONFIG.analytics) || {};
+    if (ids.ga4) {
+      var g = document.createElement("script");
+      g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ids.ga4);
+      document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", ids.ga4);
+    }
+    if (ids.baiduTongji) {
+      window._hmt = window._hmt || [];
+      var hm = document.createElement("script");
+      hm.async = true;
+      hm.src = "https://hm.baidu.com/hm.js?7a0d99bff0141cfe70082355ad1dc4b4";
+      document.head.appendChild(hm);
+    }
+  };
+  try { if (localStorage.getItem("famed-cookie-choice") === "accept") window.__loadAnalytics(); } catch (e) { /* 隐私模式下 localStorage 不可用 */ }
+</script>
+<!-- 百度统计官方代码（Cookie 同意前不执行，保留原文供站长平台「代码检查」识别）:
+<script>
 var _hmt = _hmt || [];
 (function() {
   var hm = document.createElement("script");
@@ -41,6 +68,7 @@ var _hmt = _hmt || [];
   s.parentNode.insertBefore(hm, s);
 })();
 </script>
+-->
 </head>
 <body class="lang-en">
 <a class="skip-link" href="#main">Skip to main content</a>

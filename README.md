@@ -304,6 +304,8 @@ node tools/shots_mobile.mjs          # 终端 B：重生成 _预览截图\手机
 
 ### 2. 统计与站长验证：填 ID 就生效
 
+> **根目录的 `BingSiteAuth.xml` 不要删**——Bing 站长平台靠这个文件验证域名所有权，删了验证会失效。
+
 打开 `tools/content.mjs` 顶部的 `SITE.seo`，把 ID 填进去再重跑生成器即可，
 **留空则一个字都不输出**（不产生空的 `gtag`、不加载 404 脚本）：
 

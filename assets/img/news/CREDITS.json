@@ -1,0 +1,95 @@
+{
+  "note": "互联网图片来源与许可记录。这些图只作新闻封面示意图，不是新闻现场照片，图注不得写成现场实拍。Pexels License：可免费用于商业用途、无需署名，但不得转售原图、不得暗示模特或品牌为本站背书。新增/替换图片时同步更新本文件与 tools/build_assets.py 的 ITEMS 行。",
+  "license": {
+    "name": "Pexels License",
+    "url": "https://www.pexels.com/license/",
+    "summary": "免费商用、无需署名；不得转售原图或用于暗示背书"
+  },
+  "downloaded": "2026-12-07",
+  "items": [
+    {
+      "img": "news/news-us-scrap-december-2026-outlook",
+      "slug": "us-scrap-december-2026-outlook",
+      "page": "https://www.pexels.com/photo/9783999/",
+      "author": "Tom Fisk",
+      "desc": "航拍废钢堆场"
+    },
+    {
+      "img": "news/news-eu-cbam-downstream-extension-2026",
+      "slug": "eu-cbam-downstream-extension-2026",
+      "page": "https://www.pexels.com/photo/35027603/",
+      "author": "Nardos Berehe",
+      "desc": "布鲁塞尔欧盟议会大楼外景"
+    },
+    {
+      "img": "news/news-drewry-wci-3-dec-2026",
+      "slug": "drewry-wci-3-dec-2026",
+      "page": "https://www.pexels.com/photo/20216774/",
+      "author": "Wolfgang Weiser",
+      "desc": "汉堡港黄昏岸桥与集装箱船"
+    },
+    {
+      "img": "news/news-china-pig-iron-price-4-dec-2026",
+      "slug": "china-pig-iron-price-4-dec-2026",
+      "page": "https://www.pexels.com/photo/3736110/",
+      "author": "Kateryna Babaieva",
+      "desc": "钢厂熔炼炉前作业的工人"
+    },
+    {
+      "img": "news/news-china-steel-scrap-inventory-dec-2026",
+      "slug": "china-steel-scrap-inventory-dec-2026",
+      "page": "https://www.pexels.com/photo/36397943/",
+      "author": "Willians Huerta",
+      "desc": "废钢回收场内的铁路货车与废钢堆"
+    },
+    {
+      "img": "news/news-scfi-export-rates-4-dec-2026",
+      "slug": "scfi-export-rates-4-dec-2026",
+      "page": "https://www.pexels.com/photo/36454413/",
+      "author": "Wolfgang Weiser",
+      "desc": "集装箱码头岸桥与堆场"
+    },
+    {
+      "img": "news/news-turkiye-rebar-weekly-4-dec-2026",
+      "slug": "turkiye-rebar-weekly-4-dec-2026",
+      "page": "https://www.pexels.com/photo/29299824/",
+      "author": "Maren Ferraro",
+      "desc": "蓝天下成排螺纹钢"
+    },
+    {
+      "img": "news/news-turkiye-deep-sea-scrap-4-dec-2026",
+      "slug": "turkiye-deep-sea-scrap-4-dec-2026",
+      "page": "https://www.pexels.com/photo/36397860/",
+      "author": "Willians Huerta",
+      "desc": "抓钢机抓斗搬运废钢"
+    },
+    {
+      "img": "news/news-turkiye-pig-iron-output-jan-oct-2026",
+      "slug": "turkiye-pig-iron-output-jan-oct-2026",
+      "page": "https://www.pexels.com/photo/29442957/",
+      "author": "Quang Vuong",
+      "desc": "铸造厂夜班浇注作业"
+    },
+    {
+      "img": "news/news-petrozavodskmash-large-castings-2026",
+      "slug": "petrozavodskmash-large-castings-2026",
+      "page": "https://www.pexels.com/photo/7505186/",
+      "author": "enes çimen",
+      "desc": "铸造车间内浇包向铸型浇注铁水"
+    },
+    {
+      "img": "news/news-fesco-china-russia-containers-2026",
+      "slug": "fesco-china-russia-containers-2026",
+      "page": "https://www.pexels.com/photo/39270409/",
+      "author": "Uzay Yildirim",
+      "desc": "港口集装箱班列与堆场"
+    },
+    {
+      "img": "news/news-rzd-tariff-indexation-2027",
+      "slug": "rzd-tariff-indexation-2027",
+      "page": "https://www.pexels.com/photo/34859820/",
+      "author": "Anshu Kumar",
+      "desc": "铁路线上整列罐车"
+    }
+  ]
+}

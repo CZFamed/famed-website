@@ -1,7 +1,7 @@
 {
   "windowDays": 180,
   "note": "由 node tools/news_images.mjs --sync 从 tools/news.mjs 自动生成，不要手改。",
-  "generated": "2026-12-01",
+  "generated": "2026-12-07",
   "entries": [
     {
       "img": "certs/hitech-enterprise",
@@ -194,6 +194,78 @@
       "slug": "sertifikaciya-eaeu-otlivki",
       "role": "cover",
       "date": "2026-11-26"
+    },
+    {
+      "img": "news/news-china-pig-iron-price-4-dec-2026",
+      "slug": "china-pig-iron-price-4-dec-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-china-steel-scrap-inventory-dec-2026",
+      "slug": "china-steel-scrap-inventory-dec-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-drewry-wci-3-dec-2026",
+      "slug": "drewry-wci-3-dec-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-eu-cbam-downstream-extension-2026",
+      "slug": "eu-cbam-downstream-extension-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-fesco-china-russia-containers-2026",
+      "slug": "fesco-china-russia-containers-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-petrozavodskmash-large-castings-2026",
+      "slug": "petrozavodskmash-large-castings-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-rzd-tariff-indexation-2027",
+      "slug": "rzd-tariff-indexation-2027",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-scfi-export-rates-4-dec-2026",
+      "slug": "scfi-export-rates-4-dec-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-turkiye-deep-sea-scrap-4-dec-2026",
+      "slug": "turkiye-deep-sea-scrap-4-dec-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-turkiye-pig-iron-output-jan-oct-2026",
+      "slug": "turkiye-pig-iron-output-jan-oct-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-turkiye-rebar-weekly-4-dec-2026",
+      "slug": "turkiye-rebar-weekly-4-dec-2026",
+      "role": "cover",
+      "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-us-scrap-december-2026-outlook",
+      "slug": "us-scrap-december-2026-outlook",
+      "role": "cover",
+      "date": "2026-12-07"
     }
   ]
 }

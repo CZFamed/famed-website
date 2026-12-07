@@ -206,6 +206,20 @@ ITEMS = [
     ("wide", "news/news-coating",   "生产流程/涂装线/2S4A0159.JPG", (0.5, 0.5), "厂房内编号 9 至 12 的悬挂吊挂工位，挂具上吊挂灰色金属工件"),
     ("wide", "news/news-hitech",    "厂区_场景/厂房/6.jpg", (0.5, 0.5), "宽敞明亮的机加工车间全景：一排数控机床沿墙布置"),
     ("wide", "news/news-techrenov", "加工件/机床件/IMG_20250914_091930.jpg", (0.5, 0.5), "多件机床床身类铸件在厂房外或半开放场地整齐堆放，表面喷涂均匀的灰色防锈底漆"),
+    # ---------- 2026-12 周更封面：素材库不够用时改用互联网公开图片（Pexels，免费商用）
+    # 原始出处、作者与许可记录在 assets/img/news/CREDITS.json，勿删；这些是示意图，图注不得写成新闻现场照片
+    ("wide", "news/news-us-scrap-december-2026-outlook", "网络图片/2026-12/us-scrap-december-2026-outlook.jpg", (0.5, 0.5), "航拍视角的废钢堆场：散落的废钢与金属边角料成堆堆放，示意废钢价格行情"),
+    ("wide", "news/news-eu-cbam-downstream-extension-2026", "网络图片/2026-12/eu-cbam-downstream-extension-2026.jpg", (0.5, 0.5), "欧盟议会大楼外景：玻璃幕墙入口与立柱上的欧盟旗帜，示意欧盟碳边境政策"),
+    ("wide", "news/news-drewry-wci-3-dec-2026", "网络图片/2026-12/drewry-wci-3-dec-2026.jpg", (0.5, 0.5), "黄昏时分的集装箱码头：成排岸桥与停在泊位的集装箱船，示意国际海运运价"),
+    ("wide", "news/news-china-pig-iron-price-4-dec-2026", "网络图片/2026-12/china-pig-iron-price-4-dec-2026.jpg", (0.5, 0.5), "铸造车间内工人围绕熔炼炉作业，炉口金属液发亮，示意生铁与铸造行情"),
+    ("wide", "news/news-china-steel-scrap-inventory-dec-2026", "网络图片/2026-12/china-steel-scrap-inventory-dec-2026.jpg", (0.5, 0.5), "废钢回收场内停放的铁路货车与两侧成堆废钢，示意钢厂废钢库存"),
+    ("wide", "news/news-scfi-export-rates-4-dec-2026", "网络图片/2026-12/scfi-export-rates-4-dec-2026.jpg", (0.5, 0.5), "集装箱码头全景：成排岸桥与堆场集装箱，示意出口集装箱运价"),
+    ("wide", "news/news-turkiye-rebar-weekly-4-dec-2026", "网络图片/2026-12/turkiye-rebar-weekly-4-dec-2026.jpg", (0.5, 0.5), "蓝天下成排螺纹钢捆扎堆垛形成网格状结构，示意螺纹钢行情"),
+    ("wide", "news/news-turkiye-deep-sea-scrap-4-dec-2026", "网络图片/2026-12/turkiye-deep-sea-scrap-4-dec-2026.jpg", (0.5, 0.5), "废钢回收车间内抓钢机抓斗正在搬运废钢，示意废钢进口与回收"),
+    ("wide", "news/news-turkiye-pig-iron-output-jan-oct-2026", "网络图片/2026-12/turkiye-pig-iron-output-jan-oct-2026.jpg", (0.5, 0.5), "铸造厂夜班工人围绕熔炼炉作业，铁水映亮车间，示意生铁产量"),
+    ("wide", "news/news-petrozavodskmash-large-castings-2026", "网络图片/2026-12/petrozavodskmash-large-castings-2026.jpg", (0.5, 0.5), "铸造车间内浇包向铸型浇注铁水，示意大型铸件浇注（示意图）"),
+    ("wide", "news/news-fesco-china-russia-containers-2026", "网络图片/2026-12/fesco-china-russia-containers-2026.jpg", (0.5, 0.5), "港口内的集装箱货运列车与堆场集装箱，远处是城区与山脉，示意集装箱多式联运"),
+    ("wide", "news/news-rzd-tariff-indexation-2027", "网络图片/2026-12/rzd-tariff-indexation-2027.jpg", (0.5, 0.5), "铁路线上整列罐车与货运车厢，示意铁路货运与运价"),
 
     # ---------- 近期出货（首页） ----------
     ("card", "featured/ship-01", "铸件/壳体/IMG_20241122_162316.jpg", (0.5, 0.5), "灰色涂装大口径阀体成排放置并以打包带固定"),
@@ -318,6 +332,8 @@ def main():
 
     with open(os.path.join(out_root, "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump({"generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                   "note": "由 tools/build_assets.py 从 ITEMS 清单生成，勿手改；"
+                           "来自互联网的图片其出处与许可记录在 assets/img/news/CREDITS.json",
                    "items": manifest}, fh, ensure_ascii=False, indent=1)
 
     print(f"OK 生成 {len(manifest)} 组素材（{len(manifest) * 2} 个文件）")

@@ -356,6 +356,29 @@ node tools/check_seo.mjs         # sitemap ↔ 页面一致性、JSON-LD、面�
 node tools/serve.mjs 5173        # 本地预览 http://localhost:5173
 ```
 
+### 6. 访问统计：自建，不装任何第三方脚本
+
+百度统计的「分析」模块已改为会员制、免费版看不到报表，且它的脚本域名会被本站的
+CSP（`script-src 'self'`）拦掉，所以**统计改在服务器侧做，网页里一行第三方脚本都不加**：
+
+| 项目 | 值 |
+|---|---|
+| 报表地址 | `https://www.czfamed.com/stats/`（HTTP 口令保护） |
+| 账号口令 | 见服务器 `/etc/nginx/.htpasswd_stats`；改口令用 `htpasswd -cb /etc/nginx/.htpasswd_stats famed '新密码'` 后 `systemctl reload nginx` |
+| 数据源 | nginx 访问日志（含 `logrotate` 轮转的 `.gz`，保留 10 天） |
+| 生成方式 | `/usr/local/bin/famed-stats.sh`，cron `/etc/cron.d/famed-stats` 每 5 分钟跑一次，输出 `/var/www/stats/index.html`（约 1 MB） |
+| nginx 挂载 | `include /etc/nginx/conf.d/famed-stats.inc;` 写在 `www.czfamed.com.conf` 的 443 server 块内；片段本身在 `/etc/nginx/conf.d/famed-stats.inc` |
+| 运行日志 | `/var/log/famed-stats.log` |
+
+报表里有请求量、独立访客、带宽、来源、国家/地区、页面排行、状态码、爬虫（Baiduspider / GPTBot 等都计在内）、访问时段。
+因为是读原始日志，**它统计的是真实 HTTP 请求**，比自己写 JS 上报更准（不会漏掉不执行 JS 的爬虫）。
+
+想加"页面内点击/表单提交"这类行为统计，再考虑装自建 Umami（要 Node + 数据库），目前不需要。
+
+`SITE.seo.baiduTongji` 因此**保持空串**；将来若要接 GA4，填 `seo.ga4` 即可，
+并在 nginx 的 CSP 里放行 `https://www.googletagmanager.com`（`script-src`）与
+`https://*.google-analytics.com`（`connect-src`）。
+
 上线后在 Search Console / Bing / 百度站长里各提交一次 `https://www.czfamed.com/sitemap.xml`，
 之后靠 `lastmod` 让搜索引擎自己来抓。
 

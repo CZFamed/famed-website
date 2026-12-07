@@ -32,7 +32,12 @@ export const SITE = {
     gsc: "", // Google Search Console 的 HTML 标记值（content）
     bing: "", // Bing Webmaster Tools 的 content 值（Microsoft 账号）
     baidu: "", // 百度搜索资源平台的 content 值（codeva-...）
-    sameAs: [], // 企业主页/店铺/社媒 URL，会进 Organization.sameAs，例如 ["https://famed.en.alibaba.com"]
+    sameAs: [
+      // 第三方权威条目：让模型把"沧州菲美得"和下面这些实体认成同一家公司
+      "https://www.tianyancha.com/company/2413148619",
+      "https://valveengineeringhub.com/suppliers/china/hebei/cangzhou/cangzhou-famed-machinery/",
+      "https://baike.baidu.com/item/%E6%B3%8A%E5%A4%B4%E5%B8%82%E5%B3%B0%E8%BE%BE%E6%9C%BA%E6%A2%B0%E9%93%B8%E9%80%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    ], // 企业主页/店铺/社媒 URL，会进 Organization.sameAs
   },
   // 结构化数据里的营业时间（与 hoursEn/hoursZh 文案保持一致：周一至周六 08:00–18:00）
   openDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],

@@ -3,6 +3,7 @@
  * 英文页输出到站点根目录，中文页输出到 /zh/。
  * 运行：node tools/generate_site.mjs
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,6 +25,18 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = Object.fromEntries(LOCALES.map((l) => [l.key, l.dir ? path.join(ROOT, l.dir) : ROOT]));
+
+/* 页面最后修改时间清单（tools/lastmod.json）：按渲染结果哈希比对，
+   内容没变的页面不刷新日期。sitemap 的 lastmod 因此是"真的变了才变"，
+   而不是每次构建全站都变成今天——后者对爬虫是无用噪声。 */
+const LASTMOD_FILE = path.join(ROOT, "tools", "lastmod.json");
+let lastmodMap = {};
+try {
+  lastmodMap = JSON.parse(fs.readFileSync(LASTMOD_FILE, "utf8"));
+} catch {
+  lastmodMap = {};
+}
+const BUILD_DAY = new Date().toISOString().slice(0, 10);
 
 /* ------------------------------------------------------------------ 工具 */
 
@@ -182,7 +195,11 @@ function write(lang, file, html) {
   const full = path.join(dir, file);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, html, "utf8");
-  written.push(path.relative(ROOT, full).replace(/\\/g, "/"));
+  const rel = path.relative(ROOT, full).replace(/\\/g, "/");
+  /* 只有渲染结果真的变了才更新日期；同一内容重复构建不会改 lastmod。 */
+  const hash = crypto.createHash("sha1").update(html).digest("hex");
+  if (!lastmodMap[rel] || lastmodMap[rel].h !== hash) lastmodMap[rel] = { d: BUILD_DAY, h: hash };
+  written.push(rel);
 }
 
 /* ----------------------------------------------------------- 页面级上下文 */
@@ -2398,9 +2415,12 @@ written.push("robots.txt");
     /* 每个语种版本各占一条 <url>，每条都带完整 alternate 组——这是 Google 多语种
        sitemap 的推荐写法，也让每个语言页都能被单独抓取。 */
     for (const l of rec.langs) {
+      /* 新闻页用发布日期；静态页用清单里该语言文件的真实变更日期 */
+      const relHtml = `${LOCALE[l].dir ? LOCALE[l].dir + "/" : ""}${file}`;
+      const lm = rec.lastmod || (lastmodMap[relHtml] && lastmodMap[relHtml].d);
       urls.push(
         `  <url>\n    <loc>${pageUrl(l, file)}</loc>\n` +
-          (rec.lastmod ? `    <lastmod>${rec.lastmod}</lastmod>\n` : "") +
+          (lm ? `    <lastmod>${lm}</lastmod>\n` : "") +
           `    <changefreq>${m.freq || "monthly"}</changefreq>\n    <priority>${m.priority || "0.5"}</priority>\n${alt}\n  </url>`
       );
     }
@@ -2413,6 +2433,32 @@ written.push("robots.txt");
   written.push("sitemap.xml");
   console.log(`sitemap.xml：${urls.length} 个 URL`);
 }
+
+/* ------------------------------------------------ IndexNow 验证文件 + lastmod 清单 */
+
+/* IndexNow：提交改动 URL 给 Bing/Yandex/Seznam/Naver 共用的接口，提交后几分钟到
+   几小时内被重新抓取（不保证排名）。验证方式是该 key 必须能在站根访问到：
+   https://www.czfamed.com/<key>.txt 内容就是 key 本身。key 一旦上线不要再换。 */
+{
+  const keyFile = path.join(ROOT, "tools", "indexnow-key.txt");
+  let key = "";
+  try {
+    key = fs.readFileSync(keyFile, "utf8").trim();
+  } catch {
+    key = "";
+  }
+  if (!/^[0-9a-f]{32}$/.test(key)) {
+    key = crypto.randomBytes(16).toString("hex");
+    fs.mkdirSync(path.dirname(keyFile), { recursive: true });
+    fs.writeFileSync(keyFile, key + "\n", "utf8");
+  }
+  fs.writeFileSync(path.join(ROOT, `${key}.txt`), key + "\n", "utf8");
+  written.push(`${key}.txt`);
+  console.log(`IndexNow key：${key}（验证文件 /${key}.txt）`);
+}
+
+fs.mkdirSync(path.dirname(LASTMOD_FILE), { recursive: true });
+fs.writeFileSync(LASTMOD_FILE, JSON.stringify(lastmodMap, null, 2) + "\n", "utf8");
 
 /* -------------------------------------------------------------------- RSS */
 

@@ -798,8 +798,8 @@ html[lang="ru"] .banner__title { font-size: clamp(25px, 3.4vw, 42px); max-width:
 .acc__q:hover { color: var(--blue); }
 .acc__q .ico--chev { width: 18px; height: 18px; color: var(--muted); transition: transform .25s var(--ease); }
 .acc__item[data-open="true"] .acc__q .ico--chev { transform: rotate(180deg); color: var(--accent); }
-.acc__a { padding: 0 2px 24px; }
-.acc__a p { color: #33445a; font-size: 15.5px; max-width: 88ch; }
+.acc__a { padding: 0 2px 24px; max-height: 720px; overflow: hidden; transition: max-height .32s var(--ease), opacity .22s var(--ease), padding .32s var(--ease); }
+.acc__a.is-closed { max-height: 0; opacity: 0; padding-bottom: 0; }.acc__a p { color: #33445a; font-size: 15.5px; max-width: 88ch; }
 
 .faqwrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(30px, 4vw, 58px); align-items: start; }
 .faqside {

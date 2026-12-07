@@ -247,7 +247,7 @@ export const PRODUCTS = [
     ],
     specs: [
       { k: { en: "Materials", zh: "材质" }, v: { en: "Grey iron HT200 / HT250 / HT300; ductile iron QT450-10 / QT500-7", zh: "灰铸铁 HT200 / HT250 / HT300；球墨铸铁 QT450-10 / QT500-7" } },
-      { k: { en: "Unit weight", zh: "单件重量" }, v: { en: "2 – 800 kg in regular production; larger bodies quoted case by case", zh: "常规 2 – 800 kg，更大件逐单评估" } },
+      { k: { en: "Unit weight", zh: "单件重量" }, v: { en: "2 – 800 kg in regular production; larger bodies quoted case by case, up to the 2.5 t single-piece limit of the plant", zh: "常规 2 – 800 kg，更大件逐单评估，最高可至 2.5 吨单件上限" } },
       { k: { en: "Casting process", zh: "铸造工艺" }, v: { en: "Lost-foam moulding with vacuum-assisted dry sand; resin-sand option through group plants", zh: "消失模造型、干砂负压；可由集团工厂改用树脂砂" } },
       { k: { en: "Machining", zh: "机加工" }, v: { en: "Flange facing, bolt-hole drilling, bore and seat machining, twin-chamber (8-shaped) boring, tapping", zh: "法兰车面、螺栓孔钻孔、通径与密封面加工、8 字形双腔镗孔、攻丝" } },
       { k: { en: "Finish", zh: "表面处理" }, v: { en: "Shot blasting, then primer or top coat in red, yellow, grey or RAL colours", zh: "抛丸清理后做底漆或面漆，可选红丹、黄色、灰色或 RAL 色系" } },

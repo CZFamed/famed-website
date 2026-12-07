@@ -2111,7 +2111,7 @@ function pageFaq(c) {
             <svg class="ico ico--chev" aria-hidden="true"><use href="#i-chev"></use></svg>
           </button>
         </h2>
-        <div class="acc__a" id="faq-p-${i}" role="region" aria-labelledby="faq-q-${i}" ${i === 0 ? "" : "hidden"}>
+        <div class="acc__a${i === 0 ? "" : " is-closed"}" id="faq-p-${i}" role="region" aria-labelledby="faq-q-${i}">
           <p>${esc(c.t(f.a))}</p>
         </div>
       </div>`).join("\n");

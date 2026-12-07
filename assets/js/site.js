@@ -80,7 +80,7 @@
       var open = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", open ? "false" : "true");
       if (item) item.setAttribute("data-open", open ? "false" : "true");
-      if (panel) panel.hidden = open;
+      if (panel) panel.classList.toggle("is-closed", open);
     });
   });
 

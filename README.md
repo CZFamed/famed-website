@@ -75,7 +75,7 @@ node tools/serve.mjs          # 然后浏览器打开 http://localhost:5173/
 
 ```powershell
 cd "D:\agent开发\菲美得\公司网站"
-node tools/generate_site.mjs      # 重新生成全部 112 个 HTML（4 语 × 28 页）
+node tools/generate_site.mjs      # 重新生成全部 124 个 HTML（4 语 × 31 页）
 ```
 
 | 想改什么 | 改哪个文件 |
@@ -312,7 +312,7 @@ node tools/shots_mobile.mjs          # 终端 B：重生成 _预览截图\手机
 ```js
 seo: {
   ga4: "",     // GA4 衡量 ID，形如 "G-XXXXXXXXXX"（需要能登录 Google 账号才有）
-  clarity: "", // Microsoft Clarity 项目 ID（clarity.microsoft.com 新建项目后得到）
+  clarity: "zp545ctwj3", // Microsoft Clarity 项目 ID（已接入，2026-12-07）
   gsc: "",     // Search Console 验证码（google-site-verification 的 content 值）
   bing: "",    // Bing 站长验证码（msvalidate.01 的 content 值）
   baidu: "",   // 百度站长验证码（baidu-site-verification 的 content 值）
@@ -325,6 +325,8 @@ seo: {
 ① 没点同意之前，任何统计请求都不会发出；
 ② 站长平台的「验证」不需要等同意——`<meta>` 验证标签是静态输出的，与同意条无关；
 ③ 加载 Clarity 时务必先确认 nginx 的 CSP 已放行 `https://www.clarity.ms`、`https://scripts.clarity.ms`（`script-src`）与 `https://*.clarity.ms`（`connect-src`、`img-src`），否则浏览器直接拦掉，页面里看不出任何报错。
+
+> 2026-12-07 已接入 Clarity（项目 `zp545ctwj3`），并用无头浏览器对线上站点实测：首次访问 `window.clarity` 为 `undefined`、`clarity.ms` 请求 0 个；点「接受」后变 `function`、出现 3 个 `clarity.ms` 资源请求。若日后站点报表里"没数据"，先看 visitors 有没有点过同意条。
 
 ### 3. 标题与描述自动收口
 

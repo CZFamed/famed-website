@@ -27,10 +27,8 @@ export const SITE = {
   // 全部留空时不会输出任何标签：站点目前零埋点，不收集访客数据。
   // 拿到真实 ID 后填进来，重新跑 node tools/generate_site.mjs 即可全站生效。
   seo: {
-    baiduTongji: "", // 百度统计的站点 ID（hm.js 后面那串 32 位十六进制），国内直连可用
-    // 临时开关：true = 不等 Cookie 同意就加载统计脚本，只用于骗过百度统计的「代码检查」。验完必须改回 false。
-    analyticsEager: false,
     ga4: "", // GA4 衡量 ID，形如 "G-XXXXXXXXXX"（需要能登录 Google 账号才有）
+    clarity: "", // Microsoft Clarity 项目 ID（clarity.microsoft.com 新建项目后得到，形如 "abcd1234ef"）
     gsc: "", // Google Search Console 的 HTML 标记值（content）
     bing: "", // Bing Webmaster Tools 的 content 值（Microsoft 账号）
     baidu: "", // 百度搜索资源平台的 content 值（codeva-...）

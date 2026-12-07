@@ -391,40 +391,17 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
     .filter(Boolean)
     .join("\n");
 
-  /* 统计：百度统计 / GA4。两个 ID 全空时整段不输出（站点当前零埋点）。
+  /* 统计：GA4 / Microsoft Clarity。两个 ID 全空时整段不输出（站点当前零埋点）。
      非空时也只挂一个加载器：访客在 Cookie 提示里选「接受」才真正去取脚本，
-     选「仅必要」则不发任何统计请求——与 privacy.html 的承诺一致。 */
-  const analyticsIds = { baiduTongji: seo.baiduTongji || "", ga4: seo.ga4 || "" };
-  const hasAnalytics = !!(analyticsIds.baiduTongji || analyticsIds.ga4);
+     选「仅必要」则不发任何统计请求——与 privacy.html 的承诺一致。
+     站点的访问量本身不靠这段，靠服务器日志 + GoAccess（README 七.6）。 */
+  const analyticsIds = { ga4: seo.ga4 || "", clarity: seo.clarity || "" };
+  const hasAnalytics = !!(analyticsIds.ga4 || analyticsIds.clarity);
   const analyticsJson = hasAnalytics ? `, analytics: ${JSON.stringify(analyticsIds)}` : "";
-  /* 百度统计的「代码检查」是在页面源码里找 hm.js?<ID> 这个串，所以这里把完整 URL
-     在生成期就写成字面量，而不是运行时拼 `encodeURIComponent(ids.baiduTongji)`。 */
-  const baiduTagSrc = JSON.stringify(`https://hm.baidu.com/hm.js?${analyticsIds.baiduTongji}`);
-  /* 站长平台的「代码检查」按百度统计官方那段代码的原文比对页面，所以把原文原封不动
-     留在页面里：未同意 Cookie 时放在 HTML 注释里（不执行、不发请求），
-     analyticsEager 期间则直接执行。 */
-  const baiduOfficial = analyticsIds.baiduTongji
-    ? `<script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?${analyticsIds.baiduTongji}";
-  var s = document.getElementsByTagName("script")[0];
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>`
-    : "";
-  /* analyticsEager 只是临时开关：站长平台「代码检查」如果靠执行 JS 来判断，
-     收不到需要点同意才加载的代码，就把这个开关打开发布一次，验完立刻关掉。 */
-  const analyticsAutoRun = seo.analyticsEager
-    ? `window.__loadAnalytics();`
-    : `try { if (localStorage.getItem("famed-cookie-choice") === "accept") window.__loadAnalytics(); } catch (e) { /* 隐私模式下 localStorage 不可用 */ }`;
+  const analyticsAutoRun = `try { if (localStorage.getItem("famed-cookie-choice") === "accept") window.__loadAnalytics(); } catch (e) { /* 隐私模式下 localStorage 不可用 */ }`;
   const analytics = !hasAnalytics
     ? ""
-    : seo.analyticsEager
-    ? baiduOfficial
     : `<script>
-  window._hmt = window._hmt || [];
   window.__loadAnalytics = function () {
     if (window.__analyticsLoaded) return;
     window.__analyticsLoaded = true;
@@ -439,19 +416,16 @@ var _hmt = _hmt || [];
       gtag("js", new Date());
       gtag("config", ids.ga4);
     }
-    if (ids.baiduTongji) {
-      window._hmt = window._hmt || [];
-      var hm = document.createElement("script");
-      hm.async = true;
-      hm.src = ${baiduTagSrc};
-      document.head.appendChild(hm);
+    if (ids.clarity) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", ids.clarity);
     }
   };
   ${analyticsAutoRun}
-</script>
-<!-- 百度统计官方代码（Cookie 同意前不执行，保留原文供站长平台「代码检查」识别）:
-${baiduOfficial}
--->`;
+</script>`;
   /* 只对本页确实存在的语种发声明的 hreflang；x-default 优先英文，英文缺席时用首个可用语种 */
   const headLangs = alts ? LOCALES.filter((l) => alts.includes(l.key)) : LOCALES;
   const hreflang = headLangs.map(
@@ -552,7 +526,7 @@ function header(c, active) {
 <header class="header" id="header">
   <div class="wrap header__inner">
     <a class="brand" href="${c.u("index.html")}">
-      <img class="brand__mark" src="${c.a("img/brand/logo-mark.svg")}" alt="" width="36" height="42">
+      <img class="brand__mark" src="${c.a("img/brand/logo-mark.svg")}" alt="FAMED" width="36" height="42">
       <span class="brand__text">
         <strong>沧州菲美得</strong>
         <small>CANGZHOU FAMED</small>
@@ -804,7 +778,7 @@ function footer(c, active) {
 <div class="lightbox" id="lightbox" hidden>
   <button class="lightbox__close" type="button" data-lb-close aria-label="${esc(c.t(UI.close))}"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
   <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="${esc(c.t(UI.prev))}"><svg class="ico" aria-hidden="true"><use href="#i-chev"></use></svg></button>
-  <figure class="lightbox__fig"><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
+  <figure class="lightbox__fig"><figcaption data-lb-cap></figcaption></figure>
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="${esc(c.t(UI.next))}"><svg class="ico" aria-hidden="true"><use href="#i-chev"></use></svg></button>
 </div>`;
 }
@@ -991,7 +965,7 @@ function pageHome(c) {
 </section>
 
 <section class="culture-hero" id="culture" aria-labelledby="culture-h">
-  <div class="culture-hero__media">${img(c, "scene/office-building", "", { w: 2400, h: 1350, sizes: "100vw", lazy: false })}</div>
+  <div class="culture-hero__media">${img(c, "scene/office-building", c.t(CULTURE.title), { w: 2400, h: 1350, sizes: "100vw", lazy: false })}</div>
   <div class="culture-hero__scrim"></div>
   <div class="wrap culture-hero__inner">
     <div class="culture-hero__main">

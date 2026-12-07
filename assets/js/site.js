@@ -100,6 +100,12 @@
       if (!list || !list.length) return;
       index = (i + list.length) % list.length;
       var btn = list[index];
+      if (!lbImg) {
+        // 图片节点在首次打开时创建：静态 HTML 里不带空的 <img>，免得被搜索引擎判为"缺 alt"
+        lbImg = document.createElement("img");
+        lbImg.setAttribute("data-lb-img", "");
+        lb.insertBefore(lbImg, lbCap);
+      }
       lbImg.src = btn.getAttribute("data-lb-src");
       lbImg.alt = btn.getAttribute("data-lb-cap") || "";
       lbCap.textContent = btn.getAttribute("data-lb-cap") || "";
@@ -116,7 +122,7 @@
     }
     function closeLb() {
       lb.hidden = true;
-      lbImg.removeAttribute("src");
+      if (lbImg) lbImg.removeAttribute("src");
       document.body.classList.remove("is-locked");
       if (lastFocus) lastFocus.focus();
     }

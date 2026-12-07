@@ -311,21 +311,20 @@ node tools/shots_mobile.mjs          # 终端 B：重生成 _预览截图\手机
 
 ```js
 seo: {
-  baiduTongji: "", // 百度统计的站点 ID，即 hm.js? 后面那串 32 位十六进制（国内直连，不依赖墙外）
-  ga4: "",      // Google Analytics 4 衡量 ID，形如 G-XXXXXXXXXX
-  gsc: "",      // Search Console 验证码（google-site-verification 的 content 值）
-  bing: "",     // Bing 站长验证码（msvalidate.01 的 content 值）
-  baidu: "",    // 百度站长验证码（baidu-site-verification 的 content 值）
-  sameAs: [],   // 企业主页/地图/领英/Facebook 等权威链接，喂给 Organization 的 sameAs
+  ga4: "",     // GA4 衡量 ID，形如 "G-XXXXXXXXXX"（需要能登录 Google 账号才有）
+  clarity: "", // Microsoft Clarity 项目 ID（clarity.microsoft.com 新建项目后得到）
+  gsc: "",     // Search Console 验证码（google-site-verification 的 content 值）
+  bing: "",    // Bing 站长验证码（msvalidate.01 的 content 值）
+  baidu: "",   // 百度站长验证码（baidu-site-verification 的 content 值）
+  sameAs: [],  // 企业主页/地图/领英/Facebook 等权威链接，喂给 Organization 的 sameAs
 },
 ```
 
-GA4 与百度统计都**在 Cookie 同意之后才加载**：`head` 里只注入一个 `window.__loadAnalytics`
-函数，点同意条「接受」时才真正 append `gtag.js` / `hm.js`。所以
+统计脚本（GA4 / Clarity）都**在 Cookie 同意之后才加载**：`head` 里只注入一个 `window.__loadAnalytics`
+函数，点同意条「接受」时才真正 append `gtag.js` / Clarity 脚本。所以
 ① 没点同意之前，任何统计请求都不会发出；
 ② 站长平台的「验证」不需要等同意——`<meta>` 验证标签是静态输出的，与同意条无关；
-③ 若想改成"不弹同意也照常统计"，把 `assets/js/site.js` 里 `__loadAnalytics()` 的调用点
-从同意回调移到 `DOMContentLoaded` 即可（会与欧盟 Cookie 合规冲突，不建议）。
+③ 加载 Clarity 时务必先确认 nginx 的 CSP 已放行 `https://www.clarity.ms`、`https://scripts.clarity.ms`（`script-src`）与 `https://*.clarity.ms`（`connect-src`、`img-src`），否则浏览器直接拦掉，页面里看不出任何报错。
 
 ### 3. 标题与描述自动收口
 

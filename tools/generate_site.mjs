@@ -362,7 +362,23 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
       "@type": ["Organization", "LocalBusiness"],
       "@id": `${SITE.domain}/#organization`,
       name: c.name,
-      alternateName: c.isZh ? SITE.nameEn : SITE.nameZh,
+      /* 实体对齐用：公开工商/百科用的是"沧州菲美得"和旧名"泊头市峰达机械铸造"，
+         把两个中文名、英文名和旧英文名都列出来，模型才认得是同一家公司。 */
+      alternateName: [
+        SITE.nameZh,
+        SITE.nameEn,
+        "泊头市峰达机械铸造有限公司",
+        "Botou Fengda Machinery Casting Co., Ltd.",
+      ].filter(Boolean),
+      legalName: SITE.nameZh,
+      /* 统一社会信用代码：比公司名更能唯一锚定一家中国实体（来源：国家企业信用信息公示系统/天眼查） */
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "USCC",
+        name: "统一社会信用代码",
+        value: "91130981784093371Y",
+      },
+      taxID: "91130981784093371Y",
       url: SITE.domain,
       logo: `${SITE.domain}/assets/img/brand/logo-mark-square.png`,
       image: `${SITE.domain}/assets/img/brand/logo-mark-square.png`,

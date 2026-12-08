@@ -1,8 +1,8 @@
-待提交 72 个 URL
+待提交 120 个 URL
   https://www.czfamed.com/
   https://www.czfamed.com/zh/
   https://www.czfamed.com/tr/
   https://www.czfamed.com/ru/
   https://www.czfamed.com/about.html
-  …其余 67 条
-HTTP 202 Accepted 
+  …其余 115 条
+HTTP 200 OK 

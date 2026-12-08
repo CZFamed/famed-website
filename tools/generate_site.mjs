@@ -415,11 +415,16 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
     },
   ];
 
-  /* 站长验证：拿到真实字符串再填，留空则整段不输出（避免出现空 content 的假验证） */
+  /* 站长验证：拿到真实字符串再填，留空则整段不输出（避免出现空 content 的假验证）。
+     国内平台同样留槽位：百度（文心/百度搜索）、搜狗（腾讯元宝的检索源之一）、
+     头条（豆包/头条搜索）、360。填值后重跑本脚本即可全站生效。 */
   const verify = [
     seo.gsc ? `<meta name="google-site-verification" content="${esc(seo.gsc)}">` : "",
     seo.bing ? `<meta name="msvalidate.01" content="${esc(seo.bing)}">` : "",
     seo.baidu ? `<meta name="baidu-site-verification" content="${esc(seo.baidu)}">` : "",
+    seo.sogou ? `<meta name="sogou_site_verification" content="${esc(seo.sogou)}">` : "",
+    seo.toutiao ? `<meta name="bytedance-verification-code" content="${esc(seo.toutiao)}">` : "",
+    seo.so360 ? `<meta name="360-site-verification" content="${esc(seo.so360)}">` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -470,6 +475,9 @@ function head(c, { file, title, desc, ogImage = "og/og-default", ogType = "websi
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="renderer" content="webkit">
 ${baseHref ? `<base href="${baseHref}">\n` : ""}<title>${esc(serpTitle(title))}</title>
 <meta name="description" content="${esc(serpDesc(desc))}">
 <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
@@ -812,7 +820,7 @@ function footer(c, active) {
     <div class="footer__bottom-links">
       <a href="${c.u("privacy.html")}">${esc(c.t(PRIVACY.title))}</a>
       ${langSwitch(c, active, "footer")}
-      <span>${esc(SITE.icp)}</span>
+      ${SITE.icp ? `<span>${esc(SITE.icp)}</span>` : ""}
     </div>
   </div>
 </footer>
@@ -2393,14 +2401,20 @@ for (const lang of LANGS) {
 /* --------------------------------------------------------- robots / sitemap */
 
 /* AI 检索型爬虫显式列出：既保证被模型侧收录（GEO 的前提是能被抓），
-   也让服务器日志能把这部分流量和传统搜索引擎区分开。 */
+   也让服务器日志能把这部分流量和传统搜索引擎区分开。
+   国内段单列：百度（文心）、字节（豆包/头条搜索）、搜狗（元宝的检索源之一）、
+   360、神马/夸克。它们在 robots 里本就被 `User-agent: *` 放行，显式写出来是为了
+   让抓取日志与"是否被国内引擎看到"可核对，也避免误加 Disallow 时漏掉它们。 */
 const AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"];
+const CN_CRAWLERS = ["Baiduspider", "Baiduspider-render", "Bytespider", "YisouSpider", "Sogou web spider", "Sogou inst spider", "360Spider", "PetalBot"];
 
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `# Cangzhou FAMED Machinery Equipment Co., Ltd. · ${SITE.domain}
 User-agent: *
 Allow: /
 
 ${AI_CRAWLERS.map((u) => `User-agent: ${u}\nAllow: /`).join("\n\n")}
+
+${CN_CRAWLERS.map((u) => `User-agent: ${u}\nAllow: /`).join("\n\n")}
 
 Sitemap: ${SITE.domain}/sitemap.xml
 `, "utf8");

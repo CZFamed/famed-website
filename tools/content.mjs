@@ -22,7 +22,7 @@ export const SITE = {
   // 询盘表单的接收接口（Formspree）。置空字符串即回到"打开访客邮件客户端"的兜底模式。
   formEndpoint: "https://formspree.io/f/meaqbowe",
   domain: "https://www.czfamed.com", // 2026-12-04 由 famedcasting.com 改为真实主站
-  icp: "冀ICP备00000000号-1", // PLACEHOLDER 备案号待确认
+  icp: "", // 真实备案号（如"冀ICP备XXXXXXXX号-1"）。留空则页脚不输出；站点托管在美国、暂无备案，见 _geo/国内AI可见度诊断.md
   // ---------------------------------------------------------------- 搜索与统计
   // 全部留空时不会输出任何标签：站点目前零埋点，不收集访客数据。
   // 拿到真实 ID 后填进来，重新跑 node tools/generate_site.mjs 即可全站生效。
@@ -32,6 +32,9 @@ export const SITE = {
     gsc: "", // Google Search Console 的 HTML 标记值（content）
     bing: "", // Bing Webmaster Tools 的 content 值（Microsoft 账号）
     baidu: "", // 百度搜索资源平台的 content 值（codeva-...）
+    sogou: "", // 搜狗站长平台的验证 content
+    toutiao: "", // 头条搜索站长平台 bytedance-verification-code
+    so360: "", // 360 站长平台 360-site-verification
     sameAs: [
       // 第三方权威条目：让模型把"沧州菲美得"和下面这些实体认成同一家公司
       "https://www.tianyancha.com/company/2413148619",

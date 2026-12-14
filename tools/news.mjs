@@ -9,6 +9,7 @@
 
 import { LOCALE_NEWS } from "./news-locale.mjs";
 import { NEWS_2026_12_07 } from "./news-2026-12-07.mjs";
+import { NEWS_2026_12_14 } from "./news-2026-12-14.mjs";
 
 export const NEWS_META = {
   title: { en: "News & Updates", zh: "新闻资讯" },
@@ -1421,7 +1422,7 @@ const BASE_NEWS = [
 ];
 
 /* 全部稿件 = 全球通发稿 + 语种专属稿 */
-export const NEWS = [...BASE_NEWS, ...LOCALE_NEWS, ...NEWS_2026_12_07];
+export const NEWS = [...BASE_NEWS, ...LOCALE_NEWS, ...NEWS_2026_12_07, ...NEWS_2026_12_14];
 
 /* ------------------------------------------------- 发布状态、排期与草稿
 

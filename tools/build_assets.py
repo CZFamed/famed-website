@@ -220,6 +220,18 @@ ITEMS = [
     ("wide", "news/news-petrozavodskmash-large-castings-2026", "网络图片/2026-12/petrozavodskmash-large-castings-2026.jpg", (0.5, 0.5), "铸造车间内浇包向铸型浇注铁水，示意大型铸件浇注（示意图）"),
     ("wide", "news/news-fesco-china-russia-containers-2026", "网络图片/2026-12/fesco-china-russia-containers-2026.jpg", (0.5, 0.5), "港口内的集装箱货运列车与堆场集装箱，远处是城区与山脉，示意集装箱多式联运"),
     ("wide", "news/news-rzd-tariff-indexation-2027", "网络图片/2026-12/rzd-tariff-indexation-2027.jpg", (0.5, 0.5), "铁路线上整列罐车与货运车厢，示意铁路货运与运价"),
+("wide", "news/news-global-ferrous-scrap-december-2026", "网络图片/2026-12-14/en1-global-scrap-36397807.jpg", (0.5, 0.5), "露天废钢堆场与拆解中的钢材，示意全球废钢贸易"),
+("wide", "news/news-ukraine-scrap-export-duty-2036", "网络图片/2026-12-14/en2-ukraine-scrap-duty-36397809.jpg", (0.5, 0.5), "厂区内堆积的废钢料与装载设备，示意废钢出口管制"),
+("wide", "news/news-drewry-wci-10-december-2026", "网络图片/2026-12-14/en3-drewry-wci-29091982.jpg", (0.5, 0.5), "靠泊中的大型集装箱船与码头岸桥，示意集装箱运价"),
+("wide", "news/news-zh-pig-iron-11-december-2026", "网络图片/2026-12-14/zh1-pig-iron-37363778.jpg", (0.5, 0.5), "铸造车间内铁水包与浇注作业，示意铸造生铁行情"),
+("wide", "news/news-zh-scrap-shredder-december-2026", "网络图片/2026-12-14/zh2-shredder-36397806.jpg", (0.5, 0.5), "废钢破碎料堆场与抓钢设备，示意废钢加工环节"),
+("wide", "news/news-zh-scfi-11-december-2026", "网络图片/2026-12-14/zh3-scfi-port-17737857.jpg", (0.5, 0.5), "黄昏时分的集装箱码头与堆场，示意出口集装箱运价"),
+("wide", "news/news-tr-rebar-december-2026", "网络图片/2026-12-14/tr1-rebar-38176104.jpg", (0.5, 0.5), "成捆螺纹钢在库区整齐码放，示意土耳其螺纹钢价格"),
+("wide", "news/news-tr-scrap-import-december-2026", "网络图片/2026-12-14/tr2-scrap-heap-10783800.jpg", (0.5, 0.5), "港口或厂区的重废钢堆场，示意废钢进口"),
+("wide", "news/news-tr-cib-africa-expansion-2026", "网络图片/2026-12-14/tr3-steel-coils-36397792.jpg", (0.5, 0.5), "成卷冷热轧钢卷在仓库内排列，示意钢材出口"),
+("wide", "news/news-ru-evraz-zsmk-pig-iron-2026", "网络图片/2026-12-14/ru1-evraz-foundry-27908984.jpg", (0.5, 0.5), "铸造车间内工人操作熔炼炉，示意生铁与铸造生产"),
+("wide", "news/news-ru-rzd-belarus-china-transit-2026", "网络图片/2026-12-14/ru2-container-train-36049211.jpg", (0.5, 0.5), "编组站内整列集装箱平车，示意铁路集装箱过境"),
+("wide", "news/news-ru-eec-ukraine-pipe-duty-2026", "网络图片/2026-12-14/ru3-steel-pipes-15508178.jpg", (0.5, 0.5), "仓库内成排无缝钢管，示意管材反倾销措施"),
 
     # ---------- 近期出货（首页） ----------
     ("card", "featured/ship-01", "铸件/壳体/IMG_20241122_162316.jpg", (0.5, 0.5), "灰色涂装大口径阀体成排放置并以打包带固定"),

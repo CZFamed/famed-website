@@ -5,7 +5,7 @@
     "url": "https://www.pexels.com/license/",
     "summary": "免费商用、无需署名；不得转售原图或用于暗示背书"
   },
-  "downloaded": "2026-12-07",
+  "downloaded": "2026-12-14",
   "items": [
     {
       "img": "news/news-us-scrap-december-2026-outlook",
@@ -90,6 +90,126 @@
       "page": "https://www.pexels.com/photo/34859820/",
       "author": "Anshu Kumar",
       "desc": "铁路线上整列罐车"
+    },
+    {
+      "img": "news/news-global-ferrous-scrap-december-2026",
+      "slug": "global-ferrous-scrap-december-2026",
+      "page": "https://www.pexels.com/photo/industrial-scrap-yard-with-train-car-and-crane-36397807/",
+      "author": "Willians Huerta",
+      "desc": "Scrap yard with a rail car and crane lifting metal debris",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-ukraine-scrap-export-duty-2036",
+      "slug": "ukraine-scrap-export-duty-2036",
+      "page": "https://www.pexels.com/photo/industrial-claw-crane-lifts-scrap-metal-36397809/",
+      "author": "Willians Huerta",
+      "desc": "Claw crane grasping ferrous scrap at a recycling plant",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-drewry-wci-10-december-2026",
+      "slug": "drewry-wci-10-december-2026",
+      "page": "https://www.pexels.com/photo/container-ships-with-cranes-at-hamburg-port-29091982/",
+      "author": "Wolfgang Weiser",
+      "desc": "Container ships alongside gantry cranes in Hamburg port",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-zh-pig-iron-11-december-2026",
+      "slug": "zh-pig-iron-11-december-2026",
+      "page": "https://www.pexels.com/photo/industrial-foundry-worker-pouring-molten-metal-37363778/",
+      "author": "Mehmet Turgut Kirkgoz",
+      "desc": "Foundry worker pouring molten metal, sparks flying",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-zh-scrap-shredder-december-2026",
+      "slug": "zh-scrap-shredder-december-2026",
+      "page": "https://www.pexels.com/photo/industrial-claw-crane-in-recycling-facility-36397806/",
+      "author": "Willians Huerta",
+      "desc": "Industrial claw crane lifting scrap at a recycling facility",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-zh-scfi-11-december-2026",
+      "slug": "zh-scfi-11-december-2026",
+      "page": "https://www.pexels.com/photo/cargo-containers-in-a-commercial-dock-17737857/",
+      "author": "toter yau",
+      "desc": "Aerial view of Xiamen port container yard at dusk",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-tr-rebar-december-2026",
+      "slug": "tr-rebar-december-2026",
+      "page": "https://www.pexels.com/photo/construction-worker-cutting-rebar-with-angle-grinder-38176104/",
+      "author": "Syam Arif",
+      "desc": "Construction worker cutting steel rebar with an angle grinder",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-tr-scrap-import-december-2026",
+      "slug": "tr-scrap-import-december-2026",
+      "page": "https://www.pexels.com/photo/scrap-metal-heap-10783800/",
+      "author": "Serkan Bayraktar",
+      "desc": "Heap of mixed ferrous scrap in an industrial yard",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-tr-cib-africa-expansion-2026",
+      "slug": "tr-cib-africa-expansion-2026",
+      "page": "https://www.pexels.com/photo/stacked-industrial-steel-coils-36397792/",
+      "author": "Willians Huerta",
+      "desc": "Stacked industrial steel coils in daylight",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-ru-evraz-zsmk-pig-iron-2026",
+      "slug": "ru-evraz-zsmk-pig-iron-2026",
+      "page": "https://www.pexels.com/photo/two-men-working-with-molten-metal-in-a-foundry-27908984/",
+      "author": "Ahmed fahmy",
+      "desc": "Two workers handling molten metal in a dimly lit foundry",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-ru-rzd-belarus-china-transit-2026",
+      "slug": "ru-rzd-belarus-china-transit-2026",
+      "page": "https://www.pexels.com/photo/cargo-containers-in-a-train-at-hamburg-port-36049211/",
+      "author": "Wolfgang Weiser",
+      "desc": "Freight containers loaded on a train at a port terminal",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
+    },
+    {
+      "img": "news/news-ru-eec-ukraine-pipe-duty-2026",
+      "slug": "ru-eec-ukraine-pipe-duty-2026",
+      "page": "https://www.pexels.com/photo/15508178/",
+      "author": "Zakhar Vozhdaienko",
+      "desc": "Rows of steel pipes stored in an industrial warehouse",
+      "source": "Pexels",
+      "license": "Pexels License",
+      "note": "示意图，非事件现场"
     }
   ]
 }

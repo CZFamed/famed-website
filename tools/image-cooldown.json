@@ -1,7 +1,7 @@
 {
   "windowDays": 180,
   "note": "由 node tools/news_images.mjs --sync 从 tools/news.mjs 自动生成，不要手改。",
-  "generated": "2026-12-07",
+  "generated": "2026-12-14",
   "entries": [
     {
       "img": "certs/hitech-enterprise",
@@ -266,6 +266,78 @@
       "slug": "us-scrap-december-2026-outlook",
       "role": "cover",
       "date": "2026-12-07"
+    },
+    {
+      "img": "news/news-drewry-wci-10-december-2026",
+      "slug": "drewry-wci-10-december-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-global-ferrous-scrap-december-2026",
+      "slug": "global-ferrous-scrap-december-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-ru-eec-ukraine-pipe-duty-2026",
+      "slug": "ru-eec-ukraine-pipe-duty-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-ru-evraz-zsmk-pig-iron-2026",
+      "slug": "ru-evraz-zsmk-pig-iron-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-ru-rzd-belarus-china-transit-2026",
+      "slug": "ru-rzd-belarus-china-transit-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-tr-cib-africa-expansion-2026",
+      "slug": "tr-cib-africa-expansion-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-tr-rebar-december-2026",
+      "slug": "tr-rebar-december-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-tr-scrap-import-december-2026",
+      "slug": "tr-scrap-import-december-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-ukraine-scrap-export-duty-2036",
+      "slug": "ukraine-scrap-export-duty-2036",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-zh-pig-iron-11-december-2026",
+      "slug": "zh-pig-iron-11-december-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-zh-scfi-11-december-2026",
+      "slug": "zh-scfi-11-december-2026",
+      "role": "cover",
+      "date": "2026-12-14"
+    },
+    {
+      "img": "news/news-zh-scrap-shredder-december-2026",
+      "slug": "zh-scrap-shredder-december-2026",
+      "role": "cover",
+      "date": "2026-12-14"
     }
   ]
 }

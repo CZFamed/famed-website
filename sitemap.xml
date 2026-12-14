@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.czfamed.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/"/>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://www.czfamed.com/zh/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/"/>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://www.czfamed.com/tr/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/"/>
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.czfamed.com/ru/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/"/>
@@ -322,7 +322,7 @@
   </url>
   <url>
     <loc>https://www.czfamed.com/news.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/news.html"/>
@@ -332,7 +332,7 @@
   </url>
   <url>
     <loc>https://www.czfamed.com/zh/news.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/news.html"/>
@@ -342,7 +342,7 @@
   </url>
   <url>
     <loc>https://www.czfamed.com/tr/news.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/news.html"/>
@@ -352,7 +352,7 @@
   </url>
   <url>
     <loc>https://www.czfamed.com/ru/news.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/news.html"/>
@@ -599,6 +599,27 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.czfamed.com/zh/product-pump-valve-parts.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.czfamed.com/tr/product-pump-valve-parts.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.czfamed.com/ru/product-pump-valve-parts.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/news-global-ferrous-scrap-december-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/news-global-ferrous-scrap-december-2026.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/news-ukraine-scrap-export-duty-2036.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/news-ukraine-scrap-export-duty-2036.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/news-drewry-wci-10-december-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.czfamed.com/news-drewry-wci-10-december-2026.html"/>
   </url>
   <url>
     <loc>https://www.czfamed.com/news-us-scrap-december-2026-outlook.html</loc>
@@ -1030,6 +1051,27 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.czfamed.com/zh/news-high-tech-enterprise.html"/>
   </url>
   <url>
+    <loc>https://www.czfamed.com/zh/news-zh-pig-iron-11-december-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.czfamed.com/zh/news-zh-pig-iron-11-december-2026.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/zh/news-zh-scrap-shredder-december-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.czfamed.com/zh/news-zh-scrap-shredder-december-2026.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/zh/news-zh-scfi-11-december-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.czfamed.com/zh/news-zh-scfi-11-december-2026.html"/>
+  </url>
+  <url>
     <loc>https://www.czfamed.com/zh/news-china-pig-iron-price-4-dec-2026.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -1049,6 +1091,27 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.czfamed.com/zh/news-scfi-export-rates-4-dec-2026.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/tr/news-tr-rebar-december-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.czfamed.com/tr/news-tr-rebar-december-2026.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/tr/news-tr-scrap-import-december-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.czfamed.com/tr/news-tr-scrap-import-december-2026.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/tr/news-tr-cib-africa-expansion-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.czfamed.com/tr/news-tr-cib-africa-expansion-2026.html"/>
   </url>
   <url>
     <loc>https://www.czfamed.com/tr/news-turkiye-rebar-weekly-4-dec-2026.html</loc>
@@ -1091,6 +1154,27 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.czfamed.com/tr/news-ab-cbam-turk-ihracatcilari.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/ru/news-ru-evraz-zsmk-pig-iron-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.czfamed.com/ru/news-ru-evraz-zsmk-pig-iron-2026.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/ru/news-ru-rzd-belarus-china-transit-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.czfamed.com/ru/news-ru-rzd-belarus-china-transit-2026.html"/>
+  </url>
+  <url>
+    <loc>https://www.czfamed.com/ru/news-ru-eec-ukraine-pipe-duty-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.czfamed.com/ru/news-ru-eec-ukraine-pipe-duty-2026.html"/>
   </url>
   <url>
     <loc>https://www.czfamed.com/ru/news-petrozavodskmash-large-castings-2026.html</loc>
